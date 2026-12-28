@@ -45,7 +45,7 @@
   button,input,select{font:inherit;color:inherit}
   button{cursor:pointer;min-height:40px}
   .money{font-variant-numeric:tabular-nums}
-  .wrap{max-width:672px;margin:0 auto;padding:16px 16px 112px}
+  .wrap{max-width:672px;margin:0 auto;padding:16px 16px 132px}
 
   /* ---------- placar ---------- */
   .placar{
@@ -103,6 +103,10 @@
   .icon-btn{background:none;border:0;border-radius:999px;padding:9px;color:var(--dim);min-width:40px}
   .casa-linha{margin:8px 0 0;font-size:14px;color:var(--dim);line-height:1.5}
   .casa-status{margin:6px 0 0;font-size:14px;font-weight:700;line-height:1.45}
+  .selo-zerada{display:inline-flex;align-items:center;gap:7px;margin-top:10px;
+    border-radius:999px;background:rgba(214,69,69,.14);color:var(--neg);
+    padding:6px 13px;font-size:13px;font-weight:800;line-height:1.35}
+  .selo-zerada svg{flex:0 0 auto}
   .temas{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
   .tema-chip{border:0;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800;min-height:36px;
     background:var(--surface-2);color:var(--dim);box-shadow:inset 0 0 0 1px var(--border)}
@@ -110,6 +114,11 @@
   .casa-acoes{display:flex;gap:8px;margin-top:12px}
   .casa-acoes button{flex:1;border:0;border-radius:999px;background:var(--surface-2);
     padding:9px 6px;font-size:14px;font-weight:800}
+  .casa-acoes.zerada-acao{margin-top:8px}
+  .casa-acoes button.btn-zerar{background:transparent;color:var(--neg);
+    box-shadow:inset 0 0 0 1px var(--border)}
+  .casa-acoes button.btn-desmarcar{background:transparent;color:var(--dim);
+    box-shadow:inset 0 0 0 1px var(--border)}
 
   .grafico{margin-top:16px;display:flex;align-items:flex-end;gap:8px;border-radius:24px;
     background:var(--surface);box-shadow:inset 0 0 0 1px var(--border);padding:24px 20px 16px}
@@ -302,6 +311,55 @@
     font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:800}
   .premium-nota{margin:14px 0 0;font-size:13px;color:var(--dim);line-height:1.55}
 
+
+  /* ---------- barra inferior de abas ---------- */
+  .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:40;
+    background:color-mix(in srgb,var(--surface) 94%,transparent);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    border-top:1px solid var(--border);box-shadow:0 -8px 28px rgba(7,39,29,.14);
+    padding:6px 6px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .bottom-nav-inner{max-width:672px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+  .bottom-nav button{position:relative;border:0;background:transparent;color:var(--dim);
+    border-radius:16px;padding:7px 2px 6px;min-height:56px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    font-size:11px;font-weight:700;line-height:1.15}
+  .bottom-nav button svg{flex:0 0 auto}
+  .bottom-nav button[aria-selected="true"]{background:var(--felt);color:var(--felt-text)}
+  .bottom-nav button[aria-selected="true"] .nav-ico{color:#e8c15a}
+  .bottom-nav .nav-lock{position:absolute;top:5px;right:calc(50% - 19px);color:var(--gold);
+    display:flex}
+  .bottom-nav .nav-lock svg{width:11px;height:11px}
+  @media (min-width:640px){.bottom-nav button{font-size:12.5px}}
+
+  /* ---------- destaques da visão geral ---------- */
+  .destaques-geral{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  .destaque-card{border:0;text-align:left;border-radius:24px;background:var(--surface);
+    box-shadow:inset 0 0 0 1px var(--border);padding:18px;min-height:104px;width:100%}
+  .destaque-card .k{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;
+    color:var(--dim);font-weight:800;line-height:1.4}
+  .destaque-card .v{display:block;margin-top:7px;font-size:20px;font-weight:800;word-break:break-word}
+  .destaque-card .d{display:block;margin-top:5px;font-size:13.5px;color:var(--dim);line-height:1.45}
+  .atalhos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  .atalhos button{border-radius:16px;padding:14px 10px;font-weight:800;font-size:15px;border:0;
+    display:flex;align-items:center;justify-content:center;gap:7px}
+  .pagina-head{margin:4px 0 2px}
+  .pagina-head h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.01em}
+  .pagina-head p{margin:5px 0 0;font-size:14px;color:var(--dim);line-height:1.5}
+
+  /* ---------- gráficos ---------- */
+  .grafico-card{margin-top:16px;border-radius:24px;background:var(--surface);
+    box-shadow:inset 0 0 0 1px var(--border);padding:20px}
+  .grafico-card svg{width:100%;height:auto;display:block}
+  .grafico-legenda{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;
+    font-size:13px;color:var(--dim);line-height:1.5}
+  .grafico-legenda b{color:var(--text)}
+  .barra-h{margin-top:14px}
+  .barra-h .linha-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .barra-h .nome{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .barra-h .valor{flex:0 0 auto;font-weight:800}
+  .barra-h .trilho{height:10px;border-radius:999px;background:var(--surface-2);margin-top:6px;overflow:hidden}
+  .barra-h .trilho>i{display:block;height:100%;border-radius:999px}
+
   /* ---------- folha (modal) ---------- */
   .overlay{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);
     display:none;align-items:flex-end;justify-content:center}
@@ -330,6 +388,18 @@
   .seg button[aria-pressed="true"]{background:var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.18)}
   .seg button[aria-pressed="true"].dep{color:var(--neg)}
   .seg button[aria-pressed="true"].saq{color:var(--pos)}
+  .flag-toggle{display:flex;width:100%;align-items:center;gap:12px;text-align:left;
+    border:0;border-radius:16px;background:var(--surface-2);padding:13px 16px;
+    box-shadow:inset 0 0 0 1px var(--border);margin-bottom:16px;min-height:52px}
+  .flag-toggle .caixa{flex:0 0 auto;width:24px;height:24px;border-radius:7px;
+    background:var(--surface);box-shadow:inset 0 0 0 2px var(--border);
+    display:flex;align-items:center;justify-content:center;color:#fff}
+  .flag-toggle[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--neg)}
+  .flag-toggle[aria-pressed="true"] .caixa{background:var(--neg);box-shadow:none}
+  .flag-toggle .flag-texto{flex:1;min-width:0}
+  .flag-toggle .flag-texto b{display:block;font-size:15px;font-weight:800}
+  .flag-toggle .flag-texto span{display:block;font-size:13px;color:var(--dim);
+    line-height:1.45;margin-top:2px}
   .erro{display:none;margin:0 0 14px;font-size:14px;font-weight:700;color:var(--neg)}
   .erro.show{display:block}
   .salvar{width:100%;border:0;border-radius:999px;padding:15px;font-size:16px;font-weight:800;color:#fff;
@@ -338,7 +408,7 @@
   .salvar.casa{background:var(--accent);color:var(--on-accent)}
   .apagar{width:100%;border:0;background:none;padding:12px;font-weight:700;color:var(--neg);margin-top:6px}
   .apagar.confirmar{background:var(--neg);color:#fff;border-radius:999px;font-weight:800}
-  .toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  .toast{position:fixed;left:50%;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     transform:translate(-50%,16px);z-index:60;background:var(--felt);color:var(--felt-text);
     padding:12px 20px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;
     transition:opacity .25s ease,transform .25s ease;max-width:92vw;text-align:center;box-shadow:var(--shadow)}
@@ -467,13 +537,13 @@ var CHECK_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" ari
   'stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function beneficiosPremium(){
   return [
-    "Aba Jogos completa: catálogo, jogadas e prêmios que tu pegou",
-    state.catalogoJogos.length + " jogos populares já pré-cadastrados, com provedor, RNG e volatilidade",
-    "Volatilidade em estrelas e RNG de cada jogo",
-    "Visão geral das jogadas: total que entrou, prêmios e resultado",
+    state.catalogoJogos.length + " jogos já cadastrados com provedor, RNG e volatilidade conferidos — sem cadastrar um por um",
+    "Aba Jogos completa: registra cada jogada (casa, quanto entrou e o prêmio) e vê o multiplicador na hora",
+    "Aba Prêmios: maiores prêmios, total em prêmios e o histórico completo do que tu já pegou",
+    "Aba Gráficos: linha da recuperação rumo ao zero, resultado por mês e por casa, prêmios no tempo",
     'Painel "Como estou" com filtros por casa, jogo, provedor e período',
-    "Desempenho por jogo, por provedor e por casa + jogo",
-    "Backup: exportar e importar teus dados"
+    "Desempenho por jogo, por provedor e por casa + jogo: descobre onde cada jogo te paga e onde só te come saldo",
+    "Visão geral das jogadas: total que entrou, prêmios e resultado de tudo junto"
   ];
 }
 function beneficiosHTML(){
@@ -702,15 +772,23 @@ function sanitize(d){
     var atividade = Number(c.ultimaAtividade);
     casas.push({ id:id, nome:c.nome.trim().slice(0,80),
       observacao: typeof c.observacao === "string" ? c.observacao.slice(0,160) : "",
+      /* Flag "zerei a banca": data em que a sessão na casa acabou zerada,
+         ou "" se a casa está ativa. Só organização — não muda conta
+         nenhuma; o registro do evento fica no histórico (tipo "zerou"). */
+      bancaZeradaEm: (typeof c.bancaZeradaEm === "string" &&
+        /^\d{4}-\d{2}-\d{2}$/.test(c.bancaZeradaEm)) ? c.bancaZeradaEm : "",
       ultimaAtividade: (isFinite(atividade) && atividade > 0) ? atividade : 0 });
   });
   var ids = {};
   casas.forEach(function(c){ ids[c.id] = true; });
   (d.movimentos || []).forEach(function(m){
     if(!m || !ids[m.casaId]) return;
-    if(["deposito","saque","inicial"].indexOf(m.tipo) < 0) return;
+    if(["deposito","saque","inicial","zerou"].indexOf(m.tipo) < 0) return;
     var valor = Math.round(Number(m.valorCents));
-    if(!isFinite(valor) || valor <= 0) return;
+    /* "zerou" é só o registro de que a banca zerou: valor sempre zero,
+       fora de qualquer soma. Os demais tipos exigem valor positivo. */
+    if(m.tipo === "zerou") valor = 0;
+    else if(!isFinite(valor) || valor <= 0) return;
     if(typeof m.data !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(m.data)) return;
     var id = Number(m.id) || (maxMov + 1);
     maxMov = Math.max(maxMov, id);
@@ -875,7 +953,8 @@ function mesLabel(ym){
   var nome = MESES[p[1]-1] || "";
   return nome.charAt(0).toUpperCase() + nome.slice(1) + " de " + p[0];
 }
-var TIPO_LABEL = { deposito:"Depósito", saque:"Saque", inicial:"Saldo inicial" };
+var TIPO_LABEL = { deposito:"Depósito", saque:"Saque", inicial:"Saldo inicial",
+  zerou:"Banca zerada" };
 function esc(s){
   return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
     return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
@@ -884,6 +963,44 @@ function esc(s){
 function nomeCasa(id){
   var c = state.casas.filter(function(x){ return x.id === id; })[0];
   return c ? c.nome : "Casa removida";
+}
+function casaPorId(id){
+  return state.casas.filter(function(x){ return x.id === id; })[0] || null;
+}
+/* ---- flag "zerei a banca" ----
+   Marca que a sessão na casa acabou zerada, com a data, pra distinguir
+   casa encerrada de casa ativa no negativo. Não muda conta nenhuma: o
+   negativo continua no saldo e na recuperação. O selo atual fica em
+   casa.bancaZeradaEm e cada vez que zerou fica registrada no histórico
+   como movimento tipo "zerou" (valor zero, fora das somas). Novo depósito
+   ou saque reativa a casa (limpa o selo, mantém o histórico); desmarcar
+   manualmente limpa o selo e tira o registro mais recente do histórico. */
+function ultimoZerou(casaId){
+  var ultimo = null;
+  state.movimentos.forEach(function(m){
+    if(m.casaId === casaId && m.tipo === "zerou" &&
+       (!ultimo || m.id > ultimo.id)) ultimo = m;
+  });
+  return ultimo;
+}
+function marcarBancaZerada(casaId, data, observacao){
+  var casa = casaPorId(casaId);
+  if(!casa) return;
+  casa.bancaZeradaEm = data;
+  state.movimentos.push({ id: state.seqMov++, casaId: casaId, tipo: "zerou",
+    valorCents: 0, data: data, tema: "",
+    observacao: (observacao || "").slice(0,160) });
+}
+function desmarcarBancaZerada(casaId){
+  var casa = casaPorId(casaId);
+  if(!casa) return;
+  casa.bancaZeradaEm = "";
+  var ultimo = ultimoZerou(casaId);
+  if(ultimo){
+    state.movimentos = state.movimentos.filter(function(m){
+      return m.id !== ultimo.id;
+    });
+  }
 }
 function temasUsados(){
   var set = {};
@@ -907,6 +1024,9 @@ var CHIP_SVG = '<svg class="chip-ico" width="26" height="26" viewBox="0 0 512 51
   '<path d="M256 160c40 62 100 100 100 146a55 55 0 0 1-86 45c7 26 17 43 31 57H211c14-14 24-31 31-57a55 55 0 0 1-86-45c0-46 60-84 100-146z" fill="#f5efe0"/></svg>';
 var PENCIL_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
   '<path d="M16.5 4.5l3 3L8 19l-4 1 1-4L16.5 4.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+var FLAG_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+  '<path d="M5 21V4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>' +
+  '<path d="M5 4h12l-2.5 4L17 12H5" fill="currentColor"/></svg>';
 
 function render(){
   var casas = state.casas, movs = state.movimentos;
@@ -915,7 +1035,8 @@ function render(){
     var e = porCasa[m.casaId] || (porCasa[m.casaId] = {depositos:0,saques:0,inicial:0});
     if(m.tipo === "deposito"){ dep += m.valorCents; e.depositos += m.valorCents; }
     else if(m.tipo === "saque"){ saq += m.valorCents; e.saques += m.valorCents; }
-    else { ini += m.valorCents; e.inicial += m.valorCents; }
+    else if(m.tipo === "inicial"){ ini += m.valorCents; e.inicial += m.valorCents; }
+    /* "zerou" não entra em soma nenhuma */
   });
   var colocado = dep + ini;
   var saldo = saq - colocado;
@@ -923,7 +1044,8 @@ function render(){
   var temas = temasUsados();
   var html = "";
 
-  /* placar */
+  /* placar (só na visão geral) */
+  if(aba === "geral"){
   html += '<div class="placar"><div class="rotulo">' + CHIP_SVG + "<span>" +
     (saldo < 0 ? "Saldo geral — em recuperação" : saldo > 0 ? "Saldo geral — no positivo" : "Saldo geral") +
     '</span></div><p class="saldo money ' + (saldo < 0 ? "neg" : saldo > 0 ? "pos" : "") + '">' +
@@ -942,27 +1064,88 @@ function render(){
     '<div><p class="k">Sacado</p><p class="v money pos">' + esc(fmt(saq)) + "</p></div>" +
     '<div><p class="k">Negativo inicial</p><p class="v money">' + esc(fmt(ini)) + "</p></div>" +
     "</div></div>";
+  }
 
-  /* abas: visão geral (casas/saldo) e jogos (catálogo + jogadas) */
-  html += '<div class="abas" role="tablist" aria-label="Abas do controle">' +
-    '<button type="button" role="tab" data-act="aba" data-aba="geral" aria-selected="' +
-    (aba === "geral") + '">Visão geral</button>' +
-    '<button type="button" role="tab" data-act="aba" data-aba="jogos" aria-selected="' +
-    (aba === "jogos") + '">' + (premiumAtivo ? "" : LOCK_SVG) + "Jogos" +
-    (state.catalogoJogos.length ? " (" + state.catalogoJogos.length + ")" : "") +
-    "</button></div>";
   if(!premiumAtivo && aba === "geral"){
     html += '<div class="premium-banner"><span class="selo">Preço de lançamento</span>' +
       "<h2>Premium por " + esc(PREMIUM_PRECO) + "</h2>" +
-      '<p>Pagamento único, acesso vitalício neste aparelho. Libera a aba Jogos completa ' +
-      "com " + state.catalogoJogos.length + " jogos pré-cadastrados, prêmios, RNG, " +
-      "volatilidade, filtros e backup.</p>" +
+      '<p>Pagamento único, acesso vitalício neste aparelho. Libera as abas Jogos, Prêmios e Gráficos, com ' +
+      state.catalogoJogos.length + " jogos pré-cadastrados, prêmios, RNG, " +
+      "volatilidade e filtros.</p>" +
       '<button type="button" data-act="premium">' + LOCK_SVG +
       "Desbloquear Premium — " + esc(PREMIUM_PRECO) + "</button></div>";
   }
 
   var semCasa = casas.length === 0;
+
+  /* destaques + atalhos da visão geral */
   if(aba === "geral"){
+    var mesAtual = todayISO().slice(0,7), resultadoMes = 0;
+    movs.forEach(function(m){
+      if(m.data.slice(0,7) !== mesAtual) return;
+      if(m.tipo === "saque") resultadoMes += m.valorCents;
+      else if(m.tipo === "deposito") resultadoMes -= m.valorCents;
+    });
+    var piorCasa = null, piorSaldo = 0, zeradas = 0;
+    casas.forEach(function(casa){
+      var t = porCasa[casa.id] || {depositos:0,saques:0,inicial:0};
+      var sc = t.saques - t.depositos - t.inicial;
+      if(sc < piorSaldo){ piorSaldo = sc; piorCasa = casa; }
+      if(casa.bancaZeradaEm) zeradas++;
+    });
+    var premiosTotal = 0, maiorPremioGeral = 0;
+    state.jogos.forEach(function(j){
+      premiosTotal += j.premioCents || 0;
+      if((j.premioCents || 0) > maiorPremioGeral) maiorPremioGeral = j.premioCents || 0;
+    });
+    html += '<div class="destaques-geral">' +
+      '<button type="button" class="destaque-card" data-act="aba" data-aba="casas">' +
+      '<span class="k">Casas</span><span class="v">' + casas.length +
+      (casas.length === 1 ? " casa" : " casas") + '</span><span class="d">' +
+      (semCasa ? "Cadastra a primeira pra começar"
+        : zeradas ? zeradas + (zeradas === 1 ? " com banca zerada" : " com banca zerada")
+        : "Toca pra ver o resumo por casa") + "</span></button>" +
+      '<button type="button" class="destaque-card" data-act="aba" data-aba="casas">' +
+      '<span class="k">' + (piorCasa ? "Falta mais recuperar" : "Resultado do mês") +
+      '</span><span class="v money ' +
+      (piorCasa ? "neg" : resultadoMes < 0 ? "neg" : resultadoMes > 0 ? "pos" : "") + '">' +
+      esc(piorCasa ? fmt(-piorSaldo) : fmtSigned(resultadoMes)) + '</span><span class="d">' +
+      (piorCasa ? "na casa " + esc(piorCasa.nome) : "saques menos depósitos de " +
+        esc(mesLabel(mesAtual).toLowerCase())) + "</span></button>" +
+      (premiumAtivo
+        ? '<button type="button" class="destaque-card" data-act="aba" data-aba="premios">' +
+          '<span class="k">Prêmios pegos</span><span class="v money pos">' +
+          esc(fmt(premiosTotal)) + '</span><span class="d">' +
+          (maiorPremioGeral > 0 ? "maior prêmio " + esc(fmt(maiorPremioGeral))
+            : "nenhum prêmio registrado ainda") + "</span></button>" +
+          '<button type="button" class="destaque-card" data-act="aba" data-aba="graficos">' +
+          '<span class="k">Resultado do mês</span><span class="v money ' +
+          (resultadoMes < 0 ? "neg" : resultadoMes > 0 ? "pos" : "") + '">' +
+          esc(fmtSigned(resultadoMes)) + '</span><span class="d">saques menos depósitos de ' +
+          esc(mesLabel(mesAtual).toLowerCase()) + "</span></button>"
+        : '<button type="button" class="destaque-card" data-act="aba" data-aba="premios">' +
+          '<span class="k">Prêmios ' + LOCK_SVG + '</span><span class="v">Premium</span>' +
+          '<span class="d">registro dos prêmios que tu pegou</span></button>' +
+          '<button type="button" class="destaque-card" data-act="aba" data-aba="graficos">' +
+          '<span class="k">Gráficos ' + LOCK_SVG + '</span><span class="v">Premium</span>' +
+          '<span class="d">linha da recuperação e resultado por mês</span></button>') +
+      "</div>" +
+      '<div class="atalhos">' +
+      '<button type="button" class="btn-dep" data-act="mov" data-tipo="deposito"' +
+      (semCasa ? " disabled" : "") + ">− Registrar depósito</button>" +
+      '<button type="button" class="btn-saq" data-act="mov" data-tipo="saque"' +
+      (semCasa ? " disabled" : "") + ">+ Registrar saque</button></div>" +
+      (semCasa
+        ? '<div class="vazio"><h3>Começa cadastrando a primeira casa</h3>' +
+          "<p>Coloca o nome da casa e, se já estiver no negativo nela, quanto falta recuperar. " +
+          "Depois é só registrar cada depósito e saque.</p>" +
+          '<button type="button" data-act="nova-casa">Cadastrar casa</button></div>'
+        : "");
+  }
+
+  if(aba === "casas"){
+  html += paginaHead("Casas",
+    "Resumo por casa, da última alteração pra mais antiga. Depósito, saque, tema e banca zerada ficam aqui.");
   /* ações rápidas */
   html += '<div class="acoes">' +
     '<button type="button" class="btn-dep" data-act="mov" data-tipo="deposito"' + (semCasa ? " disabled" : "") + ">− Registrar depósito</button>" +
@@ -998,7 +1181,11 @@ function render(){
         '<p class="casa-status ' + (sc < 0 ? "neg" : sc > 0 ? "pos" : "dim") + '">' +
         (sc < 0 ? "Faltam " + esc(fmt(-sc)) + " para recuperar nesta casa"
           : sc > 0 ? "Recuperado nesta casa, com " + esc(fmt(sc)) + " de lucro"
-          : "Zerado nesta casa") + "</p>";
+          : "Zerado nesta casa") + "</p>" +
+        (casa.bancaZeradaEm
+          ? '<span class="selo-zerada">' + FLAG_SVG + "Banca zerada em " +
+            esc(fmtData(casa.bancaZeradaEm)) + "</span>"
+          : "");
       var jogadasCasa = state.jogos.filter(function(j){ return j.casaId === casa.id; });
       if(premiumAtivo && jogadasCasa.length){
         var resJogadas = jogadasCasa.reduce(function(acc,j){
@@ -1025,37 +1212,20 @@ function render(){
         '<button type="button" class="ouro" data-act="nova-jogada" data-casa="' + casa.id +
         '" aria-label="Registrar jogada em ' + esc(casa.nome) +
         (premiumAtivo ? "" : " (Premium)") + '">' +
-        (premiumAtivo ? "" : LOCK_SVG) + "Jogada</button></div></div>";
+        (premiumAtivo ? "" : LOCK_SVG) + "Jogada</button></div>" +
+        '<div class="casa-acoes zerada-acao">' +
+        (casa.bancaZeradaEm
+          ? '<button type="button" class="btn-desmarcar" data-act="desmarcar-zerada" data-id="' +
+            casa.id + '" aria-label="Desmarcar banca zerada de ' + esc(casa.nome) +
+            '">Desmarcar banca zerada</button>'
+          : '<button type="button" class="btn-zerar" data-act="zerar-banca" data-id="' +
+            casa.id + '" aria-label="Marcar que zerei a banca em ' + esc(casa.nome) +
+            '">' + FLAG_SVG + "Zerei a banca</button>") +
+        "</div></div>";
     });
   }
   html += "</section>";
-  } /* fim aba geral: ações + casas */
-
-  /* resultado por mês */
-  var mesesMap = {}, mesesOrdem = [];
-  movs.forEach(function(m){
-    if(m.tipo === "inicial") return;
-    var ym = m.data.slice(0,7);
-    if(!(ym in mesesMap)){ mesesMap[ym] = 0; mesesOrdem.push(ym); }
-    mesesMap[ym] += m.tipo === "saque" ? m.valorCents : -m.valorCents;
-  });
-  mesesOrdem.sort();
-  var ultimos = mesesOrdem.slice(-6);
-  if(aba === "geral" && ultimos.length > 1){
-    var maxMes = 1;
-    ultimos.forEach(function(ym){ maxMes = Math.max(maxMes, Math.abs(mesesMap[ym])); });
-    html += '<section aria-label="Resultado por mês"><h2>Resultado por mês</h2>' +
-      '<p class="sub">Saques menos depósitos de cada mês.</p><div class="grafico">' +
-      ultimos.map(function(ym){
-        var v = mesesMap[ym];
-        var altura = Math.max(6, (Math.abs(v)/maxMes)*72);
-        var mes = Number(ym.split("-")[1]);
-        return '<div class="col"><span class="val money ' + (v >= 0 ? "pos" : "neg") + '">' +
-          esc(fmtSigned(v).replace(",00","")) + '</span><div class="bar" style="height:' + altura +
-          "px;background:var(" + (v >= 0 ? "--pos" : "--neg") + ')"></div><span class="mes">' +
-          esc(MESES_CURTOS[mes-1] || "") + "</span></div>";
-      }).join("") + "</div></section>";
-  }
+  } /* fim aba casas: ações + resumo */
 
   /* por tema (secundário) */
   var porTema = {};
@@ -1064,14 +1234,14 @@ function render(){
     var e = porTema[m.tema] || (porTema[m.tema] = {depositos:0,saques:0,inicial:0});
     if(m.tipo === "deposito") e.depositos += m.valorCents;
     else if(m.tipo === "saque") e.saques += m.valorCents;
-    else e.inicial += m.valorCents;
+    else if(m.tipo === "inicial") e.inicial += m.valorCents;
   });
   var temasLista = Object.keys(porTema).map(function(tema){
     var t = porTema[tema];
     return { tema:tema, depositos:t.depositos, saques:t.saques, inicial:t.inicial,
       saldo:t.saques - t.depositos - t.inicial };
   }).sort(function(a,b){ return a.saldo - b.saldo; });
-  if(aba === "geral" && temasLista.length){
+  if(aba === "casas" && temasLista.length){
     html += '<section aria-label="Resumo por tema"><h2 class="menor">Por tema (secundário)</h2>' +
       '<p class="sub">Só pra conferir o tema de cada lançamento. Toca num tema pra filtrar o histórico.</p>' +
       '<div class="lista">' + temasLista.map(function(t){
@@ -1086,7 +1256,7 @@ function render(){
   }
 
   /* histórico */
-  if(aba === "geral" && movs.length){
+  if(aba === "casas" && movs.length){
     var hist = movs.filter(function(m){
       return (filtroCasa === null || m.casaId === filtroCasa) &&
         (filtroTipo === null || m.tipo === filtroTipo) &&
@@ -1098,7 +1268,9 @@ function render(){
       '<button type="button" class="fchip' + (filtroTipo === "deposito" ? " on" : "") +
       '" data-act="filtro-tipo" data-tipo="deposito" aria-pressed="' + (filtroTipo === "deposito") + '">Depósitos</button>' +
       '<button type="button" class="fchip' + (filtroTipo === "saque" ? " on" : "") +
-      '" data-act="filtro-tipo" data-tipo="saque" aria-pressed="' + (filtroTipo === "saque") + '">Saques</button>';
+      '" data-act="filtro-tipo" data-tipo="saque" aria-pressed="' + (filtroTipo === "saque") + '">Saques</button>' +
+      '<button type="button" class="fchip' + (filtroTipo === "zerou" ? " on" : "") +
+      '" data-act="filtro-tipo" data-tipo="zerou" aria-pressed="' + (filtroTipo === "zerou") + '">Banca zerada</button>';
     if(filtroCasa !== null){
       html += '<button type="button" class="fchip on" data-act="filtrar-casa" data-id="' + filtroCasa + '">' +
         esc(nomeCasa(filtroCasa)) + " ✕</button>";
@@ -1124,14 +1296,17 @@ function render(){
           (g.resultado >= 0 ? "pos" : "neg") + '">' + esc(fmtSigned(g.resultado)) + '</span></div><div class="lista">' +
           g.itens.map(function(m){
             var saque = m.tipo === "saque";
+            var zerou = m.tipo === "zerou";
             return '<button type="button" class="item" data-act="editar-mov" data-id="' + m.id +
-              '" aria-label="Editar ' + esc(TIPO_LABEL[m.tipo]) + " de " + esc(fmt(m.valorCents)) +
+              '" aria-label="Editar ' + esc(TIPO_LABEL[m.tipo]) +
+              (zerou ? "" : " de " + esc(fmt(m.valorCents))) +
               " em " + esc(nomeCasa(m.casaId)) + '"><span class="sinal ' + (saque ? "pos" : "neg") +
-              '" aria-hidden="true">' + (saque ? "+" : "−") + '</span><span class="grow"><span class="t1">' +
+              '" aria-hidden="true">' + (saque ? "+" : zerou ? "0" : "−") + '</span><span class="grow"><span class="t1">' +
               esc(TIPO_LABEL[m.tipo]) + " · " + esc(nomeCasa(m.casaId)) +
               (m.tema ? " · Tema: " + esc(m.tema) : "") + '</span><span class="t2">' + esc(fmtData(m.data)) +
               (m.observacao ? " · " + esc(m.observacao) : "") + '</span></span><span class="valor money ' +
-              (saque ? "pos" : "neg") + '">' + (saque ? "+" : "−") + " " + esc(fmt(m.valorCents)) +
+              (saque ? "pos" : zerou ? "dim" : "neg") + '">' +
+              (zerou ? esc(fmt(0)) : (saque ? "+" : "−") + " " + esc(fmt(m.valorCents))) +
               "</span></button>";
           }).join("") + "</div>";
       });
@@ -1139,39 +1314,79 @@ function render(){
     html += "</section>";
   }
 
-  /* aba Jogos (Premium) */
-  if(aba === "jogos") html += premiumAtivo ? renderJogos() : renderJogosBloqueado();
+  /* abas Premium */
+  if(aba === "jogos") html += premiumAtivo ? renderJogos() : renderBloqueado("jogos");
+  else if(aba === "premios") html += premiumAtivo ? renderPremios() : renderBloqueado("premios");
+  else if(aba === "graficos") html += premiumAtivo ? renderGraficos() : renderBloqueado("graficos");
 
-  if(premiumAtivo){
+  if(premiumAtivo && aba === "geral"){
     html += '<div class="premium-ativo"><div><b>Premium ativo</b>' +
       "<p>Liberado neste aparelho (" + esc(aparelhoId) + ").</p></div>" +
       '<button type="button" data-act="premium">Ver detalhes</button></div>';
   }
 
-  /* backup (Premium) */
-  html += '<section aria-label="Backup dos dados"><h2 class="menor">Backup' +
-    (premiumAtivo ? "" : " " + LOCK_SVG) + "</h2>" +
-    '<p class="sub">Os dados ficam salvos neste aparelho. Exporta um backup de vez em quando pra não perder nada se trocar de celular.' +
-    (premiumAtivo ? "" : " Exportar e importar fazem parte do Premium.") + "</p>" +
-    '<div class="backup"><button type="button" data-act="exportar">' +
-    (premiumAtivo ? "⬇" : LOCK_SVG) + ' Exportar backup</button>' +
-    '<button type="button" data-act="importar">' +
-    (premiumAtivo ? "⬆" : LOCK_SVG) + " Importar backup</button></div></section>" +
-    '<p class="credito">Criado por <b>Jeison Vargas</b></p>' +
-    '<p class="versao"><span>Versão 28/12 — casa da última alteração por primeiro</span></p>';
+  /* backup liberado no free (na visão geral), sem cadeado Premium */
+  if(aba === "geral") html += '<section aria-label="Backup dos dados"><h2 class="menor">Backup</h2>' +
+    '<p class="sub">Os dados ficam salvos neste aparelho. Exporta um backup de vez em quando pra não perder nada se trocar de celular.</p>' +
+    '<div class="backup"><button type="button" data-act="exportar">⬇ Exportar backup</button>' +
+    '<button type="button" data-act="importar">⬆ Importar backup</button></div></section>';
+  html += '<p class="credito">Criado por <b>Jeison Vargas</b></p>' +
+    '<p class="versao"><span>Versão 28/12 — backup liberado no free</span></p>' +
+    navInferiorHTML();
 
   document.getElementById("app").innerHTML = html;
 }
 
-/* ---------- aba Jogos bloqueada (free) ---------- */
-function renderJogosBloqueado(){
+/* ---------- barra inferior: Visão geral · Casas · Jogos · Prêmios · Gráficos ---------- */
+function navIco(paths){
+  return '<svg class="nav-ico" width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+    paths + "</svg>";
+}
+var NAV_ABAS = [
+  { id:"geral", rotulo:"Visão geral", premium:false,
+    ico: navIco('<path d="M4 20V10M10 20V4M16 20v-8M22 20H2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>') },
+  { id:"casas", rotulo:"Casas", premium:false,
+    ico: navIco('<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M2 21h20M16 9h3a1 1 0 0 1 1 1v11M7 7h3M7 11h3M7 15h3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>') },
+  { id:"jogos", rotulo:"Jogos", premium:true,
+    ico: navIco('<path d="M12 3c3.2 5 8 8 8 11.7a4.4 4.4 0 0 1-6.9 3.6c.6 2 1.4 3.4 2.5 4.7H8.4c1.1-1.3 1.9-2.7 2.5-4.7A4.4 4.4 0 0 1 4 14.7C4 11 8.8 8 12 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>') },
+  { id:"premios", rotulo:"Prêmios", premium:true,
+    ico: navIco('<path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4M12 14v3M8.5 20h7M12 17l-1.5 3h3L12 17z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>') },
+  { id:"graficos", rotulo:"Gráficos", premium:true,
+    ico: navIco('<path d="M3 3v18h18M7 15l4-5 3.5 3L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>') }
+];
+function navInferiorHTML(){
+  return '<nav class="bottom-nav" aria-label="Abas do controle"><div class="bottom-nav-inner" role="tablist">' +
+    NAV_ABAS.map(function(a){
+      var travada = a.premium && !premiumAtivo;
+      return '<button type="button" role="tab" data-act="aba" data-aba="' + a.id +
+        '" aria-selected="' + (aba === a.id) + '" aria-label="' + esc(a.rotulo) +
+        (travada ? " (Premium)" : "") + '">' +
+        (travada ? '<span class="nav-lock">' + LOCK_SVG + "</span>" : "") +
+        a.ico + "<span>" + esc(a.rotulo) + "</span></button>";
+    }).join("") + "</div></nav>";
+}
+function paginaHead(titulo, sub){
+  return '<div class="pagina-head"><h1>' + esc(titulo) + "</h1><p>" + esc(sub) + "</p></div>";
+}
+
+/* ---------- abas Premium bloqueadas (free) ---------- */
+function renderBloqueado(qual){
+  var info = {
+    jogos: { titulo:"A aba Jogos é Premium",
+      texto:"Registra cada jogada — jogo, casa, quanto entrou e o prêmio que pegou — " +
+        "e descobre onde cada jogo te paga e onde só te come saldo." },
+    premios: { titulo:"A aba Prêmios é Premium",
+      texto:"Todos os prêmios que tu pegou num lugar só: total, maiores prêmios, " +
+        "multiplicador de cada um e o histórico completo." },
+    graficos: { titulo:"A aba Gráficos é Premium",
+      texto:"A linha da tua recuperação subindo em direção ao zero, o resultado " +
+        "por mês, por casa e os prêmios ao longo do tempo." }
+  }[qual] || { titulo:"Recurso Premium", texto:"" };
   var nomes = state.catalogoJogos.map(function(c){ return c.nome; });
   var previa = nomes.slice(0, 10).join(", ");
-  return '<section class="teaser" aria-label="Jogos — recurso Premium">' +
+  return '<section class="teaser" aria-label="' + esc(info.titulo) + '">' +
     '<div class="cadeado">' + LOCK_SVG_G + "</div>" +
-    "<h2>A aba Jogos é Premium</h2>" +
-    "<p>Registra cada jogada — jogo, casa, quanto entrou e o prêmio que pegou — " +
-    "e descobre onde cada jogo te paga e onde só te come saldo.</p>" +
+    "<h2>" + esc(info.titulo) + "</h2><p>" + esc(info.texto) + "</p>" +
     beneficiosHTML() +
     (nomes.length
       ? '<p class="jogos-previa">Já vem com <b>' + nomes.length +
@@ -1181,7 +1396,196 @@ function renderJogosBloqueado(){
     '<button type="button" class="btn-premium" data-act="premium">' + LOCK_SVG +
     "Desbloquear por " + esc(PREMIUM_PRECO) + " — pagamento único</button>" +
     '<p class="premium-nota">Preço de lançamento, depois sobe. ' +
-    "No free continua liberado: casas, depósitos, saques, saldo e histórico.</p></section>";
+    "No free continua liberado: visão geral, casas, depósitos, saques, saldo e histórico.</p></section>";
+}
+
+/* ---------- aba Prêmios (Premium) ---------- */
+function premioItemHTML(j, posicao){
+  var mult = (j.apostaCents !== null && j.apostaCents > 0)
+    ? '<span class="mult money">' + esc(fmtMultiplicador(j.apostaCents, j.premioCents)) + "</span>" : "";
+  return '<button type="button" class="item" data-act="editar-jogada" data-id="' + j.id +
+    '" aria-label="Editar jogada ' + esc(j.nome) + '">' +
+    '<span class="sinal ouro" aria-hidden="true">' + TROPHY_SVG + '</span>' +
+    '<span class="grow"><span class="t1">' +
+    (posicao ? posicao + "º · " : "") + esc(j.nome) + mult + '</span>' +
+    '<span class="t2 money">' + esc(fmtData(j.data)) +
+    (j.casaId !== null ? " · " + esc(nomeCasa(j.casaId)) : "") +
+    (j.provedor ? " · " + esc(j.provedor) : "") +
+    (j.apostaCents !== null ? " · entrou " + esc(fmt(j.apostaCents)) : "") +
+    (j.observacao ? " · " + esc(j.observacao) : "") + "</span></span>" +
+    '<span class="valor money pos">+ ' + esc(fmt(j.premioCents)) + "</span></button>";
+}
+function renderPremios(){
+  var premios = state.jogos.filter(function(j){ return (j.premioCents || 0) > 0; });
+  var html = paginaHead("Prêmios",
+    "Registro dos prêmios que tu pegou nas jogadas. Prêmio é só acompanhamento — " +
+    "o saldo de recuperação só mexe com depósito e saque.");
+  if(!premios.length){
+    html += '<div class="vazio"><h3>Nenhum prêmio registrado ainda</h3>' +
+      "<p>Quando pegar um prêmio, registra a jogada na aba Jogos (ou aqui embaixo) " +
+      "com o valor que entrou e o prêmio — ele aparece nesta lista com o multiplicador.</p>" +
+      '<button type="button" data-act="nova-jogada">Registrar jogada</button></div>';
+    return html;
+  }
+  var total = 0;
+  premios.forEach(function(j){ total += j.premioCents; });
+  var maiores = premios.slice().sort(function(a,b){ return b.premioCents - a.premioCents; });
+  var media = Math.round(total / premios.length);
+  html += '<div class="stats3">' +
+    '<div class="stat"><p class="k">Total em prêmios</p><p class="v money pos">' + esc(fmt(total)) + "</p></div>" +
+    '<div class="stat"><p class="k">Prêmios pegos</p><p class="v money">' + premios.length + "</p></div>" +
+    '<div class="stat"><p class="k">Maior prêmio</p><p class="v money" style="color:var(--gold)">' +
+    esc(fmt(maiores[0].premioCents)) + "</p></div></div>" +
+    '<p class="stats-linha money">Prêmio médio de ' + esc(fmt(media)) +
+    " · maior prêmio no jogo " + esc(maiores[0].nome) + " em " + esc(fmtData(maiores[0].data)) + ".</p>" +
+    '<section aria-label="Maiores prêmios"><h2 class="menor">Maiores prêmios</h2>' +
+    '<div class="lista">' + maiores.slice(0,5).map(function(j,i){
+      return premioItemHTML(j, i+1);
+    }).join("") + "</div></section>" +
+    '<section aria-label="Todos os prêmios"><div class="sec-head"><h2 class="menor">Todos os prêmios</h2>' +
+    '<button type="button" class="btn-nova" data-act="nova-jogada">+ Registrar jogada</button></div>' +
+    '<p class="sub">Do mais recente pro mais antigo. Toca num prêmio pra editar a jogada.</p>' +
+    '<div class="lista">' + premios.map(function(j){ return premioItemHTML(j, 0); }).join("") +
+    "</div></section>";
+  return html;
+}
+
+/* ---------- aba Gráficos (Premium) ---------- */
+function barrasMesHTML(titulo, sub, valoresPorMes, positivoVerde){
+  var meses = Object.keys(valoresPorMes).sort().slice(-6);
+  if(meses.length < 1) return "";
+  var max = 1;
+  meses.forEach(function(ym){ max = Math.max(max, Math.abs(valoresPorMes[ym])); });
+  return '<section aria-label="' + esc(titulo) + '"><h2 class="menor">' + esc(titulo) + "</h2>" +
+    '<p class="sub">' + esc(sub) + '</p><div class="grafico">' +
+    meses.map(function(ym){
+      var v = valoresPorMes[ym];
+      var altura = Math.max(6, (Math.abs(v)/max)*72);
+      var mes = Number(ym.split("-")[1]);
+      var cor = positivoVerde ? "--gold" : (v >= 0 ? "--pos" : "--neg");
+      return '<div class="col"><span class="val money ' +
+        (positivoVerde ? "" : (v >= 0 ? "pos" : "neg")) + '">' +
+        esc((positivoVerde ? fmt(v) : fmtSigned(v)).replace(",00","")) +
+        '</span><div class="bar" style="height:' + altura + "px;background:var(" + cor +
+        ')"></div><span class="mes">' + esc(MESES_CURTOS[mes-1] || "") + "</span></div>";
+    }).join("") + "</div></section>";
+}
+function renderGraficos(){
+  var html = paginaHead("Gráficos",
+    "Tua recuperação ao longo do tempo, o resultado por mês e por casa, e os prêmios no tempo.");
+  var movs = state.movimentos.filter(function(m){ return m.tipo !== "zerou"; });
+
+  /* linha da recuperação: saldo acumulado por dia */
+  html += '<section aria-label="Linha da recuperação"><h2 class="menor">Linha da recuperação</h2>' +
+    '<p class="sub">Teu saldo geral ao longo do tempo, em direção ao zero (linha tracejada).</p>';
+  if(!movs.length){
+    html += '<div class="vazio"><h3>Ainda sem movimentações</h3>' +
+      "<p>Registra depósitos e saques na aba Casas que a linha da recuperação aparece aqui.</p>" +
+      '<button type="button" data-act="aba" data-aba="casas">Ir para Casas</button></div>';
+  } else {
+    var porDia = {};
+    movs.forEach(function(m){
+      var delta = m.tipo === "saque" ? m.valorCents : -m.valorCents;
+      porDia[m.data] = (porDia[m.data] || 0) + delta;
+    });
+    var dias = Object.keys(porDia).sort();
+    var acumulado = 0, pontos = [{ data:dias[0], saldo:0 }];
+    dias.forEach(function(d){
+      acumulado += porDia[d];
+      pontos.push({ data:d, saldo:acumulado });
+    });
+    var min = 0, max = 0;
+    pontos.forEach(function(pt){
+      min = Math.min(min, pt.saldo); max = Math.max(max, pt.saldo);
+    });
+    if(max === min) max = min + 100;
+    var W = 640, H = 240, PL = 8, PR = 8, PT = 18, PB = 18;
+    function x(i){ return PL + (pontos.length === 1 ? (W-PL-PR)/2
+      : (i/(pontos.length-1))*(W-PL-PR)); }
+    function y(v){ return PT + ((max - v)/(max - min))*(H-PT-PB); }
+    var linha = pontos.map(function(pt,i){
+      return x(i).toFixed(1) + "," + y(pt.saldo).toFixed(1);
+    }).join(" ");
+    var ultimo = pontos[pontos.length-1];
+    html += '<div class="grafico-card"><svg viewBox="0 0 ' + W + " " + H +
+      '" role="img" aria-label="Saldo atual ' + esc(fmtSigned(ultimo.saldo)) +
+      ", desde " + esc(fmtData(dias[0])) + '">' +
+      '<line x1="' + PL + '" x2="' + (W-PR) + '" y1="' + y(0).toFixed(1) + '" y2="' +
+      y(0).toFixed(1) + '" stroke="var(--gold)" stroke-width="1.6" stroke-dasharray="6 6"/>' +
+      '<polygon points="' + x(0).toFixed(1) + "," + y(0).toFixed(1) + " " + linha + " " +
+      x(pontos.length-1).toFixed(1) + "," + y(0).toFixed(1) +
+      '" fill="var(--gold)" opacity="0.14"/>' +
+      '<polyline points="' + linha + '" fill="none" stroke="var(--gold)" ' +
+      'stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<circle cx="' + x(pontos.length-1).toFixed(1) + '" cy="' + y(ultimo.saldo).toFixed(1) +
+      '" r="6" fill="var(--gold)"/></svg>' +
+      '<div class="grafico-legenda"><span>Começou em <b>' + esc(fmtData(dias[0])) + "</b></span>" +
+      '<span>Saldo atual <b class="money ' + classeResultado(ultimo.saldo) + '">' +
+      esc(fmtSigned(ultimo.saldo)) + "</b></span>" +
+      (min < 0 ? '<span>Pior ponto <b class="money neg">' + esc(fmtSigned(min)) + "</b></span>" : "") +
+      (ultimo.saldo < 0
+        ? '<span>Faltam <b class="money">' + esc(fmt(-ultimo.saldo)) + "</b> pra zerar</span>"
+        : "<span>Recuperado por completo</span>") +
+      "</div></div>";
+  }
+  html += "</section>";
+
+  /* resultado por mês */
+  var resultadoMes = {};
+  movs.forEach(function(m){
+    if(m.tipo === "inicial") return;
+    var ym = m.data.slice(0,7);
+    resultadoMes[ym] = (resultadoMes[ym] || 0) +
+      (m.tipo === "saque" ? m.valorCents : -m.valorCents);
+  });
+  html += barrasMesHTML("Resultado por mês", "Saques menos depósitos de cada mês.", resultadoMes, false);
+
+  /* resultado por casa */
+  if(state.casas.length){
+    var porCasa = {};
+    movs.forEach(function(m){
+      porCasa[m.casaId] = (porCasa[m.casaId] || 0) +
+        (m.tipo === "saque" ? m.valorCents : -m.valorCents);
+    });
+    var linhas = state.casas.map(function(c){
+      return { nome:c.nome, saldo:porCasa[c.id] || 0, zerada:!!c.bancaZeradaEm };
+    }).sort(function(a,b){ return b.saldo - a.saldo; });
+    var maxCasa = 1;
+    linhas.forEach(function(l){ maxCasa = Math.max(maxCasa, Math.abs(l.saldo)); });
+    html += '<section aria-label="Resultado por casa"><h2 class="menor">Resultado por casa</h2>' +
+      '<p class="sub">Saldo de cada casa, da melhor pra pior.</p><div class="grafico-card">' +
+      linhas.map(function(l){
+        return '<div class="barra-h"><div class="linha-top"><span class="nome">' +
+          esc(l.nome) + (l.zerada ? ' <span class="dim">(banca zerada)</span>' : "") +
+          '</span><span class="valor money ' + classeResultado(l.saldo) + '">' +
+          esc(fmtSigned(l.saldo)) + '</span></div><div class="trilho"><i style="width:' +
+          Math.max(2, (Math.abs(l.saldo)/maxCasa)*100) + "%;background:var(" +
+          (l.saldo >= 0 ? "--pos" : "--neg") + ')"></i></div></div>';
+      }).join("") + "</div></section>";
+  }
+
+  /* prêmios no tempo + maiores prêmios */
+  var premios = state.jogos.filter(function(j){ return (j.premioCents || 0) > 0; });
+  if(premios.length){
+    var premiosMes = {};
+    premios.forEach(function(j){
+      var ym = j.data.slice(0,7);
+      premiosMes[ym] = (premiosMes[ym] || 0) + j.premioCents;
+    });
+    html += barrasMesHTML("Prêmios por mês", "Total de prêmios pegos em cada mês.", premiosMes, true);
+    var maiores = premios.slice().sort(function(a,b){ return b.premioCents - a.premioCents; }).slice(0,5);
+    html += '<section aria-label="Maiores prêmios"><h2 class="menor">Maiores prêmios</h2>' +
+      '<div class="lista">' + maiores.map(function(j,i){
+        return premioItemHTML(j, i+1);
+      }).join("") + "</div>" +
+      '<p class="sub" style="margin-top:10px">Lista completa na aba Prêmios.</p></section>';
+  } else {
+    html += '<section aria-label="Prêmios no tempo"><h2 class="menor">Prêmios no tempo</h2>' +
+      '<div class="vazio"><h3>Nenhum prêmio registrado ainda</h3>' +
+      "<p>Registra as jogadas com prêmio na aba Jogos que o gráfico de prêmios aparece aqui.</p>" +
+      '<button type="button" data-act="aba" data-aba="jogos">Ir para Jogos</button></div></section>';
+  }
+  return html;
 }
 
 /* ---------- aba Jogos ---------- */
@@ -1688,8 +2092,8 @@ function sheetPremium(){
     abrirSheet("Premium", '<div class="premium-sheet">' +
       '<div class="premium-preco"><span class="selo">Premium ativo</span>' +
       '<p class="valor" style="font-size:30px">Tudo liberado ✓</p>' +
-      '<p class="detalhe">A aba Jogos, os filtros e o backup estão liberados ' +
-      "neste aparelho.</p></div>" +
+      '<p class="detalhe">As abas Jogos, Prêmios e Gráficos e os filtros ' +
+      "estão liberados neste aparelho.</p></div>" +
       '<p class="free-nota">Número deste aparelho:</p>' +
       '<span class="aparelho-id">' + esc(aparelhoId) + "</span>" +
       '<p class="premium-nota">O código vale só neste aparelho. Se trocar de celular ' +
@@ -1706,10 +2110,20 @@ function sheetPremium(){
     '<p class="valor money">' + esc(PREMIUM_PRECO) + "</p>" +
     '<p class="detalhe"><b>Pagamento único, acesso vitalício neste aparelho.</b><br>' +
     "Preço de lançamento — depois sobe.</p></div>" +
+    '<p class="free-nota" style="margin-top:16px">No free tu já controla casas, ' +
+    "depósitos, saques e o saldo. O <b>Premium</b> transforma isso num painel completo: " +
+    "tu passa a enxergar <b>onde ganha, onde perde e quanto falta recuperar</b> — " +
+    "por jogo, por casa e por provedor, com os números na tua frente em vez de " +
+    "ficar só na sensação.</p>" +
     '<h3 style="margin:18px 0 0;font-size:16px;font-weight:800">O que o Premium libera</h3>' +
     beneficiosHTML() +
-    '<p class="free-nota">No free continua liberado: cadastrar casas, lançar ' +
-    "depósitos e saques, ver o saldo geral, o resumo por casa e o histórico.</p>" +
+    '<p class="free-nota"><b>Sem promessa de ganho:</b> cassino envolve risco e nenhum ' +
+    "app muda isso. O que o Premium faz é te dar controle e organização pra jogar com " +
+    "consciência, acompanhar tua recuperação e decidir com base nos teus números reais.</p>" +
+    '<p class="free-nota">No free continua liberado: visão geral, cadastrar casas, lançar ' +
+    "depósitos e saques, ver o saldo geral, o resumo por casa, o histórico e o " +
+    "backup dos teus dados (exportar e importar).</p>" +
+    '<h3 style="margin:22px 0 0;font-size:16px;font-weight:800">Como desbloquear em 3 passos</h3>' +
     '<ol class="passos">' +
     "<li><h3>Faz o Pix de " + esc(PREMIUM_PRECO) + "</h3>" +
     "<p>Chave Pix:</p>" +
@@ -1801,7 +2215,7 @@ function sheetCasa(casa){
       var inicial = inicialRaw ? parseMoney(inicialRaw) : 0;
       if(inicial === null){ mostrarErro("Confere o valor do negativo inicial."); return; }
       var nova = { id: state.seqCasa++, nome: nome.slice(0,80), observacao: obs.slice(0,160),
-        ultimaAtividade: proximaAtividade() };
+        bancaZeradaEm: "", ultimaAtividade: proximaAtividade() };
       state.casas.unshift(nova); /* cadastro novo entra por primeiro */
       if(inicial > 0){
         state.movimentos.unshift({
@@ -1836,8 +2250,103 @@ function sheetCasa(casa){
   }
 }
 
+/* Folha do flag "zerei a banca": marcar numa casa ou editar o registro
+   que ficou no histórico. Não mexe em valor nenhum. */
+function sheetZerou(opts){
+  var mov = opts.mov || null;
+  var casaId = mov ? mov.casaId : opts.casa.id;
+  var html = '<form id="form-zerou">' +
+    '<p class="ajuda" style="margin:0 0 16px;font-size:14px;color:var(--dim);line-height:1.55">' +
+    "Marca que a sessão nessa casa acabou zerada. A casa ganha o selo " +
+    "“Banca zerada” com a data e fica registrado no histórico — " +
+    "mas <b>não muda conta nenhuma</b>: o negativo continua contando no " +
+    "saldo e na recuperação. Ao registrar um novo depósito ou saque, " +
+    "a casa volta a ficar ativa e o selo some sozinho.</p>" +
+    campo("zerou-casa","Casa",
+      '<select id="zerou-casa">' + state.casas.map(function(c){
+        return '<option value="' + c.id + '"' + (c.id === casaId ? " selected" : "") + ">" +
+          esc(c.nome) + "</option>";
+      }).join("") + "</select>") +
+    campo("zerou-data","Data em que zerou",
+      '<input id="zerou-data" type="date" value="' + esc(mov ? mov.data : todayISO()) + '">') +
+    campo("zerou-obs","Observação — opcional",
+      '<input id="zerou-obs" placeholder="Ex.: perdi o depósito de hoje" autocomplete="off" value="' +
+      esc(mov ? mov.observacao : "") + '">') +
+    '<p class="erro" id="form-erro" role="alert"></p>' +
+    '<button type="submit" class="salvar">' +
+    (mov ? "Salvar alterações" : "Marcar banca zerada") + "</button>";
+  if(mov){
+    html += '<button type="button" class="apagar" id="apagar-zerou">Apagar este registro</button>';
+  }
+  html += "</form>";
+  abrirSheet(mov ? "Editar banca zerada" : "Zerei a banca", html);
+
+  function ehRegistroAtual(){
+    if(!mov) return false;
+    var casa = casaPorId(mov.casaId);
+    var ultimo = ultimoZerou(mov.casaId);
+    return !!(casa && casa.bancaZeradaEm === mov.data &&
+      ultimo && ultimo.id === mov.id);
+  }
+
+  document.getElementById("form-zerou").addEventListener("submit", function(e){
+    e.preventDefault();
+    var casaSel = Number(document.getElementById("zerou-casa").value);
+    var data = document.getElementById("zerou-data").value;
+    var obs = document.getElementById("zerou-obs").value.trim().slice(0,160);
+    if(!casaSel){ mostrarErro("Escolhe a casa."); return; }
+    if(!data){ mostrarErro("Escolhe a data em que zerou."); return; }
+    if(mov){
+      var atual = ehRegistroAtual();
+      var casaAnterior = mov.casaId;
+      mov.casaId = casaSel;
+      mov.data = data;
+      mov.observacao = obs;
+      if(atual){
+        var anterior = casaPorId(casaAnterior);
+        if(anterior && casaAnterior !== casaSel) anterior.bancaZeradaEm = "";
+        var novaCasa = casaPorId(casaSel);
+        if(novaCasa) novaCasa.bancaZeradaEm = data;
+      }
+      if(casaAnterior !== casaSel) tocarCasa(casaAnterior);
+      tocarCasa(casaSel);
+      toast("Registro atualizado ✓");
+    } else {
+      marcarBancaZerada(casaSel, data, obs);
+      tocarCasa(casaSel);
+      toast("Banca zerada marcada ✓");
+    }
+    state = sanitize(state);
+    save(); fecharSheet(); render();
+  });
+
+  if(mov){
+    var btnApagar = document.getElementById("apagar-zerou");
+    var confirmando = false;
+    btnApagar.addEventListener("click", function(){
+      if(!confirmando){
+        confirmando = true;
+        btnApagar.textContent = "Confirmar: apagar este registro";
+        btnApagar.classList.add("confirmar");
+        return;
+      }
+      var atual = ehRegistroAtual();
+      if(atual){
+        var casa = casaPorId(mov.casaId);
+        if(casa) casa.bancaZeradaEm = "";
+      }
+      state.movimentos = state.movimentos.filter(function(m){ return m.id !== mov.id; });
+      tocarCasa(mov.casaId);
+      ordenarCasas();
+      save(); fecharSheet(); render();
+      toast(atual ? "Banca zerada desmarcada" : "Registro apagado");
+    });
+  }
+}
+
 function sheetMov(opts){
   var mov = opts.mov || null;
+  if(mov && mov.tipo === "zerou"){ sheetZerou({ mov: mov }); return; }
   var ehInicial = mov && mov.tipo === "inicial";
   var tipo = ehInicial ? "inicial" : (mov ? mov.tipo : opts.tipo);
   var casaId = mov ? mov.casaId : (opts.casaId || (state.casas[0] && state.casas[0].id));
@@ -1871,8 +2380,17 @@ function sheetMov(opts){
       "O tema/jogo que tu lançou na casa — ex.: casa Okok, tema Natal. Temas já usados aparecem como sugestão.") +
     campo("mov-obs","Observação — opcional",
       '<input id="mov-obs" placeholder="Ex.: via Pix" autocomplete="off" value="' +
-      esc(mov ? mov.observacao : "") + '">') +
-    '<p class="erro" id="form-erro" role="alert"></p>' +
+      esc(mov ? mov.observacao : "") + '">');
+  if(!mov && !ehInicial){
+    /* Flag opcional no saque: sacou o que restou e encerrou zerado. */
+    html += '<div id="flag-zerou-wrap"' + (tipo === "saque" ? "" : ' style="display:none"') + ">" +
+      '<button type="button" class="flag-toggle" id="flag-zerou" aria-pressed="false">' +
+      '<span class="caixa" aria-hidden="true"></span>' +
+      '<span class="flag-texto"><b>Zerei a banca nesta casa</b>' +
+      "<span>Marca a casa como banca zerada nesta data e registra no histórico. " +
+      "Não muda conta nenhuma.</span></span></button></div>";
+  }
+  html += '<p class="erro" id="form-erro" role="alert"></p>' +
     '<button type="submit" class="salvar' + (tipo === "saque" ? " saq" : "") + '" id="mov-salvar">' +
     (mov ? "Salvar alterações" : tipo === "saque" ? "Registrar saque" : "Registrar depósito") + "</button>";
   if(mov){
@@ -1882,6 +2400,19 @@ function sheetMov(opts){
   abrirSheet(titulo(), html);
   if(!mov) document.getElementById("mov-valor").focus();
 
+  var flagZerou = false;
+  var flagBtn = document.getElementById("flag-zerou");
+  function pintarFlag(){
+    if(!flagBtn) return;
+    flagBtn.setAttribute("aria-pressed", String(flagZerou));
+    flagBtn.querySelector(".caixa").innerHTML = flagZerou ? CHECK_SVG : "";
+  }
+  if(flagBtn){
+    flagBtn.addEventListener("click", function(){
+      flagZerou = !flagZerou;
+      pintarFlag();
+    });
+  }
   function setTipo(novo){
     tipo = novo;
     document.getElementById("seg-dep").setAttribute("aria-pressed", String(tipo === "deposito"));
@@ -1890,6 +2421,11 @@ function sheetMov(opts){
     btn.className = "salvar" + (tipo === "saque" ? " saq" : "");
     if(!mov) btn.textContent = tipo === "saque" ? "Registrar saque" : "Registrar depósito";
     overlay.querySelector(".sheet-head h2").textContent = titulo();
+    var wrap = document.getElementById("flag-zerou-wrap");
+    if(wrap){
+      wrap.style.display = tipo === "saque" ? "" : "none";
+      if(tipo !== "saque"){ flagZerou = false; pintarFlag(); }
+    }
   }
   if(!ehInicial){
     document.getElementById("seg-dep").addEventListener("click", function(){ setTipo("deposito"); });
@@ -1916,7 +2452,19 @@ function sheetMov(opts){
     } else {
       dados.id = state.seqMov++;
       state.movimentos.push(dados);
-      toast(tipo === "saque" ? "Saque registrado ✓" : "Depósito registrado ✓");
+      var casaSelObj = casaPorId(casaSel);
+      if(tipo === "saque" && flagZerou){
+        marcarBancaZerada(casaSel, data, "");
+        toast("Saque registrado ✓ Banca zerada marcada");
+      } else if(casaSelObj && casaSelObj.bancaZeradaEm){
+        /* Voltou a movimentar: casa ativa de novo, selo some (o registro
+           de quando zerou continua no histórico). */
+        casaSelObj.bancaZeradaEm = "";
+        toast((tipo === "saque" ? "Saque" : "Depósito") +
+          " registrado ✓ Casa ativa de novo");
+      } else {
+        toast(tipo === "saque" ? "Saque registrado ✓" : "Depósito registrado ✓");
+      }
     }
     /* Alterou o lançamento (tema incluso): a casa sobe pro início. Se o
        lançamento trocou de casa, a anterior também foi alterada. */
@@ -2291,7 +2839,6 @@ function sheetJogada(opts){
 
 /* ---------- backup ---------- */
 function exportar(){
-  if(!exigirPremium()) return;
   var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -2304,7 +2851,6 @@ function exportar(){
 }
 var importFile = document.getElementById("importFile");
 importFile.addEventListener("change", function(){
-  if(!premiumAtivo){ importFile.value = ""; sheetPremium(); return; }
   var file = importFile.files && importFile.files[0];
   importFile.value = "";
   if(!file) return;
@@ -2337,8 +2883,7 @@ document.addEventListener("click", function(e){
   var ACOES_PREMIUM = { "novo-jogo":1, "editar-jogo":1, "nova-jogada":1,
     "editar-jogada":1, "filtro-casa-jogos":1, "filtro-jogo":1,
     "filtro-provedor":1, "filtro-provedor-catalogo":1,
-    "filtro-periodo-jogos":1, "limpar-filtros-jogos":1,
-    "exportar":1, "importar":1 };
+    "filtro-periodo-jogos":1, "limpar-filtros-jogos":1 };
   if(ACOES_PREMIUM[act] && !exigirPremium()) return;
   if(act === "fechar") fecharSheet();
   else if(act === "premium") sheetPremium();
@@ -2348,6 +2893,20 @@ document.addEventListener("click", function(e){
   else if(act === "editar-casa"){
     var id = Number(btn.getAttribute("data-id"));
     sheetCasa(state.casas.filter(function(c){ return c.id === id; })[0] || null);
+  }
+  else if(act === "zerar-banca"){
+    var casaZerar = casaPorId(Number(btn.getAttribute("data-id")));
+    if(casaZerar) sheetZerou({ casa: casaZerar });
+  }
+  else if(act === "desmarcar-zerada"){
+    var casaDesmarcar = casaPorId(Number(btn.getAttribute("data-id")));
+    if(casaDesmarcar){
+      desmarcarBancaZerada(casaDesmarcar.id);
+      tocarCasa(casaDesmarcar.id);
+      ordenarCasas();
+      save(); render();
+      toast("Banca zerada desmarcada — casa ativa");
+    }
   }
   else if(act === "mov"){
     sheetMov({ tipo: btn.getAttribute("data-tipo"),
@@ -2378,8 +2937,13 @@ document.addEventListener("click", function(e){
     render();
   }
   else if(act === "aba"){
-    aba = btn.getAttribute("data-aba") === "jogos" ? "jogos" : "geral";
-    render();
+    var novaAba = btn.getAttribute("data-aba");
+    if(["geral","casas","jogos","premios","graficos"].indexOf(novaAba) >= 0 &&
+       novaAba !== aba){
+      aba = novaAba;
+      render();
+      window.scrollTo(0, 0);
+    }
   }
   else if(act === "novo-jogo") sheetCatalogo(null);
   else if(act === "editar-jogo"){
