@@ -355,10 +355,11 @@
 "use strict";
 var KEY = "controle-cassino-v1";
 var state = { casas: [], movimentos: [], catalogoJogos: [], jogos: [],
-  seqCasa: 1, seqMov: 1, seqCatalogo: 1, seqJogo: 1 };
+  seqCasa: 1, seqMov: 1, seqCatalogo: 1, seqJogo: 1, catalogoBaseVersao: 0 };
 var filtroCasa = null, filtroTipo = null, filtroTema = null;
 var aba = "geral";
 var filtroCasaJogos = null, filtroJogo = null, filtroProvedor = null;
+var filtroProvedorCatalogo = null; /* filtro da lista de jogos cadastrados */
 var filtroPeriodoJogos = "tudo"; /* tudo | mes | 30dias */
 
 /* ================= PREMIUM (freemium) =================
@@ -480,21 +481,24 @@ function beneficiosHTML(){
   }).join("") + "</ul>";
 }
 
-/* Catálogo inicial: semeado só na primeira abertura (sem dados salvos),
+/* Catálogo inicial: semeado na primeira abertura (sem dados salvos),
    para o comprador não cadastrar um por um. RNG/volatilidade são valores
    de referência publicados pelos provedores e podem variar conforme a
-   casa — tudo editável/apagável pelo usuário. [nome, provedor, rng, vol] */
-var JOGOS_PRE_CADASTRADOS = [
+   casa — tudo editável/apagável pelo usuário. [nome, provedor, rng, vol]
+   Versão 2 da base (28/12): saíram os jogos de crash/live (Aviator, Mines,
+   Plinko, Crazy Time etc.) e entraram os jogos pedidos pelo Jeison, cada
+   um com a volatilidade real dele. Quem já tinha a base antiga recebe a
+   troca uma única vez em migrarBaseJogos(), sem perder jogadas. */
+var JOGOS_MANTIDOS_BASE = [
   ["Fortune Tiger","PG Soft","96,81%",3],
   ["Fortune Ox","PG Soft","96,75%",3],
   ["Fortune Rabbit","PG Soft","96,75%",3],
   ["Fortune Dragon","PG Soft","96,74%",3],
   ["Fortune Mouse","PG Soft","96,75%",3],
   ["Mahjong Ways 2","PG Soft","96,95%",3],
-  ["Wild Bandito","PG Soft","96,73%",4],
+  ["Wild Bandito","PG Soft","96,73%",3],
   ["Gates of Olympus","Pragmatic Play","96,50%",5],
   ["Sweet Bonanza","Pragmatic Play","96,48%",4],
-  ["Big Bass Bonanza","Pragmatic Play","96,71%",4],
   ["Sugar Rush","Pragmatic Play","96,50%",4],
   ["Starlight Princess","Pragmatic Play","96,50%",4],
   ["The Dog House","Pragmatic Play","96,51%",4],
@@ -504,20 +508,103 @@ var JOGOS_PRE_CADASTRADOS = [
   ["Joker's Jewels","Pragmatic Play","96,50%",3],
   ["Cleocatra","Pragmatic Play","96,71%",4],
   ["Buffalo King Megaways","Pragmatic Play","96,06%",4],
-  ["5 Lions Megaways","Pragmatic Play","96,18%",4],
-  ["Spaceman","Pragmatic Play","96,50%",4],
-  ["Aviator","Spribe","97,00%",4],
-  ["Mines","Spribe","97,00%",3],
-  ["Plinko","Spribe","97,00%",3],
-  ["Dice","Spribe","97,00%",3],
-  ["JetX","SmartSoft","97,00%",4],
-  ["Crazy Time","Evolution","96,08%",4],
-  ["Lightning Roulette","Evolution","97,30%",3],
-  ["Monopoly Live","Evolution","96,23%",4],
-  ["Mega Wheel","Evolution","96,51%",3],
-  ["Lightning Dice","Evolution","96,21%",4],
-  ["Cash or Crash","Evolution","96,63%",4]
+  ["5 Lions Megaways","Pragmatic Play","96,18%",4]
 ];
+/* Jogos acrescentados na versão 2 da base, com provedor, RNG/RTP publicado
+   e volatilidade real de cada um (conferidos em 28/12/2026; nem todos são
+   de volatilidade baixa). Ficaram de fora por falta de dados confiáveis:
+   "Down Inca" (nome exato não localizado) e "Diamond Explosion" (várias
+   variantes RubyPlay com RTPs diferentes, sem saber qual é a da casa). */
+var JOGOS_NOVOS_BASE = [
+  ["Money Mouse","Pragmatic Play","96,00%",2],
+  ["Fire 88","Pragmatic Play","96,46%",4],
+  ["Asgard","Pragmatic Play","96,48%",2],
+  ["Aztec Gems","Pragmatic Play","96,52%",2],
+  ["Aztec Gems Deluxe","Pragmatic Play","96,50%",4],
+  ["Cash Patrol","Pragmatic Play","96,50%",3],
+  ["Dragon Kingdom","Pragmatic Play","96,47%",3],
+  ["Great Rhino","Pragmatic Play","96,53%",2],
+  ["Heart of Rio","Pragmatic Play","96,50%",2],
+  ["Jeitinho Brasileiro","Pragmatic Play","96,50%",2],
+  ["Mustang Gold","Pragmatic Play","96,53%",3],
+  ["3 Buzzing Wilds","Pragmatic Play","96,03%",5],
+  ["Cowboys Coins","Pragmatic Play","96,08%",5],
+  ["Fire Archer","Pragmatic Play","96,07%",4],
+  ["Hot Fiesta","Pragmatic Play","96,56%",5],
+  ["Madame Destiny Megaways","Pragmatic Play","96,56%",5],
+  ["Monster Superlanche","Pragmatic Play","96,03%",2],
+  ["Panda's Fortune","Pragmatic Play","96,17%",4],
+  ["Power of Thor Megaways","Pragmatic Play","96,55%",4],
+  ["Zombie School Megaways","Pragmatic Play","96,55%",4],
+  ["Cocktail Nights","PG Soft","96,75%",3],
+  ["Jurassic Kingdom","PG Soft","96,72%",3],
+  ["Piñata Wins","PG Soft","96,76%",3],
+  ["Wild Bounty Showdown","PG Soft","96,75%",4],
+  ["Pixie Wings","Pragmatic Play","96,67%",2],
+  ["20 Pirate Bombs","Amusnet","95,87%",1],
+  ["Easter Frog","Amusnet","96,03%",3],
+  ["Tiki Tiki Boo Boo","Amusnet","95,98%",3],
+  ["Maya Cash","RubyPlay","96,47%",3],
+  ["Elephant Stampede","RubyPlay","96,91%",4],
+  ["Egipcio Sun","RubyPlay","96,44%",3],
+  ["Vega No Limit","RubyPlay","96,88%",4],
+  ["Vulcano Rising","RubyPlay","96,46%",4],
+  ["Patriot Explosion","RubyPlay","96,33%",4],
+  ["Sweet Love","RubyPlay","96,82%",4]
+];
+var JOGOS_PRE_CADASTRADOS = JOGOS_MANTIDOS_BASE.concat(JOGOS_NOVOS_BASE);
+/* Jogos retirados da base na versão 2 (crash/live e afins). */
+var JOGOS_REMOVIDOS_BASE = ["Aviator","Big Bass Bonanza","Cash or Crash",
+  "Crazy Time","Dice","JetX","Lightning Dice","Lightning Roulette",
+  "Mega Wheel","Mines","Monopoly Live","Plinko","Spaceman"];
+var BASE_JOGOS_VERSAO = 2;
+
+function normalizarNomeJogo(nome){
+  return String(nome || "").toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, " ").trim();
+}
+/* Atualiza quem já tinha a base antiga semeada: tira os jogos removidos
+   (mas mantém qualquer um que já tenha jogada registrada, pra não apagar
+   histórico) e acrescenta os novos sem duplicar nem sobrescrever edição
+   do usuário. Roda uma vez só — depois, apagar um jogo é definitivo. */
+function migrarBaseJogos(){
+  if(!state.catalogoJogos.length) return;
+  var nomesAntigos = {};
+  JOGOS_MANTIDOS_BASE.concat(JOGOS_REMOVIDOS_BASE.map(function(n){ return [n]; }))
+    .forEach(function(j){ nomesAntigos[normalizarNomeJogo(j[0])] = true; });
+  var daBaseAntiga = state.catalogoJogos.filter(function(c){
+    return nomesAntigos[normalizarNomeJogo(c.nome)];
+  }).length;
+  if(daBaseAntiga < 3) return; /* catálogo só com jogos do próprio usuário */
+  var removidos = {};
+  JOGOS_REMOVIDOS_BASE.forEach(function(n){ removidos[normalizarNomeJogo(n)] = true; });
+  state.catalogoJogos = state.catalogoJogos.filter(function(c){
+    if(!removidos[normalizarNomeJogo(c.nome)]) return true;
+    var temJogada = state.jogos.some(function(j){
+      return j.jogoCatalogoId === c.id ||
+        normalizarNomeJogo(j.nome) === normalizarNomeJogo(c.nome);
+    });
+    return temJogada;
+  });
+  /* Wild Bandito é volatilidade média (3), não alta (4) como veio na base
+     antiga: ajusta só se ainda estiver sem edição do usuário. */
+  state.catalogoJogos.forEach(function(c){
+    if(normalizarNomeJogo(c.nome) === "wild bandito" &&
+       c.provedor === "PG Soft" && c.rng === "96,73%" &&
+       c.volatilidade === 4 && !c.observacao) c.volatilidade = 3;
+  });
+  var existentes = {};
+  state.catalogoJogos.forEach(function(c){
+    existentes[normalizarNomeJogo(c.nome)] = true;
+  });
+  JOGOS_NOVOS_BASE.forEach(function(j){
+    if(existentes[normalizarNomeJogo(j[0])]) return;
+    state.catalogoJogos.push({ id: state.seqCatalogo++, nome: j[0],
+      provedor: j[1], rng: j[2], volatilidade: j[3], observacao: "" });
+  });
+  state.catalogoJogos.sort(function(a,b){ return a.nome.localeCompare(b.nome,"pt-BR"); });
+}
 
 function load(){
   var tinhaDados = false;
@@ -532,14 +619,18 @@ function load(){
     }
   }catch(e){}
   if(!tinhaDados){
-    /* Primeira abertura: semeia o catálogo inicial. Quem já usa o app tem
-       dados salvos e nunca é sobrescrito (nem se apagar todos os jogos). */
+    /* Primeira abertura: semeia o catálogo inicial já na versão atual. */
     state.catalogoJogos = JOGOS_PRE_CADASTRADOS.map(function(j, i){
       return { id:i+1, nome:j[0], provedor:j[1], rng:j[2], volatilidade:j[3],
         observacao:"" };
     });
     state.seqCatalogo = JOGOS_PRE_CADASTRADOS.length + 1;
+    state.catalogoBaseVersao = BASE_JOGOS_VERSAO;
     state = sanitize(state);
+    save();
+  } else if(state.catalogoBaseVersao < BASE_JOGOS_VERSAO){
+    migrarBaseJogos();
+    state.catalogoBaseVersao = BASE_JOGOS_VERSAO;
     save();
   }
 }
@@ -619,7 +710,8 @@ function sanitize(d){
     seqCasa: Math.max(Number(d.seqCasa) || 0, maxCasa + 1),
     seqMov: Math.max(Number(d.seqMov) || 0, maxMov + 1),
     seqCatalogo: Math.max(Number(d.seqCatalogo) || 0, maxCatalogo + 1),
-    seqJogo: Math.max(Number(d.seqJogo) || 0, maxJogo + 1) };
+    seqJogo: Math.max(Number(d.seqJogo) || 0, maxJogo + 1),
+    catalogoBaseVersao: Math.max(0, Math.round(Number(d.catalogoBaseVersao) || 0)) };
 }
 
 var brl = new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
@@ -969,7 +1061,7 @@ function render(){
     '<button type="button" data-act="importar">' +
     (premiumAtivo ? "⬆" : LOCK_SVG) + " Importar backup</button></div></section>" +
     '<p class="credito">Criado por <b>Jeison Vargas</b></p>' +
-    '<p class="versao"><span>Versão 28/12 — Premium R$ 19,90 + jogos pré-cadastrados</span></p>';
+    '<p class="versao"><span>Versão 28/12 — base de jogos atualizada + filtro por provedor</span></p>';
 
   document.getElementById("app").innerHTML = html;
 }
@@ -1018,6 +1110,7 @@ function filtroJogosAtivo(){
 }
 function limparFiltrosJogos(){
   filtroCasaJogos = filtroJogo = filtroProvedor = null;
+  filtroProvedorCatalogo = null;
   filtroPeriodoJogos = "tudo";
 }
 function classeResultado(v){ return v < 0 ? "neg" : v > 0 ? "pos" : "dim"; }
@@ -1220,13 +1313,16 @@ function renderJogos(){
     return { jogo:c, vezes:dele.length, comPremio:comPremioC, entrou:entrouC,
       premios:premiosC, resultado:premiosC - entrouC, maiorPremio:maiorC, casasIds:casasIds };
   });
-  var catalogoVisivel = ativo
-    ? catalogoStats.filter(function(c){
-        return c.vezes > 0 &&
-          (filtroJogo === null || c.jogo.nome === filtroJogo) &&
-          (filtroProvedor === null || c.jogo.provedor === filtroProvedor);
-      })
-    : catalogoStats;
+  var catalogoVisivel = catalogoStats.filter(function(c){
+    if(filtroProvedorCatalogo === "__sem_provedor__"){
+      if(c.jogo.provedor) return false;
+    } else if(filtroProvedorCatalogo !== null &&
+              c.jogo.provedor !== filtroProvedorCatalogo) return false;
+    if(!ativo) return true;
+    return c.vezes > 0 &&
+      (filtroJogo === null || c.jogo.nome === filtroJogo) &&
+      (filtroProvedor === null || c.jogo.provedor === filtroProvedor);
+  });
 
   html += '<section aria-label="Jogos cadastrados"><div class="sec-head">' +
     "<h2>Jogos cadastrados</h2>" +
@@ -1236,6 +1332,35 @@ function renderJogos(){
     "O RNG e a volatilidade dos jogos pré-cadastrados são valores de referência e podem " +
     "variar conforme a casa: edita qualquer jogo se a tua casa mostrar outro valor.</p>";
 
+  if(catalogo.length){
+    var contagemProv = {}, semProvedor = 0;
+    catalogo.forEach(function(c){
+      if(c.provedor) contagemProv[c.provedor] = (contagemProv[c.provedor] || 0) + 1;
+      else semProvedor++;
+    });
+    var provedoresCatalogo = Object.keys(contagemProv)
+      .sort(function(a,b){ return a.localeCompare(b,"pt-BR"); });
+    html += '<p class="filtro-grupo">Filtrar por provedor</p><div class="filtros">' +
+      fchip("filtro-provedor-catalogo", 'data-nome=""',
+        "Todos · " + catalogo.length, filtroProvedorCatalogo === null) +
+      provedoresCatalogo.map(function(prov){
+        var on = filtroProvedorCatalogo === prov;
+        return fchip("filtro-provedor-catalogo", 'data-nome="' + esc(prov) + '"',
+          prov + " · " + contagemProv[prov] + (on ? " ✕" : ""), on);
+      }).join("") +
+      (semProvedor
+        ? fchip("filtro-provedor-catalogo", 'data-nome="__sem_provedor__"',
+            "Sem provedor · " + semProvedor +
+            (filtroProvedorCatalogo === "__sem_provedor__" ? " ✕" : ""),
+            filtroProvedorCatalogo === "__sem_provedor__")
+        : "") +
+      "</div>" +
+      (filtroProvedorCatalogo !== null
+        ? '<p class="sub" style="margin-top:8px">Mostrando ' + catalogoVisivel.length +
+          " de " + catalogo.length + " jogos cadastrados.</p>"
+        : "");
+  }
+
   if(!catalogo.length){
     html += '<div class="vazio"><h3>Nenhum jogo cadastrado ainda</h3>' +
       "<p>Cadastra os jogos/temas que tu joga, com o provedor, o RNG e a volatilidade " +
@@ -1243,7 +1368,7 @@ function renderJogos(){
       '<button type="button" data-act="novo-jogo">Cadastrar primeiro jogo</button></div>';
   } else if(!catalogoVisivel.length){
     html += '<div class="vazio"><h3>Nenhum jogo nesse filtro</h3>' +
-      "<p>Nenhuma jogada registrada nesse recorte. Troca a casa ou limpa os filtros pra ver o geral.</p>" +
+      "<p>Nenhum jogo cadastrado nesse recorte. Troca o provedor ou limpa os filtros pra ver todos.</p>" +
       '<button type="button" data-act="limpar-filtros-jogos">Limpar filtros</button></div>';
   } else {
     catalogoVisivel.forEach(function(c){
@@ -2073,6 +2198,10 @@ importFile.addEventListener("change", function(){
       var d = JSON.parse(String(reader.result));
       if(!d || !Array.isArray(d.casas) || !Array.isArray(d.movimentos)) throw new Error("formato");
       state = sanitize(d);
+      if(state.catalogoBaseVersao < BASE_JOGOS_VERSAO){
+        migrarBaseJogos();
+        state.catalogoBaseVersao = BASE_JOGOS_VERSAO;
+      }
       filtroCasa = filtroTipo = filtroTema = null;
       limparFiltrosJogos();
       save(); render();
@@ -2091,7 +2220,8 @@ document.addEventListener("click", function(e){
   var act = btn.getAttribute("data-act");
   var ACOES_PREMIUM = { "novo-jogo":1, "editar-jogo":1, "nova-jogada":1,
     "editar-jogada":1, "filtro-casa-jogos":1, "filtro-jogo":1,
-    "filtro-provedor":1, "filtro-periodo-jogos":1, "limpar-filtros-jogos":1,
+    "filtro-provedor":1, "filtro-provedor-catalogo":1,
+    "filtro-periodo-jogos":1, "limpar-filtros-jogos":1,
     "exportar":1, "importar":1 };
   if(ACOES_PREMIUM[act] && !exigirPremium()) return;
   if(act === "fechar") fecharSheet();
@@ -2168,6 +2298,12 @@ document.addEventListener("click", function(e){
   else if(act === "filtro-provedor"){
     var nomeProv = btn.getAttribute("data-nome");
     filtroProvedor = (!nomeProv || filtroProvedor === nomeProv) ? null : nomeProv;
+    render();
+  }
+  else if(act === "filtro-provedor-catalogo"){
+    var nomeProvCat = btn.getAttribute("data-nome");
+    filtroProvedorCatalogo =
+      (!nomeProvCat || filtroProvedorCatalogo === nomeProvCat) ? null : nomeProvCat;
     render();
   }
   else if(act === "filtro-periodo-jogos"){
