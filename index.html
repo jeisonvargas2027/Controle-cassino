@@ -10,11 +10,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Cassino" />
 <meta name="author" content="Jeison Vargas" />
-<!-- Ícone: ficha de cassino vermelha com anel dourado e naipe de espadas
-     sobre feltro verde-escuro — legível em tamanho pequeno. -->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2307271d'/%3E%3Ccircle cx='256' cy='256' r='196' fill='%23c1272d'/%3E%3Ccircle cx='256' cy='256' r='176' fill='none' stroke='%23f5efe0' stroke-width='34' stroke-dasharray='52 40'/%3E%3Ccircle cx='256' cy='256' r='128' fill='%23a11f24' stroke='%23e8c15a' stroke-width='10'/%3E%3Cpath d='M256 168c34 52 84 84 84 122a46 46 0 0 1-72 38c6 22 14 36 26 48H218c12-12 20-26 26-48a46 46 0 0 1-72-38c0-38 50-70 84-122z' fill='%23f5efe0'/%3E%3C/svg%3E" />
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%2307271d'/%3E%3Ccircle cx='256' cy='256' r='196' fill='%23c1272d'/%3E%3Ccircle cx='256' cy='256' r='176' fill='none' stroke='%23f5efe0' stroke-width='34' stroke-dasharray='52 40'/%3E%3Ccircle cx='256' cy='256' r='128' fill='%23a11f24' stroke='%23e8c15a' stroke-width='10'/%3E%3Cpath d='M256 168c34 52 84 84 84 122a46 46 0 0 1-72 38c6 22 14 36 26 48H218c12-12 20-26 26-48a46 46 0 0 1-72-38c0-38 50-70 84-122z' fill='%23f5efe0'/%3E%3C/svg%3E" />
-<link rel="manifest" href='data:application/manifest+json,{"name":"Controle de Cassino","short_name":"Cassino","display":"standalone","start_url":".","background_color":"%2307271d","theme_color":"%2307271d","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 512 512%27%3E%3Crect width=%27512%27 height=%27512%27 rx=%27112%27 fill=%27%2307271d%27/%3E%3Ccircle cx=%27256%27 cy=%27256%27 r=%27196%27 fill=%27%23c1272d%27/%3E%3Ccircle cx=%27256%27 cy=%27256%27 r=%27176%27 fill=%27none%27 stroke=%27%23f5efe0%27 stroke-width=%2734%27 stroke-dasharray=%2752 40%27/%3E%3Ccircle cx=%27256%27 cy=%27256%27 r=%27128%27 fill=%27%23a11f24%27 stroke=%27%23e8c15a%27 stroke-width=%2710%27/%3E%3Cpath d=%27M256 168c34 52 84 84 84 122a46 46 0 0 1-72 38c6 22 14 36 26 48H218c12-12 20-26 26-48a46 46 0 0 1-72-38c0-38 50-70 84-122z%27 fill=%27%23f5efe0%27/%3E%3C/svg%3E","sizes":"512x512","type":"image/svg+xml","purpose":"any"}]}' />
+<!-- PWA instalável: manifesto e ícones PNG externos (mesma pasta no
+     GitHub Pages). Ícone: ficha de cassino vermelha com anel dourado e
+     naipe de espadas sobre feltro verde-escuro. -->
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<link rel="manifest" href="manifest.webmanifest" />
 <title>Controle de Cassino</title>
 <style>
   :root{
@@ -494,7 +495,7 @@ var JOGOS_MANTIDOS_BASE = [
   ["Fortune Ox","PG Soft","96,75%",3],
   ["Fortune Rabbit","PG Soft","96,75%",3],
   ["Fortune Dragon","PG Soft","96,74%",3],
-  ["Fortune Mouse","PG Soft","96,75%",3],
+  ["Fortune Mouse","PG Soft","96,96%",3],
   ["Mahjong Ways 2","PG Soft","96,95%",3],
   ["Wild Bandito","PG Soft","96,73%",3],
   ["Gates of Olympus","Pragmatic Play","96,50%",5],
@@ -506,9 +507,9 @@ var JOGOS_MANTIDOS_BASE = [
   ["Fruit Party","Pragmatic Play","96,47%",4],
   ["Zeus vs Hades","Pragmatic Play","96,07%",5],
   ["Joker's Jewels","Pragmatic Play","96,50%",3],
-  ["Cleocatra","Pragmatic Play","96,71%",4],
-  ["Buffalo King Megaways","Pragmatic Play","96,06%",4],
-  ["5 Lions Megaways","Pragmatic Play","96,18%",4]
+  ["Cleocatra","Pragmatic Play","96,20%",4],
+  ["Buffalo King Megaways","Pragmatic Play","96,52%",4],
+  ["5 Lions Megaways","Pragmatic Play","96,50%",4]
 ];
 /* Jogos acrescentados na versão 2 da base, com provedor, RNG/RTP publicado
    e volatilidade real de cada um (conferidos em 28/12/2026; nem todos são
@@ -524,12 +525,12 @@ var JOGOS_NOVOS_BASE = [
   ["Cash Patrol","Pragmatic Play","96,50%",3],
   ["Dragon Kingdom","Pragmatic Play","96,47%",3],
   ["Great Rhino","Pragmatic Play","96,53%",2],
-  ["Heart of Rio","Pragmatic Play","96,50%",2],
-  ["Jeitinho Brasileiro","Pragmatic Play","96,50%",2],
+  ["Heart of Rio","Pragmatic Play","96,50%",3],
+  ["Jeitinho Brasileiro","Pragmatic Play","96,50%",3],
   ["Mustang Gold","Pragmatic Play","96,53%",3],
   ["3 Buzzing Wilds","Pragmatic Play","96,03%",5],
-  ["Cowboys Coins","Pragmatic Play","96,08%",5],
-  ["Fire Archer","Pragmatic Play","96,07%",4],
+  ["Cowboy Coins","Pragmatic Play","96,08%",5],
+  ["Fire Archer","Pragmatic Play","96,07%",5],
   ["Hot Fiesta","Pragmatic Play","96,56%",5],
   ["Madame Destiny Megaways","Pragmatic Play","96,56%",5],
   ["Monster Superlanche","Pragmatic Play","96,03%",2],
@@ -544,20 +545,50 @@ var JOGOS_NOVOS_BASE = [
   ["20 Pirate Bombs","Amusnet","95,87%",1],
   ["Easter Frog","Amusnet","96,03%",3],
   ["Tiki Tiki Boo Boo","Amusnet","95,98%",3],
-  ["Maya Cash","RubyPlay","96,47%",3],
+  ["Mayan Cache","RubyPlay","96,47%",3],
   ["Elephant Stampede","RubyPlay","96,91%",4],
-  ["Egipcio Sun","RubyPlay","96,44%",3],
-  ["Vega No Limit","RubyPlay","96,88%",4],
-  ["Vulcano Rising","RubyPlay","96,46%",4],
-  ["Patriot Explosion","RubyPlay","96,33%",4],
-  ["Sweet Love","RubyPlay","96,82%",4]
+  ["Egyptian Sun","RubyPlay","96,44%",3],
+  ["Vegas No Limit Wins","RubyPlay","96,88%",4],
+  ["Volcano Rising","RubyPlay","96,46%",4],
+  ["Diamond Explosion Patriots","RubyPlay","96,33%",4],
+  ["Diamond Explosion Sweet Love","RubyPlay","96,82%",4]
 ];
 var JOGOS_PRE_CADASTRADOS = JOGOS_MANTIDOS_BASE.concat(JOGOS_NOVOS_BASE);
+/* Versão 3 da base (28/12/2026): auditoria jogo a jogo dos 54 pré-cadastrados
+   (provedor, RNG/RTP publicado máximo e volatilidade) em fontes do provedor
+   e de reviews de slots. Correções: Fortune Mouse 96,75→96,96% (PDF oficial
+   PG Soft), Cleocatra 96,71→96,20%, Buffalo King Megaways 96,06→96,52%,
+   5 Lions Megaways 96,18→96,50%; volatilidade Heart of Rio e Jeitinho
+   Brasileiro 2→3 (média) e Fire Archer 4→5 (5/5 na escala do provedor);
+   nomes oficiais Cowboy Coins, Mayan Cache, Egyptian Sun, Vegas No Limit
+   Wins, Volcano Rising, Diamond Explosion Patriots e Diamond Explosion
+   Sweet Love. O RNG é a configuração publicada máxima: a casa pode rodar
+   versão menor (ex.: Pragmatic 95,5%/94,5%), por isso tudo é editável.
+   Volatilidade de alguns Pragmatic diverge entre regras do jogo e
+   agregadores (Joker's Jewels, Fire 88, Aztec Gems Deluxe, 3 Buzzing
+   Wilds, Cowboy Coins, Madame Destiny Megaways etc.): mantida a
+   classificação tradicional/majoritária em estrelas. */
+var CORRECOES_BASE_V3 = [
+  [["Fortune Mouse","PG Soft","96,75%",3],["Fortune Mouse","PG Soft","96,96%",3]],
+  [["Cleocatra","Pragmatic Play","96,71%",4],["Cleocatra","Pragmatic Play","96,20%",4]],
+  [["Buffalo King Megaways","Pragmatic Play","96,06%",4],["Buffalo King Megaways","Pragmatic Play","96,52%",4]],
+  [["5 Lions Megaways","Pragmatic Play","96,18%",4],["5 Lions Megaways","Pragmatic Play","96,50%",4]],
+  [["Heart of Rio","Pragmatic Play","96,50%",2],["Heart of Rio","Pragmatic Play","96,50%",3]],
+  [["Jeitinho Brasileiro","Pragmatic Play","96,50%",2],["Jeitinho Brasileiro","Pragmatic Play","96,50%",3]],
+  [["Cowboys Coins","Pragmatic Play","96,08%",5],["Cowboy Coins","Pragmatic Play","96,08%",5]],
+  [["Fire Archer","Pragmatic Play","96,07%",4],["Fire Archer","Pragmatic Play","96,07%",5]],
+  [["Maya Cash","RubyPlay","96,47%",3],["Mayan Cache","RubyPlay","96,47%",3]],
+  [["Egipcio Sun","RubyPlay","96,44%",3],["Egyptian Sun","RubyPlay","96,44%",3]],
+  [["Vega No Limit","RubyPlay","96,88%",4],["Vegas No Limit Wins","RubyPlay","96,88%",4]],
+  [["Vulcano Rising","RubyPlay","96,46%",4],["Volcano Rising","RubyPlay","96,46%",4]],
+  [["Patriot Explosion","RubyPlay","96,33%",4],["Diamond Explosion Patriots","RubyPlay","96,33%",4]],
+  [["Sweet Love","RubyPlay","96,82%",4],["Diamond Explosion Sweet Love","RubyPlay","96,82%",4]]
+];
 /* Jogos retirados da base na versão 2 (crash/live e afins). */
 var JOGOS_REMOVIDOS_BASE = ["Aviator","Big Bass Bonanza","Cash or Crash",
   "Crazy Time","Dice","JetX","Lightning Dice","Lightning Roulette",
   "Mega Wheel","Mines","Monopoly Live","Plinko","Spaceman"];
-var BASE_JOGOS_VERSAO = 2;
+var BASE_JOGOS_VERSAO = 3;
 
 function normalizarNomeJogo(nome){
   return String(nome || "").toLowerCase()
@@ -594,9 +625,32 @@ function migrarBaseJogos(){
        c.provedor === "PG Soft" && c.rng === "96,73%" &&
        c.volatilidade === 4 && !c.observacao) c.volatilidade = 3;
   });
+  /* Correções da auditoria (base v3): só em jogo ainda exatamente como foi
+     semeado (nome, provedor, RNG, volatilidade e sem observação). Qualquer
+     edição manual do usuário é preservada; jogadas não são tocadas, só o
+     nome exibido das jogadas ligadas acompanha a correção de nome. */
+  CORRECOES_BASE_V3.forEach(function(par){
+    var de = par[0], para = par[1];
+    state.catalogoJogos.forEach(function(c){
+      if(c.nome === de[0] && c.provedor === de[1] && c.rng === de[2] &&
+         c.volatilidade === de[3] && !c.observacao){
+        c.nome = para[0]; c.provedor = para[1];
+        c.rng = para[2]; c.volatilidade = para[3];
+        state.jogos.forEach(function(j){
+          if(j.jogoCatalogoId === c.id && j.nome === de[0]) j.nome = para[0];
+        });
+      }
+    });
+  });
   var existentes = {};
   state.catalogoJogos.forEach(function(c){
     existentes[normalizarNomeJogo(c.nome)] = true;
+  });
+  /* Nome antigo ainda presente (editado pelo usuário) conta como o jogo já
+     cadastrado, pra não duplicar com o nome oficial corrigido. */
+  CORRECOES_BASE_V3.forEach(function(par){
+    if(existentes[normalizarNomeJogo(par[0][0])])
+      existentes[normalizarNomeJogo(par[1][0])] = true;
   });
   JOGOS_NOVOS_BASE.forEach(function(j){
     if(existentes[normalizarNomeJogo(j[0])]) return;
@@ -1061,7 +1115,7 @@ function render(){
     '<button type="button" data-act="importar">' +
     (premiumAtivo ? "⬆" : LOCK_SVG) + " Importar backup</button></div></section>" +
     '<p class="credito">Criado por <b>Jeison Vargas</b></p>' +
-    '<p class="versao"><span>Versão 28/12 — base de jogos atualizada + filtro por provedor</span></p>';
+    '<p class="versao"><span>Versão 28/12 — instalável de verdade (tela cheia)</span></p>';
 
   document.getElementById("app").innerHTML = html;
 }
@@ -1329,8 +1383,11 @@ function renderJogos(){
     '<button type="button" class="btn-nova" data-act="novo-jogo">+ Cadastrar jogo</button></div>' +
     '<p class="sub">Cada jogo é cadastrado uma vez aqui, separado da casa. Na hora da jogada ' +
     "tu só seleciona o jogo e a casa onde jogou — o mesmo jogo pode ser jogado em várias casas. " +
-    "O RNG e a volatilidade dos jogos pré-cadastrados são valores de referência e podem " +
-    "variar conforme a casa: edita qualquer jogo se a tua casa mostrar outro valor.</p>";
+    "O RNG e a volatilidade dos jogos pré-cadastrados foram conferidos em 28/12/2026 " +
+    "em fontes dos provedores e de reviews de slots. O RNG é o da configuração máxima " +
+    "publicada — a casa pode rodar uma versão com RNG menor — e a volatilidade pode " +
+    "variar conforme a classificação da fonte: vale o que a tela de informações do " +
+    "jogo mostrar na tua casa, e qualquer jogo é editável aqui.</p>";
 
   if(catalogo.length){
     var contagemProv = {}, semProvedor = 0;
