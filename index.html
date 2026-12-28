@@ -234,6 +234,73 @@
     display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
   .preview-jogada{margin:0 0 16px;font-size:14px;color:var(--dim);line-height:1.55}
 
+  /* ---------- premium ---------- */
+  .abas button{display:flex;align-items:center;justify-content:center;gap:6px}
+  .lock-ico{flex:0 0 auto;vertical-align:-2px}
+  .casa-acoes button,.backup button{display:flex;align-items:center;justify-content:center;gap:6px}
+  .premium-banner{margin-top:14px;border-radius:24px;color:var(--felt-text);box-shadow:var(--shadow);
+    padding:20px;background:
+      radial-gradient(ellipse 90% 80% at 50% -20%, rgba(232,193,90,.28), transparent 60%),
+      linear-gradient(160deg,var(--felt) 0%,var(--felt-2) 100%)}
+  .premium-banner .selo{display:inline-block;border-radius:999px;background:#e8c15a;color:#2a1e02;
+    padding:4px 12px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+  .premium-banner h2{margin-top:10px;font-size:19px}
+  .premium-banner p{margin:6px 0 0;font-size:14px;color:var(--felt-dim);line-height:1.55}
+  .premium-banner .preco{color:#e8c15a;font-weight:800}
+  .premium-banner button{margin-top:14px;width:100%;border:0;border-radius:999px;padding:14px;
+    background:#e8c15a;color:#2a1e02;font-weight:800;font-size:15px;
+    display:flex;align-items:center;justify-content:center;gap:8px}
+  .premium-ativo{margin-top:32px;border-radius:24px;background:var(--surface);
+    box-shadow:inset 0 0 0 1px var(--gold);padding:18px 20px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .premium-ativo b{color:var(--gold)}
+  .premium-ativo p{margin:4px 0 0;font-size:14px;color:var(--dim);line-height:1.5}
+  .premium-ativo button{border:0;border-radius:999px;background:var(--surface-2);color:var(--gold);
+    padding:9px 16px;font-weight:800}
+  .teaser{margin-top:24px;border-radius:28px;background:var(--surface);
+    box-shadow:inset 0 0 0 1px var(--border);padding:28px 24px;text-align:center}
+  .teaser .cadeado{width:64px;height:64px;margin:0 auto;border-radius:999px;
+    background:rgba(201,151,28,.16);color:var(--gold);
+    display:flex;align-items:center;justify-content:center}
+  .teaser h2{margin-top:16px}
+  .teaser>p{margin:8px auto 0;max-width:440px;font-size:14px;color:var(--dim);line-height:1.6}
+  .teaser .jogos-previa{margin:16px auto 0;max-width:480px;font-size:14px;color:var(--dim);line-height:1.6}
+  .teaser .jogos-previa b{color:var(--text)}
+  .btn-premium{margin-top:20px;width:100%;border:0;border-radius:999px;padding:15px;
+    background:var(--accent);color:var(--on-accent);font-weight:800;font-size:16px;
+    display:flex;align-items:center;justify-content:center;gap:8px}
+  .beneficios{list-style:none;margin:18px auto 0;padding:0;max-width:460px;text-align:left}
+  .beneficios li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:15px;line-height:1.45}
+  .beneficios svg{flex:0 0 auto;margin-top:2px;color:var(--gold)}
+  .premium-preco{text-align:center;margin-bottom:6px}
+  .premium-preco .selo{display:inline-block;border-radius:999px;background:rgba(201,151,28,.18);
+    color:var(--gold);padding:5px 14px;font-size:12px;font-weight:800;
+    text-transform:uppercase;letter-spacing:.05em}
+  .premium-preco .valor{margin:10px 0 0;font-size:42px;font-weight:800;letter-spacing:-.02em}
+  .premium-preco .detalhe{margin:4px 0 0;font-size:14px;color:var(--dim);line-height:1.5}
+  .premium-sheet .beneficios{margin-top:10px}
+  .premium-sheet .free-nota{margin:12px 0 0;font-size:14px;color:var(--dim);line-height:1.55}
+  .passos{margin:20px 0 0;padding:0;list-style:none;counter-reset:passo}
+  .passos>li{counter-increment:passo;position:relative;padding:0 0 20px 46px}
+  .passos>li::before{content:counter(passo);position:absolute;left:0;top:0;width:32px;height:32px;
+    border-radius:999px;background:var(--felt);color:var(--felt-text);font-weight:800;
+    display:flex;align-items:center;justify-content:center}
+  .passos h3{margin:5px 0 0;font-size:16px;font-weight:800}
+  .passos p{margin:5px 0 0;font-size:14px;color:var(--dim);line-height:1.55}
+  .chave-pix,.aparelho-id{display:block;margin-top:10px;border-radius:16px;background:var(--surface-2);
+    box-shadow:inset 0 0 0 1px var(--border);padding:13px 16px;font-weight:800;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all}
+  .aparelho-id{font-size:22px;letter-spacing:.12em;text-align:center}
+  .premium-acoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .premium-acoes button,.premium-acoes a{border:0;border-radius:999px;padding:12px 8px;font-weight:800;
+    font-size:14px;text-align:center;text-decoration:none;display:flex;align-items:center;
+    justify-content:center;min-height:44px}
+  .btn-copiar{background:var(--surface-2);color:var(--text);box-shadow:inset 0 0 0 1px var(--border)}
+  .btn-whats{background:#1d9e63;color:#fff}
+  .codigo-input{text-transform:uppercase;letter-spacing:.1em;text-align:center;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:800}
+  .premium-nota{margin:14px 0 0;font-size:13px;color:var(--dim);line-height:1.55}
+
   /* ---------- folha (modal) ---------- */
   .overlay{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);
     display:none;align-items:flex-end;justify-content:center}
@@ -294,16 +361,187 @@ var aba = "geral";
 var filtroCasaJogos = null, filtroJogo = null, filtroProvedor = null;
 var filtroPeriodoJogos = "tudo"; /* tudo | mes | 30dias */
 
+/* ================= PREMIUM (freemium) =================
+   Para trocar o preço ou a chave Pix, edita só estas constantes. */
+var PREMIUM_PRECO = "R$ 19,90";            /* preço de lançamento; depois sobe */
+var CHAVE_PIX = "jeisonv@feevale.br";
+var WHATSAPP_EXIBICAO = "(51) 99456-5454";
+var WHATSAPP_NUMERO = "5551994565454";     /* DDI + DDD + número, só dígitos */
+
+/* Ativação por aparelho, sem servidor:
+   - Na primeira abertura o app gera um número do aparelho (XXXX-XXXX) e
+     guarda em localStorage na chave LICENCA_KEY, separado dos dados/backup.
+   - O código de ativação é derivado desse número: 12 caracteres do alfabeto
+     LICENCA_ALFABETO (32 símbolos sem 0/1/I/O), em 3 blocos de 4
+     (XXXX-XXXX-XXXX). Cada bloco sai de um hash FNV-1a de 32 bits sobre a
+     string  SEGREDO + "|" + APARELHO_SEM_HIFEN + "|PREMIUM-V1|" + BLOCO
+     (BLOCO = 0, 1, 2), com finalização avalanche (xor-shift/multiplicação
+     estilo murmur3) e 4 caracteres de 5 bits cada. Ver codigoDeAtivacao().
+   - A FERRAMENTA GERADORA do Jeison (arquivo separado, que NUNCA vai junto
+     do app distribuído) precisa usar exatamente o mesmo algoritmo e o mesmo
+     LICENCA_SEGREDO abaixo para gerar o código de cada aparelho.
+   - Como tudo roda no aparelho, é uma trava dissuasória: o código não serve
+     em outro celular, mas quem inspecionar o código-fonte acha o segredo.
+     Para trava forte de verdade, só com servidor de licenças. */
+var LICENCA_KEY = "controle-cassino-licenca-v1";
+var LICENCA_SEGREDO = "autovar-cassino-premium-7f3k9q2x-2026";
+var LICENCA_ALFABETO = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+var aparelhoId = "";
+var premiumAtivo = false;
+
+function gerarAparelhoId(){
+  var bytes = new Uint8Array(8), i, out = "";
+  if(window.crypto && crypto.getRandomValues) crypto.getRandomValues(bytes);
+  else for(i = 0; i < 8; i++) bytes[i] = Math.floor(Math.random()*256);
+  for(i = 0; i < 8; i++){
+    if(i === 4) out += "-";
+    out += LICENCA_ALFABETO[bytes[i] % 32];
+  }
+  return out;
+}
+function normalizarCodigo(codigo){
+  return String(codigo || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+}
+/* Código esperado para um aparelho — a geradora replica esta função. */
+function codigoDeAtivacao(idAparelho){
+  var base = LICENCA_SEGREDO + "|" + normalizarCodigo(idAparelho) + "|PREMIUM-V1|";
+  var blocos = [];
+  for(var bloco = 0; bloco < 3; bloco++){
+    var texto = base + bloco;
+    var h = 2166136261;
+    for(var i = 0; i < texto.length; i++){
+      h ^= texto.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    h ^= h >>> 16; h = Math.imul(h, 2246822507);
+    h ^= h >>> 13; h = Math.imul(h, 3266489909);
+    h ^= h >>> 16; h = h >>> 0;
+    var parte = "";
+    for(var j = 0; j < 4; j++) parte += LICENCA_ALFABETO[(h >>> (j*5)) & 31];
+    blocos.push(parte);
+  }
+  return blocos.join("-");
+}
+function salvarLicenca(codigo){
+  try{
+    localStorage.setItem(LICENCA_KEY, JSON.stringify(
+      { aparelhoId: aparelhoId, codigo: codigo || "" }));
+  }catch(e){}
+}
+function carregarLicenca(){
+  var codigo = "";
+  try{
+    var raw = localStorage.getItem(LICENCA_KEY);
+    if(raw){
+      var d = JSON.parse(raw);
+      if(d && typeof d.aparelhoId === "string" &&
+         /^[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/.test(d.aparelhoId)){
+        aparelhoId = d.aparelhoId;
+        codigo = typeof d.codigo === "string" ? d.codigo : "";
+      }
+    }
+  }catch(e){}
+  if(!aparelhoId){
+    aparelhoId = gerarAparelhoId();
+    salvarLicenca("");
+  }
+  /* Só libera se o código salvo conferir com este aparelho. */
+  premiumAtivo = !!codigo &&
+    normalizarCodigo(codigo) === normalizarCodigo(codigoDeAtivacao(aparelhoId));
+}
+function exigirPremium(){
+  if(premiumAtivo) return true;
+  sheetPremium();
+  return false;
+}
+var LOCK_SVG = '<svg class="lock-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+  '<rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2"/>' +
+  '<path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2"/></svg>';
+var LOCK_SVG_G = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+  '<rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2"/>' +
+  '<path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2"/></svg>';
+var CHECK_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+  '<path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.4" ' +
+  'stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function beneficiosPremium(){
+  return [
+    "Aba Jogos completa: catálogo, jogadas e prêmios que tu pegou",
+    state.catalogoJogos.length + " jogos populares já pré-cadastrados, com provedor, RNG e volatilidade",
+    "Volatilidade em estrelas e RNG de cada jogo",
+    "Visão geral das jogadas: total que entrou, prêmios e resultado",
+    'Painel "Como estou" com filtros por casa, jogo, provedor e período',
+    "Desempenho por jogo, por provedor e por casa + jogo",
+    "Backup: exportar e importar teus dados"
+  ];
+}
+function beneficiosHTML(){
+  return '<ul class="beneficios">' + beneficiosPremium().map(function(b){
+    return "<li>" + CHECK_SVG + "<span>" + esc(b) + "</span></li>";
+  }).join("") + "</ul>";
+}
+
+/* Catálogo inicial: semeado só na primeira abertura (sem dados salvos),
+   para o comprador não cadastrar um por um. RNG/volatilidade são valores
+   de referência publicados pelos provedores e podem variar conforme a
+   casa — tudo editável/apagável pelo usuário. [nome, provedor, rng, vol] */
+var JOGOS_PRE_CADASTRADOS = [
+  ["Fortune Tiger","PG Soft","96,81%",3],
+  ["Fortune Ox","PG Soft","96,75%",3],
+  ["Fortune Rabbit","PG Soft","96,75%",3],
+  ["Fortune Dragon","PG Soft","96,74%",3],
+  ["Fortune Mouse","PG Soft","96,75%",3],
+  ["Mahjong Ways 2","PG Soft","96,95%",3],
+  ["Wild Bandito","PG Soft","96,73%",4],
+  ["Gates of Olympus","Pragmatic Play","96,50%",5],
+  ["Sweet Bonanza","Pragmatic Play","96,48%",4],
+  ["Big Bass Bonanza","Pragmatic Play","96,71%",4],
+  ["Sugar Rush","Pragmatic Play","96,50%",4],
+  ["Starlight Princess","Pragmatic Play","96,50%",4],
+  ["The Dog House","Pragmatic Play","96,51%",4],
+  ["Wild West Gold","Pragmatic Play","96,51%",4],
+  ["Fruit Party","Pragmatic Play","96,47%",4],
+  ["Zeus vs Hades","Pragmatic Play","96,07%",5],
+  ["Joker's Jewels","Pragmatic Play","96,50%",3],
+  ["Cleocatra","Pragmatic Play","96,71%",4],
+  ["Buffalo King Megaways","Pragmatic Play","96,06%",4],
+  ["5 Lions Megaways","Pragmatic Play","96,18%",4],
+  ["Spaceman","Pragmatic Play","96,50%",4],
+  ["Aviator","Spribe","97,00%",4],
+  ["Mines","Spribe","97,00%",3],
+  ["Plinko","Spribe","97,00%",3],
+  ["Dice","Spribe","97,00%",3],
+  ["JetX","SmartSoft","97,00%",4],
+  ["Crazy Time","Evolution","96,08%",4],
+  ["Lightning Roulette","Evolution","97,30%",3],
+  ["Monopoly Live","Evolution","96,23%",4],
+  ["Mega Wheel","Evolution","96,51%",3],
+  ["Lightning Dice","Evolution","96,21%",4],
+  ["Cash or Crash","Evolution","96,63%",4]
+];
+
 function load(){
+  var tinhaDados = false;
   try{
     var raw = localStorage.getItem(KEY);
     if(raw){
       var d = JSON.parse(raw);
       if(d && Array.isArray(d.casas) && Array.isArray(d.movimentos)){
         state = sanitize(d);
+        tinhaDados = true;
       }
     }
   }catch(e){}
+  if(!tinhaDados){
+    /* Primeira abertura: semeia o catálogo inicial. Quem já usa o app tem
+       dados salvos e nunca é sobrescrito (nem se apagar todos os jogos). */
+    state.catalogoJogos = JOGOS_PRE_CADASTRADOS.map(function(j, i){
+      return { id:i+1, nome:j[0], provedor:j[1], rng:j[2], volatilidade:j[3],
+        observacao:"" };
+    });
+    state.seqCatalogo = JOGOS_PRE_CADASTRADOS.length + 1;
+    state = sanitize(state);
+    save();
+  }
 }
 function save(){
   try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
@@ -521,9 +759,18 @@ function render(){
     '<button type="button" role="tab" data-act="aba" data-aba="geral" aria-selected="' +
     (aba === "geral") + '">Visão geral</button>' +
     '<button type="button" role="tab" data-act="aba" data-aba="jogos" aria-selected="' +
-    (aba === "jogos") + '">Jogos' +
+    (aba === "jogos") + '">' + (premiumAtivo ? "" : LOCK_SVG) + "Jogos" +
     (state.catalogoJogos.length ? " (" + state.catalogoJogos.length + ")" : "") +
     "</button></div>";
+  if(!premiumAtivo && aba === "geral"){
+    html += '<div class="premium-banner"><span class="selo">Preço de lançamento</span>' +
+      "<h2>Premium por " + esc(PREMIUM_PRECO) + "</h2>" +
+      '<p>Pagamento único, acesso vitalício neste aparelho. Libera a aba Jogos completa ' +
+      "com " + state.catalogoJogos.length + " jogos pré-cadastrados, prêmios, RNG, " +
+      "volatilidade, filtros e backup.</p>" +
+      '<button type="button" data-act="premium">' + LOCK_SVG +
+      "Desbloquear Premium — " + esc(PREMIUM_PRECO) + "</button></div>";
+  }
 
   var semCasa = casas.length === 0;
   if(aba === "geral"){
@@ -564,7 +811,7 @@ function render(){
           : sc > 0 ? "Recuperado nesta casa, com " + esc(fmt(sc)) + " de lucro"
           : "Zerado nesta casa") + "</p>";
       var jogadasCasa = state.jogos.filter(function(j){ return j.casaId === casa.id; });
-      if(jogadasCasa.length){
+      if(premiumAtivo && jogadasCasa.length){
         var resJogadas = jogadasCasa.reduce(function(acc,j){
           return acc + (j.premioCents || 0) - (j.apostaCents || 0);
         }, 0);
@@ -587,7 +834,9 @@ function render(){
         '<button type="button" class="pos" data-act="mov" data-tipo="saque" data-casa="' + casa.id +
         '" aria-label="Registrar saque em ' + esc(casa.nome) + '">+ Saque</button>' +
         '<button type="button" class="ouro" data-act="nova-jogada" data-casa="' + casa.id +
-        '" aria-label="Registrar jogada em ' + esc(casa.nome) + '">Jogada</button></div></div>';
+        '" aria-label="Registrar jogada em ' + esc(casa.nome) +
+        (premiumAtivo ? "" : " (Premium)") + '">' +
+        (premiumAtivo ? "" : LOCK_SVG) + "Jogada</button></div></div>";
     });
   }
   html += "</section>";
@@ -701,18 +950,49 @@ function render(){
     html += "</section>";
   }
 
-  /* aba Jogos */
-  if(aba === "jogos") html += renderJogos();
+  /* aba Jogos (Premium) */
+  if(aba === "jogos") html += premiumAtivo ? renderJogos() : renderJogosBloqueado();
 
-  /* backup */
-  html += '<section aria-label="Backup dos dados"><h2 class="menor">Backup</h2>' +
-    '<p class="sub">Os dados ficam salvos neste aparelho. Exporta um backup de vez em quando pra não perder nada se trocar de celular.</p>' +
-    '<div class="backup"><button type="button" data-act="exportar">⬇ Exportar backup</button>' +
-    '<button type="button" data-act="importar">⬆ Importar backup</button></div></section>' +
+  if(premiumAtivo){
+    html += '<div class="premium-ativo"><div><b>Premium ativo</b>' +
+      "<p>Liberado neste aparelho (" + esc(aparelhoId) + ").</p></div>" +
+      '<button type="button" data-act="premium">Ver detalhes</button></div>';
+  }
+
+  /* backup (Premium) */
+  html += '<section aria-label="Backup dos dados"><h2 class="menor">Backup' +
+    (premiumAtivo ? "" : " " + LOCK_SVG) + "</h2>" +
+    '<p class="sub">Os dados ficam salvos neste aparelho. Exporta um backup de vez em quando pra não perder nada se trocar de celular.' +
+    (premiumAtivo ? "" : " Exportar e importar fazem parte do Premium.") + "</p>" +
+    '<div class="backup"><button type="button" data-act="exportar">' +
+    (premiumAtivo ? "⬇" : LOCK_SVG) + ' Exportar backup</button>' +
+    '<button type="button" data-act="importar">' +
+    (premiumAtivo ? "⬆" : LOCK_SVG) + " Importar backup</button></div></section>" +
     '<p class="credito">Criado por <b>Jeison Vargas</b></p>' +
-    '<p class="versao"><span>Versão 28/12 — jogos, prêmios, RNG, volatilidade e filtros</span></p>';
+    '<p class="versao"><span>Versão 28/12 — Premium R$ 19,90 + jogos pré-cadastrados</span></p>';
 
   document.getElementById("app").innerHTML = html;
+}
+
+/* ---------- aba Jogos bloqueada (free) ---------- */
+function renderJogosBloqueado(){
+  var nomes = state.catalogoJogos.map(function(c){ return c.nome; });
+  var previa = nomes.slice(0, 10).join(", ");
+  return '<section class="teaser" aria-label="Jogos — recurso Premium">' +
+    '<div class="cadeado">' + LOCK_SVG_G + "</div>" +
+    "<h2>A aba Jogos é Premium</h2>" +
+    "<p>Registra cada jogada — jogo, casa, quanto entrou e o prêmio que pegou — " +
+    "e descobre onde cada jogo te paga e onde só te come saldo.</p>" +
+    beneficiosHTML() +
+    (nomes.length
+      ? '<p class="jogos-previa">Já vem com <b>' + nomes.length +
+        " jogos pré-cadastrados</b>: " + esc(previa) +
+        (nomes.length > 10 ? " e mais " + (nomes.length - 10) + "…" : "") + "</p>"
+      : "") +
+    '<button type="button" class="btn-premium" data-act="premium">' + LOCK_SVG +
+    "Desbloquear por " + esc(PREMIUM_PRECO) + " — pagamento único</button>" +
+    '<p class="premium-nota">Preço de lançamento, depois sobe. ' +
+    "No free continua liberado: casas, depósitos, saques, saldo e histórico.</p></section>";
 }
 
 /* ---------- aba Jogos ---------- */
@@ -952,7 +1232,9 @@ function renderJogos(){
     "<h2>Jogos cadastrados</h2>" +
     '<button type="button" class="btn-nova" data-act="novo-jogo">+ Cadastrar jogo</button></div>' +
     '<p class="sub">Cada jogo é cadastrado uma vez aqui, separado da casa. Na hora da jogada ' +
-    "tu só seleciona o jogo e a casa onde jogou — o mesmo jogo pode ser jogado em várias casas.</p>";
+    "tu só seleciona o jogo e a casa onde jogou — o mesmo jogo pode ser jogado em várias casas. " +
+    "O RNG e a volatilidade dos jogos pré-cadastrados são valores de referência e podem " +
+    "variar conforme a casa: edita qualquer jogo se a tua casa mostrar outro valor.</p>";
 
   if(!catalogo.length){
     html += '<div class="vazio"><h3>Nenhum jogo cadastrado ainda</h3>' +
@@ -1155,6 +1437,102 @@ function mostrarErro(msg){
 function campo(id, label, inputHTML, ajuda){
   return '<div class="campo"><label for="' + id + '">' + esc(label) + "</label>" + inputHTML +
     (ajuda ? '<p class="ajuda">' + esc(ajuda) + "</p>" : "") + "</div>";
+}
+
+/* ---------- tela Premium ---------- */
+function copiarTexto(texto, rotulo){
+  function ok(){ toast(rotulo + " copiado ✓"); }
+  function falhou(){ toast(rotulo + ": " + texto); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(texto).then(ok, falhou);
+  } else {
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = texto;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      ok();
+    }catch(e){ falhou(); }
+  }
+}
+function sheetPremium(){
+  if(premiumAtivo){
+    abrirSheet("Premium", '<div class="premium-sheet">' +
+      '<div class="premium-preco"><span class="selo">Premium ativo</span>' +
+      '<p class="valor" style="font-size:30px">Tudo liberado ✓</p>' +
+      '<p class="detalhe">A aba Jogos, os filtros e o backup estão liberados ' +
+      "neste aparelho.</p></div>" +
+      '<p class="free-nota">Número deste aparelho:</p>' +
+      '<span class="aparelho-id">' + esc(aparelhoId) + "</span>" +
+      '<p class="premium-nota">O código vale só neste aparelho. Se trocar de celular ' +
+      "ou limpar os dados do navegador, chama no WhatsApp " + esc(WHATSAPP_EXIBICAO) +
+      " que a gente gera um código novo.</p>" +
+      '<button type="button" class="btn-premium" data-act="fechar">Fechar</button></div>');
+    return;
+  }
+  var msgWhats = "Olá! Quero ativar o Premium do Controle de Cassino (" + PREMIUM_PRECO +
+    "). Número do meu aparelho: " + aparelhoId + ". Segue o comprovante do Pix:";
+  var linkWhats = "https://wa.me/" + WHATSAPP_NUMERO + "?text=" + encodeURIComponent(msgWhats);
+  var html = '<div class="premium-sheet">' +
+    '<div class="premium-preco"><span class="selo">Preço de lançamento</span>' +
+    '<p class="valor money">' + esc(PREMIUM_PRECO) + "</p>" +
+    '<p class="detalhe"><b>Pagamento único, acesso vitalício neste aparelho.</b><br>' +
+    "Preço de lançamento — depois sobe.</p></div>" +
+    '<h3 style="margin:18px 0 0;font-size:16px;font-weight:800">O que o Premium libera</h3>' +
+    beneficiosHTML() +
+    '<p class="free-nota">No free continua liberado: cadastrar casas, lançar ' +
+    "depósitos e saques, ver o saldo geral, o resumo por casa e o histórico.</p>" +
+    '<ol class="passos">' +
+    "<li><h3>Faz o Pix de " + esc(PREMIUM_PRECO) + "</h3>" +
+    "<p>Chave Pix:</p>" +
+    '<span class="chave-pix">' + esc(CHAVE_PIX) + "</span>" +
+    '<div class="premium-acoes"><button type="button" class="btn-copiar" ' +
+    'data-act="copiar-pix">Copiar chave Pix</button></div></li>' +
+    "<li><h3>Envia o comprovante no WhatsApp</h3>" +
+    "<p>Manda o comprovante junto do número deste aparelho para o WhatsApp " +
+    esc(WHATSAPP_EXIBICAO) + ":</p>" +
+    '<span class="aparelho-id">' + esc(aparelhoId) + "</span>" +
+    '<div class="premium-acoes">' +
+    '<button type="button" class="btn-copiar" data-act="copiar-aparelho">Copiar número</button>' +
+    '<a class="btn-whats" href="' + esc(linkWhats) + '" target="_blank" ' +
+    'rel="noopener">Abrir WhatsApp</a></div></li>' +
+    "<li><h3>Digita o código que tu receber</h3>" +
+    "<p>Tu recebe um código de ativação feito só para este aparelho. " +
+    "Digita aqui e pronto:</p>" +
+    '<form id="form-premium" style="margin-top:12px">' +
+    campo("premium-codigo","Código de ativação",
+      '<input id="premium-codigo" class="codigo-input" placeholder="XXXX-XXXX-XXXX" ' +
+      'autocomplete="off" autocapitalize="characters" spellcheck="false">') +
+    '<p class="erro" id="form-erro" role="alert"></p>' +
+    '<button type="submit" class="salvar casa">Ativar Premium</button></form></li>' +
+    "</ol>" +
+    '<p class="premium-nota">O código funciona só neste aparelho — passar o código ' +
+    "para outro celular não ativa lá. Se trocar de aparelho, chama no WhatsApp " +
+    esc(WHATSAPP_EXIBICAO) + ".</p></div>";
+  abrirSheet("Premium", html);
+  var codigoEl = document.getElementById("premium-codigo");
+  codigoEl.addEventListener("input", function(){
+    var limpo = normalizarCodigo(codigoEl.value).slice(0, 12);
+    codigoEl.value = limpo.replace(/(.{4})(?=.)/g, "$1-");
+  });
+  document.getElementById("form-premium").addEventListener("submit", function(e){
+    e.preventDefault();
+    var digitado = normalizarCodigo(codigoEl.value);
+    if(!digitado){ mostrarErro("Digita o código de ativação que tu recebeu."); return; }
+    if(digitado !== normalizarCodigo(codigoDeAtivacao(aparelhoId))){
+      mostrarErro("Esse código não confere para este aparelho (" + aparelhoId +
+        "). Confere se digitou certinho ou chama no WhatsApp " + WHATSAPP_EXIBICAO + ".");
+      return;
+    }
+    premiumAtivo = true;
+    salvarLicenca(codigoDeAtivacao(aparelhoId));
+    fecharSheet();
+    render();
+    toast("Premium ativado ✓ Tudo liberado!");
+  });
 }
 
 function sheetCasa(casa){
@@ -1375,6 +1753,7 @@ function ligarVolPicker(idPrefix, valorInicial){
 }
 
 function sheetCatalogo(jogo){
+  if(!exigirPremium()) return;
   var provedores = provedoresUsados();
   var html = '<form id="form-catalogo">' +
     campo("catalogo-nome","Jogo / tema",
@@ -1478,6 +1857,7 @@ function resolverCatalogo(args){
 }
 
 function sheetJogada(opts){
+  if(!exigirPremium()) return;
   var jogada = opts.jogada || null;
   var catalogoId = jogada
     ? (jogada.jogoCatalogoId || 0)
@@ -1670,6 +2050,7 @@ function sheetJogada(opts){
 
 /* ---------- backup ---------- */
 function exportar(){
+  if(!exigirPremium()) return;
   var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -1682,6 +2063,7 @@ function exportar(){
 }
 var importFile = document.getElementById("importFile");
 importFile.addEventListener("change", function(){
+  if(!premiumAtivo){ importFile.value = ""; sheetPremium(); return; }
   var file = importFile.files && importFile.files[0];
   importFile.value = "";
   if(!file) return;
@@ -1707,7 +2089,15 @@ document.addEventListener("click", function(e){
   var btn = e.target.closest("[data-act]");
   if(!btn) return;
   var act = btn.getAttribute("data-act");
+  var ACOES_PREMIUM = { "novo-jogo":1, "editar-jogo":1, "nova-jogada":1,
+    "editar-jogada":1, "filtro-casa-jogos":1, "filtro-jogo":1,
+    "filtro-provedor":1, "filtro-periodo-jogos":1, "limpar-filtros-jogos":1,
+    "exportar":1, "importar":1 };
+  if(ACOES_PREMIUM[act] && !exigirPremium()) return;
   if(act === "fechar") fecharSheet();
+  else if(act === "premium") sheetPremium();
+  else if(act === "copiar-pix") copiarTexto(CHAVE_PIX, "Chave Pix");
+  else if(act === "copiar-aparelho") copiarTexto(aparelhoId, "Número do aparelho");
   else if(act === "nova-casa") sheetCasa(null);
   else if(act === "editar-casa"){
     var id = Number(btn.getAttribute("data-id"));
@@ -1801,6 +2191,7 @@ if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)){
   navigator.serviceWorker.register("sw.js").catch(function(){});
 }
 
+carregarLicenca();
 load();
 render();
 })();
