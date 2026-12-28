@@ -103,7 +103,7 @@
   .icon-btn{background:none;border:0;border-radius:999px;padding:9px;color:var(--dim);min-width:40px}
   .casa-linha{margin:8px 0 0;font-size:14px;color:var(--dim);line-height:1.5}
   .casa-status{margin:6px 0 0;font-size:14px;font-weight:700;line-height:1.45}
-  .selo-zerada{display:inline-flex;align-items:center;gap:7px;margin-top:10px;
+  .selo-zerada{display:inline-flex;align-items:center;gap:7px;margin-top:10px;max-width:100%;
     border-radius:999px;background:rgba(214,69,69,.14);color:var(--neg);
     padding:6px 13px;font-size:13px;font-weight:800;line-height:1.35}
   .selo-zerada svg{flex:0 0 auto}
@@ -770,13 +770,17 @@ function sanitize(d){
     var id = Number(c.id) || (maxCasa + 1);
     maxCasa = Math.max(maxCasa, id);
     var atividade = Number(c.ultimaAtividade);
+    /* Flag "zerei a banca": data em que a sessão na casa acabou zerada,
+       ou "" se a casa está ativa, lincada ao tema daquela sessão
+       (bancaZeradaTema, opcional). Só organização — não muda conta
+       nenhuma; o registro do evento fica no histórico (tipo "zerou"). */
+    var zeradaEm = (typeof c.bancaZeradaEm === "string" &&
+      /^\d{4}-\d{2}-\d{2}$/.test(c.bancaZeradaEm)) ? c.bancaZeradaEm : "";
     casas.push({ id:id, nome:c.nome.trim().slice(0,80),
       observacao: typeof c.observacao === "string" ? c.observacao.slice(0,160) : "",
-      /* Flag "zerei a banca": data em que a sessão na casa acabou zerada,
-         ou "" se a casa está ativa. Só organização — não muda conta
-         nenhuma; o registro do evento fica no histórico (tipo "zerou"). */
-      bancaZeradaEm: (typeof c.bancaZeradaEm === "string" &&
-        /^\d{4}-\d{2}-\d{2}$/.test(c.bancaZeradaEm)) ? c.bancaZeradaEm : "",
+      bancaZeradaEm: zeradaEm,
+      bancaZeradaTema: (zeradaEm && typeof c.bancaZeradaTema === "string")
+        ? c.bancaZeradaTema.trim().slice(0,60) : "",
       ultimaAtividade: (isFinite(atividade) && atividade > 0) ? atividade : 0 });
   });
   var ids = {};
@@ -799,6 +803,18 @@ function sanitize(d){
   });
   movimentos.sort(function(a,b){
     return a.data === b.data ? b.id - a.id : (a.data < b.data ? 1 : -1);
+  });
+  /* Casa zerada sem tema salvo (backup antigo): recupera o tema do
+     registro "zerou" correspondente no histórico, se houver. */
+  casas.forEach(function(casa){
+    if(!casa.bancaZeradaEm || casa.bancaZeradaTema) return;
+    var reg = null;
+    movimentos.forEach(function(m){
+      if(m.casaId === casa.id && m.tipo === "zerou" &&
+         m.data === casa.bancaZeradaEm && m.tema &&
+         (!reg || m.id > reg.id)) reg = m;
+    });
+    if(reg) casa.bancaZeradaTema = reg.tema;
   });
   /* Catálogo de jogos (aba Jogos) — backups antigos não têm, fica vazio. */
   (Array.isArray(d.catalogoJogos) ? d.catalogoJogos : []).forEach(function(c){
@@ -968,12 +984,14 @@ function casaPorId(id){
   return state.casas.filter(function(x){ return x.id === id; })[0] || null;
 }
 /* ---- flag "zerei a banca" ----
-   Marca que a sessão na casa acabou zerada, com a data, pra distinguir
-   casa encerrada de casa ativa no negativo. Não muda conta nenhuma: o
+   Marca que a sessão na casa acabou zerada, com a data e lincada ao tema
+   daquela sessão (ex.: casa Okok, tema Natal), pra distinguir casa
+   encerrada de casa ativa no negativo. Não muda conta nenhuma: o
    negativo continua no saldo e na recuperação. O selo atual fica em
-   casa.bancaZeradaEm e cada vez que zerou fica registrada no histórico
-   como movimento tipo "zerou" (valor zero, fora das somas). Novo depósito
-   ou saque reativa a casa (limpa o selo, mantém o histórico); desmarcar
+   casa.bancaZeradaEm/casa.bancaZeradaTema e cada vez que zerou fica
+   registrada no histórico como movimento tipo "zerou" (valor zero, fora
+   das somas, com o tema — entra nos filtros por tema). Novo depósito ou
+   saque reativa a casa (limpa o selo, mantém o histórico); desmarcar
    manualmente limpa o selo e tira o registro mais recente do histórico. */
 function ultimoZerou(casaId){
   var ultimo = null;
@@ -983,18 +1001,21 @@ function ultimoZerou(casaId){
   });
   return ultimo;
 }
-function marcarBancaZerada(casaId, data, observacao){
+function marcarBancaZerada(casaId, data, observacao, tema){
   var casa = casaPorId(casaId);
   if(!casa) return;
+  var temaLimpo = (tema || "").trim().slice(0,60);
   casa.bancaZeradaEm = data;
+  casa.bancaZeradaTema = temaLimpo;
   state.movimentos.push({ id: state.seqMov++, casaId: casaId, tipo: "zerou",
-    valorCents: 0, data: data, tema: "",
+    valorCents: 0, data: data, tema: temaLimpo,
     observacao: (observacao || "").slice(0,160) });
 }
 function desmarcarBancaZerada(casaId){
   var casa = casaPorId(casaId);
   if(!casa) return;
   casa.bancaZeradaEm = "";
+  casa.bancaZeradaTema = "";
   var ultimo = ultimoZerou(casaId);
   if(ultimo){
     state.movimentos = state.movimentos.filter(function(m){
@@ -1006,6 +1027,21 @@ function temasUsados(){
   var set = {};
   state.movimentos.forEach(function(m){ if(m.tema) set[m.tema] = true; });
   return Object.keys(set).sort(function(a,b){ return a.localeCompare(b,"pt-BR"); });
+}
+/* Temas já lançados numa casa, do lançamento mais recente pro mais
+   antigo (sem repetir). É a sugestão/pré-preenchimento do tema ao
+   marcar "zerei a banca" — o primeiro é o tema mais recente da casa. */
+function temasDaCasa(casaId){
+  var daCasa = state.movimentos.filter(function(m){
+    return m.casaId === casaId && m.tema && m.tipo !== "zerou";
+  }).sort(function(a,b){
+    return a.data === b.data ? b.id - a.id : (a.data < b.data ? 1 : -1);
+  });
+  var temas = [];
+  daCasa.forEach(function(m){
+    if(temas.indexOf(m.tema) < 0) temas.push(m.tema);
+  });
+  return temas;
 }
 
 var toastTimer = null;
@@ -1184,7 +1220,9 @@ function render(){
           : "Zerado nesta casa") + "</p>" +
         (casa.bancaZeradaEm
           ? '<span class="selo-zerada">' + FLAG_SVG + "Banca zerada em " +
-            esc(fmtData(casa.bancaZeradaEm)) + "</span>"
+            esc(fmtData(casa.bancaZeradaEm)) +
+            (casa.bancaZeradaTema ? " · tema " + esc(casa.bancaZeradaTema) : "") +
+            "</span>"
           : "");
       var jogadasCasa = state.jogos.filter(function(j){ return j.casaId === casa.id; });
       if(premiumAtivo && jogadasCasa.length){
@@ -1230,7 +1268,9 @@ function render(){
   /* por tema (secundário) */
   var porTema = {};
   movs.forEach(function(m){
-    if(!m.tema) return;
+    /* "zerou" guarda o tema pro histórico/filtros, mas não cria linha
+       zerada no resumo por tema (não é dinheiro entrando/saindo). */
+    if(!m.tema || m.tipo === "zerou") return;
     var e = porTema[m.tema] || (porTema[m.tema] = {depositos:0,saques:0,inicial:0});
     if(m.tipo === "deposito") e.depositos += m.valorCents;
     else if(m.tipo === "saque") e.saques += m.valorCents;
@@ -1331,7 +1371,7 @@ function render(){
     '<div class="backup"><button type="button" data-act="exportar">⬇ Exportar backup</button>' +
     '<button type="button" data-act="importar">⬆ Importar backup</button></div></section>';
   html += '<p class="credito">Criado por <b>Jeison Vargas</b></p>' +
-    '<p class="versao"><span>Versão 28/12 — backup liberado no free</span></p>' +
+    '<p class="versao"><span>Versão 28/12 — banca zerada lincada ao tema</span></p>' +
     navInferiorHTML();
 
   document.getElementById("app").innerHTML = html;
@@ -2215,7 +2255,7 @@ function sheetCasa(casa){
       var inicial = inicialRaw ? parseMoney(inicialRaw) : 0;
       if(inicial === null){ mostrarErro("Confere o valor do negativo inicial."); return; }
       var nova = { id: state.seqCasa++, nome: nome.slice(0,80), observacao: obs.slice(0,160),
-        bancaZeradaEm: "", ultimaAtividade: proximaAtividade() };
+        bancaZeradaEm: "", bancaZeradaTema: "", ultimaAtividade: proximaAtividade() };
       state.casas.unshift(nova); /* cadastro novo entra por primeiro */
       if(inicial > 0){
         state.movimentos.unshift({
@@ -2255,13 +2295,15 @@ function sheetCasa(casa){
 function sheetZerou(opts){
   var mov = opts.mov || null;
   var casaId = mov ? mov.casaId : opts.casa.id;
+  var temasCasa = temasDaCasa(casaId);
   var html = '<form id="form-zerou">' +
     '<p class="ajuda" style="margin:0 0 16px;font-size:14px;color:var(--dim);line-height:1.55">' +
-    "Marca que a sessão nessa casa acabou zerada. A casa ganha o selo " +
-    "“Banca zerada” com a data e fica registrado no histórico — " +
-    "mas <b>não muda conta nenhuma</b>: o negativo continua contando no " +
-    "saldo e na recuperação. Ao registrar um novo depósito ou saque, " +
-    "a casa volta a ficar ativa e o selo some sozinho.</p>" +
+    "Marca que a sessão nessa casa acabou zerada, lincada ao tema dela. " +
+    "A casa ganha o selo “Banca zerada” com a data e o tema e fica " +
+    "registrado no histórico — mas <b>não muda conta nenhuma</b>: o " +
+    "negativo continua contando no saldo e na recuperação. Ao registrar " +
+    "um novo depósito ou saque, a casa volta a ficar ativa e o selo " +
+    "some sozinho.</p>" +
     campo("zerou-casa","Casa",
       '<select id="zerou-casa">' + state.casas.map(function(c){
         return '<option value="' + c.id + '"' + (c.id === casaId ? " selected" : "") + ">" +
@@ -2269,6 +2311,12 @@ function sheetZerou(opts){
       }).join("") + "</select>") +
     campo("zerou-data","Data em que zerou",
       '<input id="zerou-data" type="date" value="' + esc(mov ? mov.data : todayISO()) + '">') +
+    campo("zerou-tema","Tema em que zerou — opcional",
+      '<input id="zerou-tema" placeholder="Ex.: Natal" list="zerou-temas-sugeridos" autocomplete="off" value="' +
+      esc(mov ? mov.tema : (temasCasa[0] || "")) + '"><datalist id="zerou-temas-sugeridos">' +
+      temasCasa.map(function(t){ return '<option value="' + esc(t) + '"></option>'; }).join("") + "</datalist>",
+      "Vincula a banca zerada ao tema da sessão — ex.: casa Okok, tema Natal. " +
+      "Já vem preenchido com o tema mais recente da casa; troca ou apaga se não quiser vincular.") +
     campo("zerou-obs","Observação — opcional",
       '<input id="zerou-obs" placeholder="Ex.: perdi o depósito de hoje" autocomplete="off" value="' +
       esc(mov ? mov.observacao : "") + '">') +
@@ -2280,6 +2328,18 @@ function sheetZerou(opts){
   }
   html += "</form>";
   abrirSheet(mov ? "Editar banca zerada" : "Zerei a banca", html);
+
+  /* Trocar a casa troca as sugestões de tema e, se o tema ainda não foi
+     mexido à mão, pré-preenche com o tema mais recente da nova casa. */
+  var temaEl = document.getElementById("zerou-tema");
+  var temaMexido = false;
+  temaEl.addEventListener("input", function(){ temaMexido = true; });
+  document.getElementById("zerou-casa").addEventListener("change", function(){
+    var temas = temasDaCasa(Number(this.value));
+    document.getElementById("zerou-temas-sugeridos").innerHTML =
+      temas.map(function(t){ return '<option value="' + esc(t) + '"></option>'; }).join("");
+    if(!temaMexido) temaEl.value = temas[0] || "";
+  });
 
   function ehRegistroAtual(){
     if(!mov) return false;
@@ -2293,6 +2353,7 @@ function sheetZerou(opts){
     e.preventDefault();
     var casaSel = Number(document.getElementById("zerou-casa").value);
     var data = document.getElementById("zerou-data").value;
+    var tema = document.getElementById("zerou-tema").value.trim().slice(0,60);
     var obs = document.getElementById("zerou-obs").value.trim().slice(0,160);
     if(!casaSel){ mostrarErro("Escolhe a casa."); return; }
     if(!data){ mostrarErro("Escolhe a data em que zerou."); return; }
@@ -2301,18 +2362,25 @@ function sheetZerou(opts){
       var casaAnterior = mov.casaId;
       mov.casaId = casaSel;
       mov.data = data;
+      mov.tema = tema;
       mov.observacao = obs;
       if(atual){
         var anterior = casaPorId(casaAnterior);
-        if(anterior && casaAnterior !== casaSel) anterior.bancaZeradaEm = "";
+        if(anterior && casaAnterior !== casaSel){
+          anterior.bancaZeradaEm = "";
+          anterior.bancaZeradaTema = "";
+        }
         var novaCasa = casaPorId(casaSel);
-        if(novaCasa) novaCasa.bancaZeradaEm = data;
+        if(novaCasa){
+          novaCasa.bancaZeradaEm = data;
+          novaCasa.bancaZeradaTema = tema;
+        }
       }
       if(casaAnterior !== casaSel) tocarCasa(casaAnterior);
       tocarCasa(casaSel);
       toast("Registro atualizado ✓");
     } else {
-      marcarBancaZerada(casaSel, data, obs);
+      marcarBancaZerada(casaSel, data, obs, tema);
       tocarCasa(casaSel);
       toast("Banca zerada marcada ✓");
     }
@@ -2333,7 +2401,7 @@ function sheetZerou(opts){
       var atual = ehRegistroAtual();
       if(atual){
         var casa = casaPorId(mov.casaId);
-        if(casa) casa.bancaZeradaEm = "";
+        if(casa){ casa.bancaZeradaEm = ""; casa.bancaZeradaTema = ""; }
       }
       state.movimentos = state.movimentos.filter(function(m){ return m.id !== mov.id; });
       tocarCasa(mov.casaId);
@@ -2387,8 +2455,8 @@ function sheetMov(opts){
       '<button type="button" class="flag-toggle" id="flag-zerou" aria-pressed="false">' +
       '<span class="caixa" aria-hidden="true"></span>' +
       '<span class="flag-texto"><b>Zerei a banca nesta casa</b>' +
-      "<span>Marca a casa como banca zerada nesta data e registra no histórico. " +
-      "Não muda conta nenhuma.</span></span></button></div>";
+      "<span>Marca a casa como banca zerada nesta data, lincada ao tema " +
+      "deste saque, e registra no histórico. Não muda conta nenhuma.</span></span></button></div>";
   }
   html += '<p class="erro" id="form-erro" role="alert"></p>' +
     '<button type="submit" class="salvar' + (tipo === "saque" ? " saq" : "") + '" id="mov-salvar">' +
@@ -2454,12 +2522,14 @@ function sheetMov(opts){
       state.movimentos.push(dados);
       var casaSelObj = casaPorId(casaSel);
       if(tipo === "saque" && flagZerou){
-        marcarBancaZerada(casaSel, data, "");
+        /* A banca zerada herda o tema informado neste saque. */
+        marcarBancaZerada(casaSel, data, "", dados.tema);
         toast("Saque registrado ✓ Banca zerada marcada");
       } else if(casaSelObj && casaSelObj.bancaZeradaEm){
         /* Voltou a movimentar: casa ativa de novo, selo some (o registro
            de quando zerou continua no histórico). */
         casaSelObj.bancaZeradaEm = "";
+        casaSelObj.bancaZeradaTema = "";
         toast((tipo === "saque" ? "Saque" : "Depósito") +
           " registrado ✓ Casa ativa de novo");
       } else {
