@@ -758,7 +758,8 @@ function sanitize(d){
   jogos.sort(function(a,b){
     return a.data === b.data ? b.id - a.id : (a.data < b.data ? 1 : -1);
   });
-  casas.sort(function(a,b){ return a.nome.localeCompare(b.nome,"pt-BR"); });
+  /* Última casa cadastrada sempre por primeiro: id maior = cadastro mais recente. */
+  casas.sort(function(a,b){ return b.id - a.id; });
   return { casas:casas, movimentos:movimentos,
     catalogoJogos:catalogoJogos, jogos:jogos,
     seqCasa: Math.max(Number(d.seqCasa) || 0, maxCasa + 1),
@@ -1115,7 +1116,7 @@ function render(){
     '<button type="button" data-act="importar">' +
     (premiumAtivo ? "⬆" : LOCK_SVG) + " Importar backup</button></div></section>" +
     '<p class="credito">Criado por <b>Jeison Vargas</b></p>' +
-    '<p class="versao"><span>Versão 28/12 — instalável de verdade (tela cheia)</span></p>';
+    '<p class="versao"><span>Versão 28/12 — última casa cadastrada por primeiro</span></p>';
 
   document.getElementById("app").innerHTML = html;
 }
@@ -1756,7 +1757,7 @@ function sheetCasa(casa){
       var inicial = inicialRaw ? parseMoney(inicialRaw) : 0;
       if(inicial === null){ mostrarErro("Confere o valor do negativo inicial."); return; }
       var nova = { id: state.seqCasa++, nome: nome.slice(0,80), observacao: obs.slice(0,160) };
-      state.casas.push(nova);
+      state.casas.unshift(nova); /* cadastro novo entra por primeiro */
       if(inicial > 0){
         state.movimentos.unshift({
           id: state.seqMov++, casaId: nova.id, tipo: "inicial", valorCents: inicial,
