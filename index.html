@@ -350,6 +350,17 @@
   .barra-h .valor{flex:0 0 auto;font-weight:800}
   .barra-h .trilho{height:10px;border-radius:999px;background:var(--surface-2);margin-top:6px;overflow:hidden}
   .barra-h .trilho>i{display:block;height:100%;border-radius:999px}
+  .barra-h .expandir{flex:0 0 auto;width:40px;height:40px;min-height:40px;border:0;border-radius:999px;
+    background:var(--surface-2);color:var(--gold);box-shadow:inset 0 0 0 1px var(--border);
+    font-size:22px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center}
+  .barra-h .expandir[aria-expanded="true"]{background:var(--felt);color:#e8c15a;box-shadow:none}
+  .temas-casa{margin:10px 0 2px 14px;padding:4px 0 2px 14px;border-left:2px solid var(--border)}
+  .temas-casa .barra-h{margin-top:10px}
+  .temas-casa .barra-h:first-child{margin-top:4px}
+  .temas-casa .nome{font-size:14px}
+  .temas-casa .valor{font-size:14px}
+  .temas-casa .detalhe{margin:3px 0 0;font-size:12.5px;color:var(--dim);line-height:1.45}
+  .temas-casa .trilho{height:7px;margin-top:5px}
 
   /* ---------- folha (modal) ---------- */
   .overlay{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);
@@ -411,6 +422,7 @@ var aba = "geral";
 var filtroCasaJogos = null, filtroJogo = null, filtroProvedor = null;
 var filtroProvedorCatalogo = null; /* filtro da lista de jogos cadastrados */
 var filtroPeriodoJogos = "tudo"; /* tudo | mes | 30dias */
+var casasGraficoAbertas = {}; /* id da casa -> true: detalhe por tema aberto no gráfico */
 
 /* ================= PREMIUM (freemium) =================
    Para trocar o preço ou a chave Pix, edita só estas constantes. */
@@ -1250,7 +1262,7 @@ function render(){
     '<div class="backup"><button type="button" data-act="exportar">⬇ Exportar backup</button>' +
     '<button type="button" data-act="importar">⬆ Importar backup</button></div></section>';
   html += '<p class="credito">Criado por <b>Jeison Vargas</b></p>' +
-    '<p class="versao"><span>Versão 28/12 — sem o flag zerei a banca</span></p>' +
+    '<p class="versao"><span>Versão 28/12 — gráfico por casa abre por tema</span></p>' +
     navInferiorHTML();
 
   document.getElementById("app").innerHTML = html;
@@ -1459,27 +1471,69 @@ function renderGraficos(){
   });
   html += barrasMesHTML("Resultado por mês", "Saques menos depósitos de cada mês.", resultadoMes, false);
 
-  /* resultado por casa */
+  /* resultado por casa, com detalhe por tema ao tocar no + de cada casa.
+     Temas ordenados pelo maior impacto (maior |saldo| primeiro), o mesmo
+     critério visual das barras do geral; lançamento sem tema entra como
+     "Sem tema". */
   if(state.casas.length){
-    var porCasa = {};
+    var porCasa = {}, porCasaTema = {};
     movs.forEach(function(m){
-      porCasa[m.casaId] = (porCasa[m.casaId] || 0) +
-        (m.tipo === "saque" ? m.valorCents : -m.valorCents);
+      var delta = m.tipo === "saque" ? m.valorCents : -m.valorCents;
+      porCasa[m.casaId] = (porCasa[m.casaId] || 0) + delta;
+      var temasDaCasa = porCasaTema[m.casaId] || (porCasaTema[m.casaId] = {});
+      var chaveTema = m.tema || "Sem tema";
+      var et = temasDaCasa[chaveTema] ||
+        (temasDaCasa[chaveTema] = { tema:chaveTema, depositos:0, saques:0, inicial:0 });
+      if(m.tipo === "deposito") et.depositos += m.valorCents;
+      else if(m.tipo === "saque") et.saques += m.valorCents;
+      else if(m.tipo === "inicial") et.inicial += m.valorCents;
     });
     var linhas = state.casas.map(function(c){
-      return { nome:c.nome, saldo:porCasa[c.id] || 0 };
+      var temas = Object.keys(porCasaTema[c.id] || {}).map(function(k){
+        var t = porCasaTema[c.id][k];
+        return { tema:t.tema, depositos:t.depositos, saques:t.saques,
+          inicial:t.inicial, saldo:t.saques - t.depositos - t.inicial };
+      }).sort(function(a,b){
+        return (Math.abs(b.saldo) - Math.abs(a.saldo)) || (b.saldo - a.saldo);
+      });
+      return { id:c.id, nome:c.nome, saldo:porCasa[c.id] || 0, temas:temas };
     }).sort(function(a,b){ return b.saldo - a.saldo; });
     var maxCasa = 1;
     linhas.forEach(function(l){ maxCasa = Math.max(maxCasa, Math.abs(l.saldo)); });
     html += '<section aria-label="Resultado por casa"><h2 class="menor">Resultado por casa</h2>' +
-      '<p class="sub">Saldo de cada casa, da melhor pra pior.</p><div class="grafico-card">' +
+      '<p class="sub">Saldo de cada casa, da melhor pra pior. Toca no + pra ver quais temas puxaram mais em cada casa.</p><div class="grafico-card">' +
       linhas.map(function(l){
+        var aberta = !!casasGraficoAbertas[l.id];
+        var maxTema = 1;
+        l.temas.forEach(function(t){ maxTema = Math.max(maxTema, Math.abs(t.saldo)); });
+        var detalhe = "";
+        if(aberta){
+          detalhe = '<div class="temas-casa">' + (l.temas.length
+            ? l.temas.map(function(t){
+                return '<div class="barra-h"><div class="linha-top"><span class="nome">' +
+                  esc(t.tema) +
+                  '</span><span class="valor money ' + classeResultado(t.saldo) + '">' +
+                  esc(fmtSigned(t.saldo)) + '</span></div>' +
+                  '<p class="detalhe money">Depositado ' + esc(fmt(t.depositos)) +
+                  " · Sacado " + esc(fmt(t.saques)) +
+                  (t.inicial > 0 ? " · Inicial −" + esc(fmt(t.inicial)) : "") + "</p>" +
+                  '<div class="trilho"><i style="width:' +
+                  Math.max(2, (Math.abs(t.saldo)/maxTema)*100) + "%;background:var(" +
+                  (t.saldo >= 0 ? "--pos" : "--neg") + ')"></i></div></div>';
+              }).join("")
+            : '<p class="detalhe">Nenhum lançamento nesta casa ainda.</p>') + "</div>";
+        }
         return '<div class="barra-h"><div class="linha-top"><span class="nome">' +
           esc(l.nome) +
           '</span><span class="valor money ' + classeResultado(l.saldo) + '">' +
-          esc(fmtSigned(l.saldo)) + '</span></div><div class="trilho"><i style="width:' +
+          esc(fmtSigned(l.saldo)) + "</span>" +
+          '<button type="button" class="expandir" data-act="expandir-casa-grafico" data-id="' +
+          l.id + '" aria-expanded="' + aberta + '" aria-label="' +
+          (aberta ? "Recolher temas de " : "Ver temas de ") + esc(l.nome) + '">' +
+          (aberta ? "−" : "+") + "</button></div>" +
+          '<div class="trilho"><i style="width:' +
           Math.max(2, (Math.abs(l.saldo)/maxCasa)*100) + "%;background:var(" +
-          (l.saldo >= 0 ? "--pos" : "--neg") + ')"></i></div></div>';
+          (l.saldo >= 0 ? "--pos" : "--neg") + ')"></i></div>' + detalhe + "</div>";
       }).join("") + "</div></section>";
   }
 
@@ -2763,6 +2817,12 @@ document.addEventListener("click", function(e){
   }
   else if(act === "limpar-filtros-jogos"){
     limparFiltrosJogos();
+    render();
+  }
+  else if(act === "expandir-casa-grafico"){
+    var casaGraficoId = Number(btn.getAttribute("data-id"));
+    if(casasGraficoAbertas[casaGraficoId]) delete casasGraficoAbertas[casaGraficoId];
+    else casasGraficoAbertas[casaGraficoId] = true;
     render();
   }
   else if(act === "exportar") exportar();
