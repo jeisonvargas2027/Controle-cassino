@@ -103,10 +103,6 @@
   .icon-btn{background:none;border:0;border-radius:999px;padding:9px;color:var(--dim);min-width:40px}
   .casa-linha{margin:8px 0 0;font-size:14px;color:var(--dim);line-height:1.5}
   .casa-status{margin:6px 0 0;font-size:14px;font-weight:700;line-height:1.45}
-  .selo-zerada{display:inline-flex;align-items:center;gap:7px;margin-top:10px;max-width:100%;
-    border-radius:999px;background:rgba(214,69,69,.14);color:var(--neg);
-    padding:6px 13px;font-size:13px;font-weight:800;line-height:1.35}
-  .selo-zerada svg{flex:0 0 auto}
   .temas{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
   .tema-chip{border:0;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800;min-height:36px;
     background:var(--surface-2);color:var(--dim);box-shadow:inset 0 0 0 1px var(--border)}
@@ -114,11 +110,6 @@
   .casa-acoes{display:flex;gap:8px;margin-top:12px}
   .casa-acoes button{flex:1;border:0;border-radius:999px;background:var(--surface-2);
     padding:9px 6px;font-size:14px;font-weight:800}
-  .casa-acoes.zerada-acao{margin-top:8px}
-  .casa-acoes button.btn-zerar{background:transparent;color:var(--neg);
-    box-shadow:inset 0 0 0 1px var(--border)}
-  .casa-acoes button.btn-desmarcar{background:transparent;color:var(--dim);
-    box-shadow:inset 0 0 0 1px var(--border)}
 
   .grafico{margin-top:16px;display:flex;align-items:flex-end;gap:8px;border-radius:24px;
     background:var(--surface);box-shadow:inset 0 0 0 1px var(--border);padding:24px 20px 16px}
@@ -388,18 +379,6 @@
   .seg button[aria-pressed="true"]{background:var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.18)}
   .seg button[aria-pressed="true"].dep{color:var(--neg)}
   .seg button[aria-pressed="true"].saq{color:var(--pos)}
-  .flag-toggle{display:flex;width:100%;align-items:center;gap:12px;text-align:left;
-    border:0;border-radius:16px;background:var(--surface-2);padding:13px 16px;
-    box-shadow:inset 0 0 0 1px var(--border);margin-bottom:16px;min-height:52px}
-  .flag-toggle .caixa{flex:0 0 auto;width:24px;height:24px;border-radius:7px;
-    background:var(--surface);box-shadow:inset 0 0 0 2px var(--border);
-    display:flex;align-items:center;justify-content:center;color:#fff}
-  .flag-toggle[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--neg)}
-  .flag-toggle[aria-pressed="true"] .caixa{background:var(--neg);box-shadow:none}
-  .flag-toggle .flag-texto{flex:1;min-width:0}
-  .flag-toggle .flag-texto b{display:block;font-size:15px;font-weight:800}
-  .flag-toggle .flag-texto span{display:block;font-size:13px;color:var(--dim);
-    line-height:1.45;margin-top:2px}
   .erro{display:none;margin:0 0 14px;font-size:14px;font-weight:700;color:var(--neg)}
   .erro.show{display:block}
   .salvar{width:100%;border:0;border-radius:999px;padding:15px;font-size:16px;font-weight:800;color:#fff;
@@ -752,9 +731,13 @@ function load(){
     state.catalogoBaseVersao = BASE_JOGOS_VERSAO;
     state = sanitize(state);
     save();
-  } else if(state.catalogoBaseVersao < BASE_JOGOS_VERSAO){
-    migrarBaseJogos();
-    state.catalogoBaseVersao = BASE_JOGOS_VERSAO;
+  } else {
+    if(state.catalogoBaseVersao < BASE_JOGOS_VERSAO){
+      migrarBaseJogos();
+      state.catalogoBaseVersao = BASE_JOGOS_VERSAO;
+    }
+    /* Persiste a migração do sanitize (ex.: limpeza dos registros do
+       antigo flag de banca zerada) já na abertura. */
     save();
   }
 }
@@ -770,29 +753,21 @@ function sanitize(d){
     var id = Number(c.id) || (maxCasa + 1);
     maxCasa = Math.max(maxCasa, id);
     var atividade = Number(c.ultimaAtividade);
-    /* Flag "zerei a banca": data em que a sessão na casa acabou zerada,
-       ou "" se a casa está ativa, lincada ao tema daquela sessão
-       (bancaZeradaTema, opcional). Só organização — não muda conta
-       nenhuma; o registro do evento fica no histórico (tipo "zerou"). */
-    var zeradaEm = (typeof c.bancaZeradaEm === "string" &&
-      /^\d{4}-\d{2}-\d{2}$/.test(c.bancaZeradaEm)) ? c.bancaZeradaEm : "";
+    /* Campos do antigo flag de banca zerada em dados/backup antigos são
+       ignorados aqui: a migração limpa o flag sem tocar em saldo nenhum. */
     casas.push({ id:id, nome:c.nome.trim().slice(0,80),
       observacao: typeof c.observacao === "string" ? c.observacao.slice(0,160) : "",
-      bancaZeradaEm: zeradaEm,
-      bancaZeradaTema: (zeradaEm && typeof c.bancaZeradaTema === "string")
-        ? c.bancaZeradaTema.trim().slice(0,60) : "",
       ultimaAtividade: (isFinite(atividade) && atividade > 0) ? atividade : 0 });
   });
   var ids = {};
   casas.forEach(function(c){ ids[c.id] = true; });
   (d.movimentos || []).forEach(function(m){
     if(!m || !ids[m.casaId]) return;
-    if(["deposito","saque","inicial","zerou"].indexOf(m.tipo) < 0) return;
+    /* Registros antigos do flag de banca zerada (tipo "zerou", valor zero,
+       nunca entraram em soma nenhuma) caem fora aqui na migração. */
+    if(["deposito","saque","inicial"].indexOf(m.tipo) < 0) return;
     var valor = Math.round(Number(m.valorCents));
-    /* "zerou" é só o registro de que a banca zerou: valor sempre zero,
-       fora de qualquer soma. Os demais tipos exigem valor positivo. */
-    if(m.tipo === "zerou") valor = 0;
-    else if(!isFinite(valor) || valor <= 0) return;
+    if(!isFinite(valor) || valor <= 0) return;
     if(typeof m.data !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(m.data)) return;
     var id = Number(m.id) || (maxMov + 1);
     maxMov = Math.max(maxMov, id);
@@ -803,18 +778,6 @@ function sanitize(d){
   });
   movimentos.sort(function(a,b){
     return a.data === b.data ? b.id - a.id : (a.data < b.data ? 1 : -1);
-  });
-  /* Casa zerada sem tema salvo (backup antigo): recupera o tema do
-     registro "zerou" correspondente no histórico, se houver. */
-  casas.forEach(function(casa){
-    if(!casa.bancaZeradaEm || casa.bancaZeradaTema) return;
-    var reg = null;
-    movimentos.forEach(function(m){
-      if(m.casaId === casa.id && m.tipo === "zerou" &&
-         m.data === casa.bancaZeradaEm && m.tema &&
-         (!reg || m.id > reg.id)) reg = m;
-    });
-    if(reg) casa.bancaZeradaTema = reg.tema;
   });
   /* Catálogo de jogos (aba Jogos) — backups antigos não têm, fica vazio. */
   (Array.isArray(d.catalogoJogos) ? d.catalogoJogos : []).forEach(function(c){
@@ -969,8 +932,7 @@ function mesLabel(ym){
   var nome = MESES[p[1]-1] || "";
   return nome.charAt(0).toUpperCase() + nome.slice(1) + " de " + p[0];
 }
-var TIPO_LABEL = { deposito:"Depósito", saque:"Saque", inicial:"Saldo inicial",
-  zerou:"Banca zerada" };
+var TIPO_LABEL = { deposito:"Depósito", saque:"Saque", inicial:"Saldo inicial" };
 function esc(s){
   return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
     return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
@@ -983,67 +945,11 @@ function nomeCasa(id){
 function casaPorId(id){
   return state.casas.filter(function(x){ return x.id === id; })[0] || null;
 }
-/* ---- flag "zerei a banca" ----
-   Marca que a sessão na casa acabou zerada, com a data e lincada ao tema
-   daquela sessão (ex.: casa Okok, tema Natal), pra distinguir casa
-   encerrada de casa ativa no negativo. Não muda conta nenhuma: o
-   negativo continua no saldo e na recuperação. O selo atual fica em
-   casa.bancaZeradaEm/casa.bancaZeradaTema e cada vez que zerou fica
-   registrada no histórico como movimento tipo "zerou" (valor zero, fora
-   das somas, com o tema — entra nos filtros por tema). Novo depósito ou
-   saque reativa a casa (limpa o selo, mantém o histórico); desmarcar
-   manualmente limpa o selo e tira o registro mais recente do histórico. */
-function ultimoZerou(casaId){
-  var ultimo = null;
-  state.movimentos.forEach(function(m){
-    if(m.casaId === casaId && m.tipo === "zerou" &&
-       (!ultimo || m.id > ultimo.id)) ultimo = m;
-  });
-  return ultimo;
-}
-function marcarBancaZerada(casaId, data, observacao, tema){
-  var casa = casaPorId(casaId);
-  if(!casa) return;
-  var temaLimpo = (tema || "").trim().slice(0,60);
-  casa.bancaZeradaEm = data;
-  casa.bancaZeradaTema = temaLimpo;
-  state.movimentos.push({ id: state.seqMov++, casaId: casaId, tipo: "zerou",
-    valorCents: 0, data: data, tema: temaLimpo,
-    observacao: (observacao || "").slice(0,160) });
-}
-function desmarcarBancaZerada(casaId){
-  var casa = casaPorId(casaId);
-  if(!casa) return;
-  casa.bancaZeradaEm = "";
-  casa.bancaZeradaTema = "";
-  var ultimo = ultimoZerou(casaId);
-  if(ultimo){
-    state.movimentos = state.movimentos.filter(function(m){
-      return m.id !== ultimo.id;
-    });
-  }
-}
 function temasUsados(){
   var set = {};
   state.movimentos.forEach(function(m){ if(m.tema) set[m.tema] = true; });
   return Object.keys(set).sort(function(a,b){ return a.localeCompare(b,"pt-BR"); });
 }
-/* Temas já lançados numa casa, do lançamento mais recente pro mais
-   antigo (sem repetir). É a sugestão/pré-preenchimento do tema ao
-   marcar "zerei a banca" — o primeiro é o tema mais recente da casa. */
-function temasDaCasa(casaId){
-  var daCasa = state.movimentos.filter(function(m){
-    return m.casaId === casaId && m.tema && m.tipo !== "zerou";
-  }).sort(function(a,b){
-    return a.data === b.data ? b.id - a.id : (a.data < b.data ? 1 : -1);
-  });
-  var temas = [];
-  daCasa.forEach(function(m){
-    if(temas.indexOf(m.tema) < 0) temas.push(m.tema);
-  });
-  return temas;
-}
-
 var toastTimer = null;
 function toast(msg){
   var el = document.getElementById("toast");
@@ -1060,10 +966,6 @@ var CHIP_SVG = '<svg class="chip-ico" width="26" height="26" viewBox="0 0 512 51
   '<path d="M256 160c40 62 100 100 100 146a55 55 0 0 1-86 45c7 26 17 43 31 57H211c14-14 24-31 31-57a55 55 0 0 1-86-45c0-46 60-84 100-146z" fill="#f5efe0"/></svg>';
 var PENCIL_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
   '<path d="M16.5 4.5l3 3L8 19l-4 1 1-4L16.5 4.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
-var FLAG_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
-  '<path d="M5 21V4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>' +
-  '<path d="M5 4h12l-2.5 4L17 12H5" fill="currentColor"/></svg>';
-
 function render(){
   var casas = state.casas, movs = state.movimentos;
   var dep = 0, saq = 0, ini = 0, porCasa = {};
@@ -1072,7 +974,6 @@ function render(){
     if(m.tipo === "deposito"){ dep += m.valorCents; e.depositos += m.valorCents; }
     else if(m.tipo === "saque"){ saq += m.valorCents; e.saques += m.valorCents; }
     else if(m.tipo === "inicial"){ ini += m.valorCents; e.inicial += m.valorCents; }
-    /* "zerou" não entra em soma nenhuma */
   });
   var colocado = dep + ini;
   var saldo = saq - colocado;
@@ -1122,12 +1023,11 @@ function render(){
       if(m.tipo === "saque") resultadoMes += m.valorCents;
       else if(m.tipo === "deposito") resultadoMes -= m.valorCents;
     });
-    var piorCasa = null, piorSaldo = 0, zeradas = 0;
+    var piorCasa = null, piorSaldo = 0;
     casas.forEach(function(casa){
       var t = porCasa[casa.id] || {depositos:0,saques:0,inicial:0};
       var sc = t.saques - t.depositos - t.inicial;
       if(sc < piorSaldo){ piorSaldo = sc; piorCasa = casa; }
-      if(casa.bancaZeradaEm) zeradas++;
     });
     var premiosTotal = 0, maiorPremioGeral = 0;
     state.jogos.forEach(function(j){
@@ -1139,7 +1039,6 @@ function render(){
       '<span class="k">Casas</span><span class="v">' + casas.length +
       (casas.length === 1 ? " casa" : " casas") + '</span><span class="d">' +
       (semCasa ? "Cadastra a primeira pra começar"
-        : zeradas ? zeradas + (zeradas === 1 ? " com banca zerada" : " com banca zerada")
         : "Toca pra ver o resumo por casa") + "</span></button>" +
       '<button type="button" class="destaque-card" data-act="aba" data-aba="casas">' +
       '<span class="k">' + (piorCasa ? "Falta mais recuperar" : "Resultado do mês") +
@@ -1181,7 +1080,7 @@ function render(){
 
   if(aba === "casas"){
   html += paginaHead("Casas",
-    "Resumo por casa, da última alteração pra mais antiga. Depósito, saque, tema e banca zerada ficam aqui.");
+    "Resumo por casa, da última alteração pra mais antiga. Depósito, saque e tema ficam aqui.");
   /* ações rápidas */
   html += '<div class="acoes">' +
     '<button type="button" class="btn-dep" data-act="mov" data-tipo="deposito"' + (semCasa ? " disabled" : "") + ">− Registrar depósito</button>" +
@@ -1217,13 +1116,7 @@ function render(){
         '<p class="casa-status ' + (sc < 0 ? "neg" : sc > 0 ? "pos" : "dim") + '">' +
         (sc < 0 ? "Faltam " + esc(fmt(-sc)) + " para recuperar nesta casa"
           : sc > 0 ? "Recuperado nesta casa, com " + esc(fmt(sc)) + " de lucro"
-          : "Zerado nesta casa") + "</p>" +
-        (casa.bancaZeradaEm
-          ? '<span class="selo-zerada">' + FLAG_SVG + "Banca zerada em " +
-            esc(fmtData(casa.bancaZeradaEm)) +
-            (casa.bancaZeradaTema ? " · tema " + esc(casa.bancaZeradaTema) : "") +
-            "</span>"
-          : "");
+          : "Zerado nesta casa") + "</p>";
       var jogadasCasa = state.jogos.filter(function(j){ return j.casaId === casa.id; });
       if(premiumAtivo && jogadasCasa.length){
         var resJogadas = jogadasCasa.reduce(function(acc,j){
@@ -1250,16 +1143,7 @@ function render(){
         '<button type="button" class="ouro" data-act="nova-jogada" data-casa="' + casa.id +
         '" aria-label="Registrar jogada em ' + esc(casa.nome) +
         (premiumAtivo ? "" : " (Premium)") + '">' +
-        (premiumAtivo ? "" : LOCK_SVG) + "Jogada</button></div>" +
-        '<div class="casa-acoes zerada-acao">' +
-        (casa.bancaZeradaEm
-          ? '<button type="button" class="btn-desmarcar" data-act="desmarcar-zerada" data-id="' +
-            casa.id + '" aria-label="Desmarcar banca zerada de ' + esc(casa.nome) +
-            '">Desmarcar banca zerada</button>'
-          : '<button type="button" class="btn-zerar" data-act="zerar-banca" data-id="' +
-            casa.id + '" aria-label="Marcar que zerei a banca em ' + esc(casa.nome) +
-            '">' + FLAG_SVG + "Zerei a banca</button>") +
-        "</div></div>";
+        (premiumAtivo ? "" : LOCK_SVG) + "Jogada</button></div></div>";
     });
   }
   html += "</section>";
@@ -1268,9 +1152,7 @@ function render(){
   /* por tema (secundário) */
   var porTema = {};
   movs.forEach(function(m){
-    /* "zerou" guarda o tema pro histórico/filtros, mas não cria linha
-       zerada no resumo por tema (não é dinheiro entrando/saindo). */
-    if(!m.tema || m.tipo === "zerou") return;
+    if(!m.tema) return;
     var e = porTema[m.tema] || (porTema[m.tema] = {depositos:0,saques:0,inicial:0});
     if(m.tipo === "deposito") e.depositos += m.valorCents;
     else if(m.tipo === "saque") e.saques += m.valorCents;
@@ -1308,9 +1190,7 @@ function render(){
       '<button type="button" class="fchip' + (filtroTipo === "deposito" ? " on" : "") +
       '" data-act="filtro-tipo" data-tipo="deposito" aria-pressed="' + (filtroTipo === "deposito") + '">Depósitos</button>' +
       '<button type="button" class="fchip' + (filtroTipo === "saque" ? " on" : "") +
-      '" data-act="filtro-tipo" data-tipo="saque" aria-pressed="' + (filtroTipo === "saque") + '">Saques</button>' +
-      '<button type="button" class="fchip' + (filtroTipo === "zerou" ? " on" : "") +
-      '" data-act="filtro-tipo" data-tipo="zerou" aria-pressed="' + (filtroTipo === "zerou") + '">Banca zerada</button>';
+      '" data-act="filtro-tipo" data-tipo="saque" aria-pressed="' + (filtroTipo === "saque") + '">Saques</button>';
     if(filtroCasa !== null){
       html += '<button type="button" class="fchip on" data-act="filtrar-casa" data-id="' + filtroCasa + '">' +
         esc(nomeCasa(filtroCasa)) + " ✕</button>";
@@ -1336,17 +1216,16 @@ function render(){
           (g.resultado >= 0 ? "pos" : "neg") + '">' + esc(fmtSigned(g.resultado)) + '</span></div><div class="lista">' +
           g.itens.map(function(m){
             var saque = m.tipo === "saque";
-            var zerou = m.tipo === "zerou";
             return '<button type="button" class="item" data-act="editar-mov" data-id="' + m.id +
               '" aria-label="Editar ' + esc(TIPO_LABEL[m.tipo]) +
-              (zerou ? "" : " de " + esc(fmt(m.valorCents))) +
+              " de " + esc(fmt(m.valorCents)) +
               " em " + esc(nomeCasa(m.casaId)) + '"><span class="sinal ' + (saque ? "pos" : "neg") +
-              '" aria-hidden="true">' + (saque ? "+" : zerou ? "0" : "−") + '</span><span class="grow"><span class="t1">' +
+              '" aria-hidden="true">' + (saque ? "+" : "−") + '</span><span class="grow"><span class="t1">' +
               esc(TIPO_LABEL[m.tipo]) + " · " + esc(nomeCasa(m.casaId)) +
               (m.tema ? " · Tema: " + esc(m.tema) : "") + '</span><span class="t2">' + esc(fmtData(m.data)) +
               (m.observacao ? " · " + esc(m.observacao) : "") + '</span></span><span class="valor money ' +
-              (saque ? "pos" : zerou ? "dim" : "neg") + '">' +
-              (zerou ? esc(fmt(0)) : (saque ? "+" : "−") + " " + esc(fmt(m.valorCents))) +
+              (saque ? "pos" : "neg") + '">' +
+              (saque ? "+" : "−") + " " + esc(fmt(m.valorCents)) +
               "</span></button>";
           }).join("") + "</div>";
       });
@@ -1371,7 +1250,7 @@ function render(){
     '<div class="backup"><button type="button" data-act="exportar">⬇ Exportar backup</button>' +
     '<button type="button" data-act="importar">⬆ Importar backup</button></div></section>';
   html += '<p class="credito">Criado por <b>Jeison Vargas</b></p>' +
-    '<p class="versao"><span>Versão 28/12 — banca zerada lincada ao tema</span></p>' +
+    '<p class="versao"><span>Versão 28/12 — sem o flag zerei a banca</span></p>' +
     navInferiorHTML();
 
   document.getElementById("app").innerHTML = html;
@@ -1513,7 +1392,7 @@ function barrasMesHTML(titulo, sub, valoresPorMes, positivoVerde){
 function renderGraficos(){
   var html = paginaHead("Gráficos",
     "Tua recuperação ao longo do tempo, o resultado por mês e por casa, e os prêmios no tempo.");
-  var movs = state.movimentos.filter(function(m){ return m.tipo !== "zerou"; });
+  var movs = state.movimentos;
 
   /* linha da recuperação: saldo acumulado por dia */
   html += '<section aria-label="Linha da recuperação"><h2 class="menor">Linha da recuperação</h2>' +
@@ -1588,7 +1467,7 @@ function renderGraficos(){
         (m.tipo === "saque" ? m.valorCents : -m.valorCents);
     });
     var linhas = state.casas.map(function(c){
-      return { nome:c.nome, saldo:porCasa[c.id] || 0, zerada:!!c.bancaZeradaEm };
+      return { nome:c.nome, saldo:porCasa[c.id] || 0 };
     }).sort(function(a,b){ return b.saldo - a.saldo; });
     var maxCasa = 1;
     linhas.forEach(function(l){ maxCasa = Math.max(maxCasa, Math.abs(l.saldo)); });
@@ -1596,7 +1475,7 @@ function renderGraficos(){
       '<p class="sub">Saldo de cada casa, da melhor pra pior.</p><div class="grafico-card">' +
       linhas.map(function(l){
         return '<div class="barra-h"><div class="linha-top"><span class="nome">' +
-          esc(l.nome) + (l.zerada ? ' <span class="dim">(banca zerada)</span>' : "") +
+          esc(l.nome) +
           '</span><span class="valor money ' + classeResultado(l.saldo) + '">' +
           esc(fmtSigned(l.saldo)) + '</span></div><div class="trilho"><i style="width:' +
           Math.max(2, (Math.abs(l.saldo)/maxCasa)*100) + "%;background:var(" +
@@ -2255,7 +2134,7 @@ function sheetCasa(casa){
       var inicial = inicialRaw ? parseMoney(inicialRaw) : 0;
       if(inicial === null){ mostrarErro("Confere o valor do negativo inicial."); return; }
       var nova = { id: state.seqCasa++, nome: nome.slice(0,80), observacao: obs.slice(0,160),
-        bancaZeradaEm: "", bancaZeradaTema: "", ultimaAtividade: proximaAtividade() };
+        ultimaAtividade: proximaAtividade() };
       state.casas.unshift(nova); /* cadastro novo entra por primeiro */
       if(inicial > 0){
         state.movimentos.unshift({
@@ -2290,131 +2169,8 @@ function sheetCasa(casa){
   }
 }
 
-/* Folha do flag "zerei a banca": marcar numa casa ou editar o registro
-   que ficou no histórico. Não mexe em valor nenhum. */
-function sheetZerou(opts){
-  var mov = opts.mov || null;
-  var casaId = mov ? mov.casaId : opts.casa.id;
-  var temasCasa = temasDaCasa(casaId);
-  var html = '<form id="form-zerou">' +
-    '<p class="ajuda" style="margin:0 0 16px;font-size:14px;color:var(--dim);line-height:1.55">' +
-    "Marca que a sessão nessa casa acabou zerada, lincada ao tema dela. " +
-    "A casa ganha o selo “Banca zerada” com a data e o tema e fica " +
-    "registrado no histórico — mas <b>não muda conta nenhuma</b>: o " +
-    "negativo continua contando no saldo e na recuperação. Ao registrar " +
-    "um novo depósito ou saque, a casa volta a ficar ativa e o selo " +
-    "some sozinho.</p>" +
-    campo("zerou-casa","Casa",
-      '<select id="zerou-casa">' + state.casas.map(function(c){
-        return '<option value="' + c.id + '"' + (c.id === casaId ? " selected" : "") + ">" +
-          esc(c.nome) + "</option>";
-      }).join("") + "</select>") +
-    campo("zerou-data","Data em que zerou",
-      '<input id="zerou-data" type="date" value="' + esc(mov ? mov.data : todayISO()) + '">') +
-    campo("zerou-tema","Tema em que zerou — opcional",
-      '<input id="zerou-tema" placeholder="Ex.: Natal" list="zerou-temas-sugeridos" autocomplete="off" value="' +
-      esc(mov ? mov.tema : (temasCasa[0] || "")) + '"><datalist id="zerou-temas-sugeridos">' +
-      temasCasa.map(function(t){ return '<option value="' + esc(t) + '"></option>'; }).join("") + "</datalist>",
-      "Vincula a banca zerada ao tema da sessão — ex.: casa Okok, tema Natal. " +
-      "Já vem preenchido com o tema mais recente da casa; troca ou apaga se não quiser vincular.") +
-    campo("zerou-obs","Observação — opcional",
-      '<input id="zerou-obs" placeholder="Ex.: perdi o depósito de hoje" autocomplete="off" value="' +
-      esc(mov ? mov.observacao : "") + '">') +
-    '<p class="erro" id="form-erro" role="alert"></p>' +
-    '<button type="submit" class="salvar">' +
-    (mov ? "Salvar alterações" : "Marcar banca zerada") + "</button>";
-  if(mov){
-    html += '<button type="button" class="apagar" id="apagar-zerou">Apagar este registro</button>';
-  }
-  html += "</form>";
-  abrirSheet(mov ? "Editar banca zerada" : "Zerei a banca", html);
-
-  /* Trocar a casa troca as sugestões de tema e, se o tema ainda não foi
-     mexido à mão, pré-preenche com o tema mais recente da nova casa. */
-  var temaEl = document.getElementById("zerou-tema");
-  var temaMexido = false;
-  temaEl.addEventListener("input", function(){ temaMexido = true; });
-  document.getElementById("zerou-casa").addEventListener("change", function(){
-    var temas = temasDaCasa(Number(this.value));
-    document.getElementById("zerou-temas-sugeridos").innerHTML =
-      temas.map(function(t){ return '<option value="' + esc(t) + '"></option>'; }).join("");
-    if(!temaMexido) temaEl.value = temas[0] || "";
-  });
-
-  function ehRegistroAtual(){
-    if(!mov) return false;
-    var casa = casaPorId(mov.casaId);
-    var ultimo = ultimoZerou(mov.casaId);
-    return !!(casa && casa.bancaZeradaEm === mov.data &&
-      ultimo && ultimo.id === mov.id);
-  }
-
-  document.getElementById("form-zerou").addEventListener("submit", function(e){
-    e.preventDefault();
-    var casaSel = Number(document.getElementById("zerou-casa").value);
-    var data = document.getElementById("zerou-data").value;
-    var tema = document.getElementById("zerou-tema").value.trim().slice(0,60);
-    var obs = document.getElementById("zerou-obs").value.trim().slice(0,160);
-    if(!casaSel){ mostrarErro("Escolhe a casa."); return; }
-    if(!data){ mostrarErro("Escolhe a data em que zerou."); return; }
-    if(mov){
-      var atual = ehRegistroAtual();
-      var casaAnterior = mov.casaId;
-      mov.casaId = casaSel;
-      mov.data = data;
-      mov.tema = tema;
-      mov.observacao = obs;
-      if(atual){
-        var anterior = casaPorId(casaAnterior);
-        if(anterior && casaAnterior !== casaSel){
-          anterior.bancaZeradaEm = "";
-          anterior.bancaZeradaTema = "";
-        }
-        var novaCasa = casaPorId(casaSel);
-        if(novaCasa){
-          novaCasa.bancaZeradaEm = data;
-          novaCasa.bancaZeradaTema = tema;
-        }
-      }
-      if(casaAnterior !== casaSel) tocarCasa(casaAnterior);
-      tocarCasa(casaSel);
-      toast("Registro atualizado ✓");
-    } else {
-      marcarBancaZerada(casaSel, data, obs, tema);
-      tocarCasa(casaSel);
-      toast("Banca zerada marcada ✓");
-    }
-    state = sanitize(state);
-    save(); fecharSheet(); render();
-  });
-
-  if(mov){
-    var btnApagar = document.getElementById("apagar-zerou");
-    var confirmando = false;
-    btnApagar.addEventListener("click", function(){
-      if(!confirmando){
-        confirmando = true;
-        btnApagar.textContent = "Confirmar: apagar este registro";
-        btnApagar.classList.add("confirmar");
-        return;
-      }
-      var atual = ehRegistroAtual();
-      if(atual){
-        var casa = casaPorId(mov.casaId);
-        if(casa){ casa.bancaZeradaEm = ""; casa.bancaZeradaTema = ""; }
-      }
-      state.movimentos = state.movimentos.filter(function(m){ return m.id !== mov.id; });
-      tocarCasa(mov.casaId);
-      ordenarCasas();
-      save(); fecharSheet(); render();
-      toast(atual ? "Banca zerada desmarcada" : "Registro apagado");
-    });
-  }
-}
-
 function sheetMov(opts){
   var mov = opts.mov || null;
-  if(mov && mov.tipo === "zerou"){ sheetZerou({ mov: mov }); return; }
   var ehInicial = mov && mov.tipo === "inicial";
   var tipo = ehInicial ? "inicial" : (mov ? mov.tipo : opts.tipo);
   var casaId = mov ? mov.casaId : (opts.casaId || (state.casas[0] && state.casas[0].id));
@@ -2449,15 +2205,6 @@ function sheetMov(opts){
     campo("mov-obs","Observação — opcional",
       '<input id="mov-obs" placeholder="Ex.: via Pix" autocomplete="off" value="' +
       esc(mov ? mov.observacao : "") + '">');
-  if(!mov && !ehInicial){
-    /* Flag opcional no saque: sacou o que restou e encerrou zerado. */
-    html += '<div id="flag-zerou-wrap"' + (tipo === "saque" ? "" : ' style="display:none"') + ">" +
-      '<button type="button" class="flag-toggle" id="flag-zerou" aria-pressed="false">' +
-      '<span class="caixa" aria-hidden="true"></span>' +
-      '<span class="flag-texto"><b>Zerei a banca nesta casa</b>' +
-      "<span>Marca a casa como banca zerada nesta data, lincada ao tema " +
-      "deste saque, e registra no histórico. Não muda conta nenhuma.</span></span></button></div>";
-  }
   html += '<p class="erro" id="form-erro" role="alert"></p>' +
     '<button type="submit" class="salvar' + (tipo === "saque" ? " saq" : "") + '" id="mov-salvar">' +
     (mov ? "Salvar alterações" : tipo === "saque" ? "Registrar saque" : "Registrar depósito") + "</button>";
@@ -2468,19 +2215,6 @@ function sheetMov(opts){
   abrirSheet(titulo(), html);
   if(!mov) document.getElementById("mov-valor").focus();
 
-  var flagZerou = false;
-  var flagBtn = document.getElementById("flag-zerou");
-  function pintarFlag(){
-    if(!flagBtn) return;
-    flagBtn.setAttribute("aria-pressed", String(flagZerou));
-    flagBtn.querySelector(".caixa").innerHTML = flagZerou ? CHECK_SVG : "";
-  }
-  if(flagBtn){
-    flagBtn.addEventListener("click", function(){
-      flagZerou = !flagZerou;
-      pintarFlag();
-    });
-  }
   function setTipo(novo){
     tipo = novo;
     document.getElementById("seg-dep").setAttribute("aria-pressed", String(tipo === "deposito"));
@@ -2489,11 +2223,6 @@ function sheetMov(opts){
     btn.className = "salvar" + (tipo === "saque" ? " saq" : "");
     if(!mov) btn.textContent = tipo === "saque" ? "Registrar saque" : "Registrar depósito";
     overlay.querySelector(".sheet-head h2").textContent = titulo();
-    var wrap = document.getElementById("flag-zerou-wrap");
-    if(wrap){
-      wrap.style.display = tipo === "saque" ? "" : "none";
-      if(tipo !== "saque"){ flagZerou = false; pintarFlag(); }
-    }
   }
   if(!ehInicial){
     document.getElementById("seg-dep").addEventListener("click", function(){ setTipo("deposito"); });
@@ -2520,21 +2249,7 @@ function sheetMov(opts){
     } else {
       dados.id = state.seqMov++;
       state.movimentos.push(dados);
-      var casaSelObj = casaPorId(casaSel);
-      if(tipo === "saque" && flagZerou){
-        /* A banca zerada herda o tema informado neste saque. */
-        marcarBancaZerada(casaSel, data, "", dados.tema);
-        toast("Saque registrado ✓ Banca zerada marcada");
-      } else if(casaSelObj && casaSelObj.bancaZeradaEm){
-        /* Voltou a movimentar: casa ativa de novo, selo some (o registro
-           de quando zerou continua no histórico). */
-        casaSelObj.bancaZeradaEm = "";
-        casaSelObj.bancaZeradaTema = "";
-        toast((tipo === "saque" ? "Saque" : "Depósito") +
-          " registrado ✓ Casa ativa de novo");
-      } else {
-        toast(tipo === "saque" ? "Saque registrado ✓" : "Depósito registrado ✓");
-      }
+      toast(tipo === "saque" ? "Saque registrado ✓" : "Depósito registrado ✓");
     }
     /* Alterou o lançamento (tema incluso): a casa sobe pro início. Se o
        lançamento trocou de casa, a anterior também foi alterada. */
@@ -2963,20 +2678,6 @@ document.addEventListener("click", function(e){
   else if(act === "editar-casa"){
     var id = Number(btn.getAttribute("data-id"));
     sheetCasa(state.casas.filter(function(c){ return c.id === id; })[0] || null);
-  }
-  else if(act === "zerar-banca"){
-    var casaZerar = casaPorId(Number(btn.getAttribute("data-id")));
-    if(casaZerar) sheetZerou({ casa: casaZerar });
-  }
-  else if(act === "desmarcar-zerada"){
-    var casaDesmarcar = casaPorId(Number(btn.getAttribute("data-id")));
-    if(casaDesmarcar){
-      desmarcarBancaZerada(casaDesmarcar.id);
-      tocarCasa(casaDesmarcar.id);
-      ordenarCasas();
-      save(); render();
-      toast("Banca zerada desmarcada — casa ativa");
-    }
   }
   else if(act === "mov"){
     sheetMov({ tipo: btn.getAttribute("data-tipo"),
