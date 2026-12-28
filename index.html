@@ -699,8 +699,10 @@ function sanitize(d){
     if(!c || typeof c.nome !== "string" || !c.nome.trim()) return;
     var id = Number(c.id) || (maxCasa + 1);
     maxCasa = Math.max(maxCasa, id);
+    var atividade = Number(c.ultimaAtividade);
     casas.push({ id:id, nome:c.nome.trim().slice(0,80),
-      observacao: typeof c.observacao === "string" ? c.observacao.slice(0,160) : "" });
+      observacao: typeof c.observacao === "string" ? c.observacao.slice(0,160) : "",
+      ultimaAtividade: (isFinite(atividade) && atividade > 0) ? atividade : 0 });
   });
   var ids = {};
   casas.forEach(function(c){ ids[c.id] = true; });
@@ -758,8 +760,26 @@ function sanitize(d){
   jogos.sort(function(a,b){
     return a.data === b.data ? b.id - a.id : (a.data < b.data ? 1 : -1);
   });
-  /* Última casa cadastrada sempre por primeiro: id maior = cadastro mais recente. */
-  casas.sort(function(a,b){ return b.id - a.id; });
+  /* Casa da última alteração sempre por primeiro. Casa antiga, sem o
+     carimbo de última atividade, parte da movimentação/jogada mais
+     recente dela (data + ordem de lançamento); sem nenhuma, do cadastro
+     (id maior = cadastrada por último). */
+  casas.forEach(function(casa){
+    if(casa.ultimaAtividade > 0) return;
+    var ultimo = 0;
+    movimentos.forEach(function(m){
+      if(m.casaId === casa.id)
+        ultimo = Math.max(ultimo, Date.parse(m.data + "T12:00:00") + m.id);
+    });
+    jogos.forEach(function(j){
+      if(j.casaId === casa.id)
+        ultimo = Math.max(ultimo, Date.parse(j.data + "T12:00:00") + j.id);
+    });
+    casa.ultimaAtividade = ultimo || casa.id;
+  });
+  casas.sort(function(a,b){
+    return (b.ultimaAtividade - a.ultimaAtividade) || (b.id - a.id);
+  });
   return { casas:casas, movimentos:movimentos,
     catalogoJogos:catalogoJogos, jogos:jogos,
     seqCasa: Math.max(Number(d.seqCasa) || 0, maxCasa + 1),
@@ -767,6 +787,28 @@ function sanitize(d){
     seqCatalogo: Math.max(Number(d.seqCatalogo) || 0, maxCatalogo + 1),
     seqJogo: Math.max(Number(d.seqJogo) || 0, maxJogo + 1),
     catalogoBaseVersao: Math.max(0, Math.round(Number(d.catalogoBaseVersao) || 0)) };
+}
+
+/* Carimbo de última atividade da casa: qualquer alteração nela (editar
+   casa/tema, lançar ou editar depósito/saque/jogada) renova o carimbo e
+   ela sobe para o início das listas. Sempre maior que todos os carimbos
+   existentes, mesmo com alterações no mesmo instante. */
+function proximaAtividade(){
+  var maior = 0;
+  state.casas.forEach(function(c){
+    maior = Math.max(maior, c.ultimaAtividade || 0);
+  });
+  return Math.max(Date.now(), maior + 1);
+}
+function tocarCasa(id){
+  if(!id) return;
+  var casa = state.casas.filter(function(c){ return c.id === id; })[0];
+  if(casa) casa.ultimaAtividade = proximaAtividade();
+}
+function ordenarCasas(){
+  state.casas.sort(function(a,b){
+    return ((b.ultimaAtividade || 0) - (a.ultimaAtividade || 0)) || (b.id - a.id);
+  });
 }
 
 var brl = new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
@@ -1116,7 +1158,7 @@ function render(){
     '<button type="button" data-act="importar">' +
     (premiumAtivo ? "⬆" : LOCK_SVG) + " Importar backup</button></div></section>" +
     '<p class="credito">Criado por <b>Jeison Vargas</b></p>' +
-    '<p class="versao"><span>Versão 28/12 — última casa cadastrada por primeiro</span></p>';
+    '<p class="versao"><span>Versão 28/12 — casa da última alteração por primeiro</span></p>';
 
   document.getElementById("app").innerHTML = html;
 }
@@ -1751,12 +1793,15 @@ function sheetCasa(casa){
     if(casa){
       casa.nome = nome.slice(0,80);
       casa.observacao = obs.slice(0,160);
+      tocarCasa(casa.id);
+      ordenarCasas();
       toast("Casa atualizada ✓");
     } else {
       var inicialRaw = document.getElementById("casa-inicial").value.trim();
       var inicial = inicialRaw ? parseMoney(inicialRaw) : 0;
       if(inicial === null){ mostrarErro("Confere o valor do negativo inicial."); return; }
-      var nova = { id: state.seqCasa++, nome: nome.slice(0,80), observacao: obs.slice(0,160) };
+      var nova = { id: state.seqCasa++, nome: nome.slice(0,80), observacao: obs.slice(0,160),
+        ultimaAtividade: proximaAtividade() };
       state.casas.unshift(nova); /* cadastro novo entra por primeiro */
       if(inicial > 0){
         state.movimentos.unshift({
@@ -1864,6 +1909,7 @@ function sheetMov(opts){
       tema: document.getElementById("mov-tema").value.trim().slice(0,60),
       observacao: document.getElementById("mov-obs").value.trim().slice(0,160)
     };
+    var casaAnterior = mov ? mov.casaId : null;
     if(mov){
       Object.assign(mov, dados);
       toast("Registro atualizado ✓");
@@ -1872,6 +1918,10 @@ function sheetMov(opts){
       state.movimentos.push(dados);
       toast(tipo === "saque" ? "Saque registrado ✓" : "Depósito registrado ✓");
     }
+    /* Alterou o lançamento (tema incluso): a casa sobe pro início. Se o
+       lançamento trocou de casa, a anterior também foi alterada. */
+    if(casaAnterior && casaAnterior !== casaSel) tocarCasa(casaAnterior);
+    tocarCasa(casaSel);
     state = sanitize(state);
     save(); fecharSheet(); render();
   });
@@ -1887,6 +1937,8 @@ function sheetMov(opts){
         return;
       }
       state.movimentos = state.movimentos.filter(function(m){ return m.id !== mov.id; });
+      tocarCasa(mov.casaId);
+      ordenarCasas();
       save(); fecharSheet(); render();
       toast("Registro apagado");
     });
@@ -2202,6 +2254,7 @@ function sheetJogada(opts){
       premioCents: premio,
       observacao: document.getElementById("jogada-obs").value.trim().slice(0,200)
     };
+    var casaAnterior = jogada ? jogada.casaId : null;
     if(jogada){
       Object.assign(jogada, dados);
       toast("Jogada atualizada ✓");
@@ -2210,6 +2263,9 @@ function sheetJogada(opts){
       state.jogos.push(dados);
       toast("Jogada registrada ✓");
     }
+    /* Jogada lançada/alterada: a casa dela sobe pro início. */
+    if(casaAnterior && casaAnterior !== dados.casaId) tocarCasa(casaAnterior);
+    tocarCasa(dados.casaId);
     state = sanitize(state);
     save(); fecharSheet(); render();
   });
@@ -2225,6 +2281,8 @@ function sheetJogada(opts){
         return;
       }
       state.jogos = state.jogos.filter(function(j){ return j.id !== jogada.id; });
+      tocarCasa(jogada.casaId);
+      ordenarCasas();
       save(); fecharSheet(); render();
       toast("Jogada apagada");
     });
