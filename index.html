@@ -145,6 +145,94 @@
     background:var(--surface);color:var(--text);box-shadow:inset 0 0 0 1px var(--border)}
   .credito{margin:36px 0 0;text-align:center;font-size:13px;color:var(--dim)}
   .credito b{color:var(--gold)}
+  .versao{margin:10px auto 0;text-align:center;font-size:12px;font-weight:700;color:var(--dim)}
+  .versao span{display:inline-block;border-radius:999px;background:var(--surface-2);
+    box-shadow:inset 0 0 0 1px var(--border);padding:6px 14px}
+
+  /* ---------- abas ---------- */
+  .abas{display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:999px;
+    background:var(--surface-2);padding:4px;margin-top:14px}
+  .abas button{border:0;border-radius:999px;background:transparent;color:var(--dim);
+    padding:11px 6px;font-weight:800;font-size:15px}
+  .abas button[aria-selected="true"]{background:var(--felt);color:var(--felt-text);
+    box-shadow:0 1px 4px rgba(0,0,0,.2)}
+
+  /* ---------- visão geral das jogadas ---------- */
+  .geral-jogos{margin-top:24px;overflow:hidden;border-radius:28px;color:var(--felt-text);
+    box-shadow:var(--shadow);padding:22px 20px 16px;
+    background:
+      radial-gradient(ellipse 90% 70% at 50% -10%, rgba(232,193,90,.22), transparent 60%),
+      linear-gradient(160deg,var(--felt) 0%,var(--felt-2) 100%)}
+  .geral-jogos h2{font-size:18px}
+  .geral-jogos .resumo{margin:4px 0 0;font-size:14px;color:var(--felt-dim);line-height:1.5}
+  .geral-totais{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+  .geral-totais p{margin:0;min-width:0}
+  .geral-totais .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--felt-dim);font-weight:700;line-height:1.35}
+  .geral-totais .v{margin-top:4px;font-size:16px;font-weight:800;word-break:break-word}
+  .geral-totais .v.pos{color:#3ecf8e}.geral-totais .v.neg{color:#f26d6d}
+  .destaques{margin-top:14px;border-top:1px solid rgba(255,255,255,.12)}
+  .destaque{display:flex;width:100%;align-items:center;gap:12px;padding:12px 0;
+    background:none;border:0;text-align:left;color:var(--felt-text);min-height:44px}
+  .destaque + .destaque,.destaques .destaque + .destaque{border-top:1px solid rgba(255,255,255,.1)}
+  .destaque .grow{flex:1;min-width:0}
+  .destaque .k{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--felt-dim);font-weight:700}
+  .destaque .t{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+  .destaque .valor{flex:0 0 auto;text-align:right;font-weight:800}
+  .destaque .valor .sub{display:block;font-size:12px;font-weight:600;color:var(--felt-dim);margin-top:2px}
+  .destaque .ouro{color:#e8c15a}.destaque .pos{color:#3ecf8e}.destaque .neg{color:#f26d6d}
+  .geral-jogos .nota{margin:8px 0 4px;font-size:12px;color:var(--felt-dim);line-height:1.5}
+
+  /* ---------- filtros "como estou" ---------- */
+  .painel{margin-top:24px;border-radius:24px;background:var(--surface);
+    box-shadow:inset 0 0 0 1px var(--border);padding:20px}
+  .painel .sec-head h2{font-size:18px}
+  .btn-limpar{border:0;border-radius:999px;background:var(--surface-2);color:var(--gold);
+    padding:8px 14px;font-size:14px;font-weight:800;flex:0 0 auto}
+  .painel .resumo-filtro{margin:6px 0 0;font-size:14px;color:var(--dim);line-height:1.5}
+  .filtro-grupo{margin:16px 0 0;font-size:11px;font-weight:800;text-transform:uppercase;
+    letter-spacing:.06em;color:var(--dim)}
+  .painel .filtros{margin-top:8px}
+
+  /* ---------- jogos / jogadas ---------- */
+  .stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+  .stats3 .stat{border-radius:20px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--border);
+    padding:14px 12px;min-width:0}
+  .stats3 .k{margin:0;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--dim);font-weight:700;line-height:1.35}
+  .stats3 .v{margin:5px 0 0;font-size:16px;font-weight:800;word-break:break-word}
+  .stats-linha{margin:10px 0 0;font-size:14px;color:var(--dim);line-height:1.5}
+  h3.subsec{margin:24px 0 0;font-size:16px;font-weight:800}
+  .sinal.ouro{background:rgba(201,151,28,.18);color:var(--gold)}
+  .sinal.cinza{background:var(--surface-2);color:var(--dim)}
+  .mult{display:inline-block;margin-left:8px;border-radius:999px;background:rgba(201,151,28,.18);
+    color:var(--gold);padding:2px 8px;font-size:12px;font-weight:800;vertical-align:2px}
+  .jogo-nome{min-width:0}
+  .jogo-nome b{display:block;font-size:18px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .jogo-nome .prov{display:block;font-size:14px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rng-linha{margin:5px 0 0;font-size:14px;color:var(--dim);display:flex;flex-wrap:wrap;
+    align-items:center;gap:4px 8px;line-height:1.45}
+  .rng-linha b{color:var(--text)}
+  .estrelas{display:inline-flex;align-items:center;gap:2px;vertical-align:middle}
+  .estrelas .on{color:var(--gold)}.estrelas .off{color:var(--border)}
+  .grupo-casa{margin-top:12px;border-radius:24px;background:var(--surface);
+    box-shadow:inset 0 0 0 1px var(--border);padding:16px 20px 8px}
+  .grupo-casa .top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .grupo-casa .nome{background:none;border:0;padding:4px 0;text-align:left;font-weight:800;
+    font-size:16px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:36px}
+  .grupo-casa .total{flex:0 0 auto;font-weight:800}
+  .grupo-casa .linha{margin:2px 0 6px;font-size:14px;color:var(--dim);line-height:1.5}
+  .grupo-casa .item-linha{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--border)}
+  .casa-acoes button.ouro{color:var(--gold)}
+  .casa-acoes button.ver-so{background:var(--surface);color:var(--dim);box-shadow:inset 0 0 0 1px var(--border)}
+  .casa-acoes button.ver-so.on{background:var(--felt);color:var(--felt-text);box-shadow:none}
+
+  /* ---------- seletor de volatilidade ---------- */
+  .vol-picker{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+  .vol-picker button{border:0;background:none;padding:7px;border-radius:999px;color:var(--dim);min-width:44px;min-height:44px}
+  .vol-picker button.on{color:var(--gold)}
+  .vol-picker .vol-rotulo{margin-left:8px;font-size:14px;font-weight:700;color:var(--dim)}
+  .campo .info-jogo{margin:8px 0 0;font-size:14px;color:var(--dim);line-height:1.5;
+    display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+  .preview-jogada{margin:0 0 16px;font-size:14px;color:var(--dim);line-height:1.55}
 
   /* ---------- folha (modal) ---------- */
   .overlay{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);
@@ -199,8 +287,12 @@
 (function(){
 "use strict";
 var KEY = "controle-cassino-v1";
-var state = { casas: [], movimentos: [], seqCasa: 1, seqMov: 1 };
+var state = { casas: [], movimentos: [], catalogoJogos: [], jogos: [],
+  seqCasa: 1, seqMov: 1, seqCatalogo: 1, seqJogo: 1 };
 var filtroCasa = null, filtroTipo = null, filtroTema = null;
+var aba = "geral";
+var filtroCasaJogos = null, filtroJogo = null, filtroProvedor = null;
+var filtroPeriodoJogos = "tudo"; /* tudo | mes | 30dias */
 
 function load(){
   try{
@@ -218,7 +310,8 @@ function save(){
 }
 /* Valida campo a campo dados vindos do armazenamento/backup. */
 function sanitize(d){
-  var casas = [], movimentos = [], maxCasa = 0, maxMov = 0;
+  var casas = [], movimentos = [], catalogoJogos = [], jogos = [];
+  var maxCasa = 0, maxMov = 0, maxCatalogo = 0, maxJogo = 0;
   (d.casas || []).forEach(function(c){
     if(!c || typeof c.nome !== "string" || !c.nome.trim()) return;
     var id = Number(c.id) || (maxCasa + 1);
@@ -244,9 +337,51 @@ function sanitize(d){
   movimentos.sort(function(a,b){
     return a.data === b.data ? b.id - a.id : (a.data < b.data ? 1 : -1);
   });
+  /* Catálogo de jogos (aba Jogos) — backups antigos não têm, fica vazio. */
+  (Array.isArray(d.catalogoJogos) ? d.catalogoJogos : []).forEach(function(c){
+    if(!c || typeof c.nome !== "string" || !c.nome.trim()) return;
+    var id = Number(c.id) || (maxCatalogo + 1);
+    maxCatalogo = Math.max(maxCatalogo, id);
+    var vol = Math.round(Number(c.volatilidade));
+    catalogoJogos.push({ id:id, nome:c.nome.trim().slice(0,80),
+      provedor: typeof c.provedor === "string" ? c.provedor.trim().slice(0,80) : "",
+      rng: typeof c.rng === "string" ? c.rng.trim().slice(0,20) : "",
+      volatilidade: (vol >= 1 && vol <= 5) ? vol : 0,
+      observacao: typeof c.observacao === "string" ? c.observacao.slice(0,200) : "" });
+  });
+  catalogoJogos.sort(function(a,b){ return a.nome.localeCompare(b.nome,"pt-BR"); });
+  var idsCatalogo = {};
+  catalogoJogos.forEach(function(c){ idsCatalogo[c.id] = true; });
+  function centsOpcional(v){
+    if(v === null || v === undefined || v === "") return null;
+    var n = Math.round(Number(v));
+    return (isFinite(n) && n >= 0) ? n : null;
+  }
+  (Array.isArray(d.jogos) ? d.jogos : []).forEach(function(j){
+    if(!j || typeof j.nome !== "string" || !j.nome.trim()) return;
+    if(typeof j.data !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(j.data)) return;
+    var id = Number(j.id) || (maxJogo + 1);
+    maxJogo = Math.max(maxJogo, id);
+    jogos.push({ id:id,
+      casaId: ids[j.casaId] ? Number(j.casaId) : null,
+      jogoCatalogoId: idsCatalogo[j.jogoCatalogoId] ? Number(j.jogoCatalogoId) : null,
+      nome: j.nome.trim().slice(0,80),
+      provedor: typeof j.provedor === "string" ? j.provedor.trim().slice(0,80) : "",
+      data: j.data,
+      apostaCents: centsOpcional(j.apostaCents),
+      premioCents: centsOpcional(j.premioCents),
+      observacao: typeof j.observacao === "string" ? j.observacao.slice(0,200) : "" });
+  });
+  jogos.sort(function(a,b){
+    return a.data === b.data ? b.id - a.id : (a.data < b.data ? 1 : -1);
+  });
+  casas.sort(function(a,b){ return a.nome.localeCompare(b.nome,"pt-BR"); });
   return { casas:casas, movimentos:movimentos,
+    catalogoJogos:catalogoJogos, jogos:jogos,
     seqCasa: Math.max(Number(d.seqCasa) || 0, maxCasa + 1),
-    seqMov: Math.max(Number(d.seqMov) || 0, maxMov + 1) };
+    seqMov: Math.max(Number(d.seqMov) || 0, maxMov + 1),
+    seqCatalogo: Math.max(Number(d.seqCatalogo) || 0, maxCatalogo + 1),
+    seqJogo: Math.max(Number(d.seqJogo) || 0, maxJogo + 1) };
 }
 
 var brl = new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
@@ -266,7 +401,37 @@ function parseMoney(raw){
   if(!isFinite(v) || v <= 0) return null;
   return Math.round(v*100);
 }
+/* Como parseMoney, mas aceita zero (prêmio de R$ 0 = sem prêmio). */
+function parseMoneyAllowZero(raw){
+  var s = String(raw || "").trim();
+  if(s === "0" || s === "0,00" || s === "0.00") return 0;
+  return parseMoney(raw);
+}
+function fmtMultiplicador(apostaCents, premioCents){
+  var x = premioCents / apostaCents;
+  return x.toLocaleString("pt-BR",{ maximumFractionDigits: x >= 100 ? 0 : 1 }) + "x";
+}
 function centsToInput(cents){ return (cents/100).toFixed(2).replace(".",","); }
+var VOLATILIDADE_LABELS = ["","Baixa","Média-baixa","Média","Alta","Muito alta"];
+function rotuloVolatilidade(nivel){ return VOLATILIDADE_LABELS[nivel] || ""; }
+function starSVG(filled, size){
+  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="' +
+    (filled ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="1.8" ' +
+    'stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.45l-5.8 3.05 1.1-6.47L2.6 9.45l6.5-.95L12 2.6z"/></svg>';
+}
+function estrelasHTML(nivel){
+  var out = '<span class="estrelas" role="img" aria-label="Volatilidade ' + nivel +
+    " de 5, " + esc(rotuloVolatilidade(nivel).toLowerCase()) + '">';
+  for(var n = 1; n <= 5; n++){
+    out += '<span class="' + (n <= nivel ? "on" : "off") + '">' + starSVG(n <= nivel, 15) + "</span>";
+  }
+  return out + "</span>";
+}
+var TROPHY_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+  '<path d="M7 4h10v5a5 5 0 0 1-10 0V4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>' +
+  '<path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4M12 14v3M8.5 20h7M12 17l-1.5 3h3L12 17z" ' +
+  'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function todayISO(){
   var n = new Date();
   function p(x){ return String(x).padStart(2,"0"); }
@@ -351,8 +516,18 @@ function render(){
     '<div><p class="k">Negativo inicial</p><p class="v money">' + esc(fmt(ini)) + "</p></div>" +
     "</div></div>";
 
-  /* ações rápidas */
+  /* abas: visão geral (casas/saldo) e jogos (catálogo + jogadas) */
+  html += '<div class="abas" role="tablist" aria-label="Abas do controle">' +
+    '<button type="button" role="tab" data-act="aba" data-aba="geral" aria-selected="' +
+    (aba === "geral") + '">Visão geral</button>' +
+    '<button type="button" role="tab" data-act="aba" data-aba="jogos" aria-selected="' +
+    (aba === "jogos") + '">Jogos' +
+    (state.catalogoJogos.length ? " (" + state.catalogoJogos.length + ")" : "") +
+    "</button></div>";
+
   var semCasa = casas.length === 0;
+  if(aba === "geral"){
+  /* ações rápidas */
   html += '<div class="acoes">' +
     '<button type="button" class="btn-dep" data-act="mov" data-tipo="deposito"' + (semCasa ? " disabled" : "") + ">− Registrar depósito</button>" +
     '<button type="button" class="btn-saq" data-act="mov" data-tipo="saque"' + (semCasa ? " disabled" : "") + ">+ Registrar saque</button></div>";
@@ -388,6 +563,17 @@ function render(){
         (sc < 0 ? "Faltam " + esc(fmt(-sc)) + " para recuperar nesta casa"
           : sc > 0 ? "Recuperado nesta casa, com " + esc(fmt(sc)) + " de lucro"
           : "Zerado nesta casa") + "</p>";
+      var jogadasCasa = state.jogos.filter(function(j){ return j.casaId === casa.id; });
+      if(jogadasCasa.length){
+        var resJogadas = jogadasCasa.reduce(function(acc,j){
+          return acc + (j.premioCents || 0) - (j.apostaCents || 0);
+        }, 0);
+        html += '<p class="casa-linha money">' + jogadasCasa.length +
+          (jogadasCasa.length === 1 ? " jogada registrada" : " jogadas registradas") +
+          ' · resultado das jogadas <b class="' +
+          (resJogadas < 0 ? "neg" : resJogadas > 0 ? "pos" : "") + '">' +
+          esc(fmtSigned(resJogadas)) + "</b></p>";
+      }
       if(temasCasa.length){
         html += '<div class="temas">' + temasCasa.map(function(tema){
           return '<button type="button" class="tema-chip' + (filtroTema === tema ? " on" : "") +
@@ -399,10 +585,13 @@ function render(){
         '<button type="button" class="neg" data-act="mov" data-tipo="deposito" data-casa="' + casa.id +
         '" aria-label="Registrar depósito em ' + esc(casa.nome) + '">− Depósito</button>' +
         '<button type="button" class="pos" data-act="mov" data-tipo="saque" data-casa="' + casa.id +
-        '" aria-label="Registrar saque em ' + esc(casa.nome) + '">+ Saque</button></div></div>';
+        '" aria-label="Registrar saque em ' + esc(casa.nome) + '">+ Saque</button>' +
+        '<button type="button" class="ouro" data-act="nova-jogada" data-casa="' + casa.id +
+        '" aria-label="Registrar jogada em ' + esc(casa.nome) + '">Jogada</button></div></div>';
     });
   }
   html += "</section>";
+  } /* fim aba geral: ações + casas */
 
   /* resultado por mês */
   var mesesMap = {}, mesesOrdem = [];
@@ -414,7 +603,7 @@ function render(){
   });
   mesesOrdem.sort();
   var ultimos = mesesOrdem.slice(-6);
-  if(ultimos.length > 1){
+  if(aba === "geral" && ultimos.length > 1){
     var maxMes = 1;
     ultimos.forEach(function(ym){ maxMes = Math.max(maxMes, Math.abs(mesesMap[ym])); });
     html += '<section aria-label="Resultado por mês"><h2>Resultado por mês</h2>' +
@@ -444,7 +633,7 @@ function render(){
     return { tema:tema, depositos:t.depositos, saques:t.saques, inicial:t.inicial,
       saldo:t.saques - t.depositos - t.inicial };
   }).sort(function(a,b){ return a.saldo - b.saldo; });
-  if(temasLista.length){
+  if(aba === "geral" && temasLista.length){
     html += '<section aria-label="Resumo por tema"><h2 class="menor">Por tema (secundário)</h2>' +
       '<p class="sub">Só pra conferir o tema de cada lançamento. Toca num tema pra filtrar o histórico.</p>' +
       '<div class="lista">' + temasLista.map(function(t){
@@ -459,7 +648,7 @@ function render(){
   }
 
   /* histórico */
-  if(movs.length){
+  if(aba === "geral" && movs.length){
     var hist = movs.filter(function(m){
       return (filtroCasa === null || m.casaId === filtroCasa) &&
         (filtroTipo === null || m.tipo === filtroTipo) &&
@@ -512,14 +701,435 @@ function render(){
     html += "</section>";
   }
 
+  /* aba Jogos */
+  if(aba === "jogos") html += renderJogos();
+
   /* backup */
   html += '<section aria-label="Backup dos dados"><h2 class="menor">Backup</h2>' +
     '<p class="sub">Os dados ficam salvos neste aparelho. Exporta um backup de vez em quando pra não perder nada se trocar de celular.</p>' +
     '<div class="backup"><button type="button" data-act="exportar">⬇ Exportar backup</button>' +
     '<button type="button" data-act="importar">⬆ Importar backup</button></div></section>' +
-    '<p class="credito">Criado por <b>Jeison Vargas</b></p>';
+    '<p class="credito">Criado por <b>Jeison Vargas</b></p>' +
+    '<p class="versao"><span>Versão 28/12 — jogos, prêmios, RNG, volatilidade e filtros</span></p>';
 
   document.getElementById("app").innerHTML = html;
+}
+
+/* ---------- aba Jogos ---------- */
+function jogosFiltrados(){
+  var dataMinima = null;
+  if(filtroPeriodoJogos === "mes") dataMinima = todayISO().slice(0,7) + "-01";
+  else if(filtroPeriodoJogos === "30dias"){
+    var d = new Date();
+    d.setDate(d.getDate() - 29);
+    function p(x){ return String(x).padStart(2,"0"); }
+    dataMinima = d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate());
+  }
+  return state.jogos.filter(function(j){
+    return (filtroCasaJogos === null || j.casaId === filtroCasaJogos) &&
+      (filtroJogo === null || j.nome === filtroJogo) &&
+      (filtroProvedor === null || j.provedor === filtroProvedor) &&
+      (dataMinima === null || j.data >= dataMinima);
+  });
+}
+function filtroJogosAtivo(){
+  return filtroCasaJogos !== null || filtroJogo !== null ||
+    filtroProvedor !== null || filtroPeriodoJogos !== "tudo";
+}
+function limparFiltrosJogos(){
+  filtroCasaJogos = filtroJogo = filtroProvedor = null;
+  filtroPeriodoJogos = "tudo";
+}
+function classeResultado(v){ return v < 0 ? "neg" : v > 0 ? "pos" : "dim"; }
+function fchip(act, attrs, label, on){
+  return '<button type="button" class="fchip' + (on ? " on" : "") + '" data-act="' + act +
+    '" ' + attrs + ' aria-pressed="' + on + '">' + esc(label) + "</button>";
+}
+
+function renderJogos(){
+  var jogos = state.jogos, catalogo = state.catalogoJogos, casas = state.casas;
+  var filtrados = jogosFiltrados();
+  var ativo = filtroJogosAtivo();
+  var html = "";
+
+  /* ----- visão geral consolidada: tudo junto, sem filtro ----- */
+  if(jogos.length){
+    var entrou = 0, premios = 0, comPremio = 0, maiorPremio = 0, maiorPremioJogo = null;
+    var porJogoVG = {}, porCasaVG = {};
+    jogos.forEach(function(j){
+      var aposta = j.apostaCents || 0, premio = j.premioCents || 0;
+      entrou += aposta; premios += premio;
+      if(premio > 0) comPremio++;
+      if(premio > maiorPremio){ maiorPremio = premio; maiorPremioJogo = j.nome; }
+      var ej = porJogoVG[j.nome] || (porJogoVG[j.nome] = {nome:j.nome,vezes:0,entrou:0,premios:0});
+      ej.vezes++; ej.entrou += aposta; ej.premios += premio;
+      if(j.casaId !== null){
+        var ec = porCasaVG[j.casaId] || (porCasaVG[j.casaId] = {casaId:j.casaId,vezes:0,entrou:0,premios:0});
+        ec.vezes++; ec.entrou += aposta; ec.premios += premio;
+      }
+    });
+    var jogosVG = Object.keys(porJogoVG).map(function(k){
+      var e = porJogoVG[k]; e.resultado = e.premios - e.entrou; return e;
+    });
+    var casasVG = Object.keys(porCasaVG).map(function(k){
+      var e = porCasaVG[k]; e.resultado = e.premios - e.entrou; return e;
+    }).sort(function(a,b){ return b.resultado - a.resultado; });
+    var maisPagou = jogosVG.slice().sort(function(a,b){ return b.premios - a.premios; })[0] || null;
+    var casaMelhor = casasVG[0] || null;
+    var casaPior = casasVG[casasVG.length - 1] || null;
+    var resultadoVG = premios - entrou;
+
+    html += '<section class="geral-jogos" aria-label="Visão geral das jogadas">' +
+      "<h2>Visão geral das jogadas</h2>" +
+      '<p class="resumo money">Todas as casas e jogos juntos · ' + jogos.length +
+      (jogos.length === 1 ? " jogada" : " jogadas") + " · " + comPremio + " com prêmio · " +
+      jogosVG.length + (jogosVG.length === 1 ? " jogo" : " jogos") + " em " +
+      casasVG.length + (casasVG.length === 1 ? " casa" : " casas") + "</p>" +
+      '<div class="geral-totais">' +
+      '<div><p class="k">Entrou no total</p><p class="v money">' + esc(fmt(entrou)) + "</p></div>" +
+      '<div><p class="k">Prêmios no total</p><p class="v money pos">' + esc(fmt(premios)) + "</p></div>" +
+      '<div><p class="k">Resultado geral</p><p class="v money ' +
+      (resultadoVG < 0 ? "neg" : resultadoVG > 0 ? "pos" : "") + '">' +
+      esc(fmtSigned(resultadoVG)) + "</p></div></div>" +
+      '<div class="destaques">';
+    if(maisPagou){
+      html += '<button type="button" class="destaque" data-act="filtro-jogo" data-nome="' +
+        esc(maisPagou.nome) + '" aria-label="Ver só o jogo ' + esc(maisPagou.nome) + '">' +
+        '<span class="grow"><span class="k">Jogo que mais pagou</span><span class="t">' +
+        esc(maisPagou.nome) + '</span></span><span class="valor money"><span class="ouro">' +
+        esc(fmt(maisPagou.premios)) + '</span><span class="sub">em prêmios · resultado ' +
+        esc(fmtSigned(maisPagou.resultado)) + "</span></span></button>";
+    }
+    if(maiorPremio > 0){
+      html += '<div class="destaque"><span class="grow"><span class="k">Maior prêmio numa jogada</span>' +
+        '<span class="t">' + esc(maiorPremioJogo || "—") + '</span></span>' +
+        '<span class="valor money ouro">' + esc(fmt(maiorPremio)) + "</span></div>";
+    }
+    if(casaMelhor){
+      html += '<button type="button" class="destaque" data-act="filtro-casa-jogos" data-id="' +
+        casaMelhor.casaId + '" aria-label="Ver só a casa ' + esc(nomeCasa(casaMelhor.casaId)) + '">' +
+        '<span class="grow"><span class="k">Casa onde tu tá melhor</span><span class="t">' +
+        esc(nomeCasa(casaMelhor.casaId)) + '</span></span><span class="valor money ' +
+        classeResultado(casaMelhor.resultado) + '">' + esc(fmtSigned(casaMelhor.resultado)) +
+        "</span></button>";
+    }
+    if(casaPior && casasVG.length > 1 && casaMelhor && casaPior.casaId !== casaMelhor.casaId){
+      html += '<button type="button" class="destaque" data-act="filtro-casa-jogos" data-id="' +
+        casaPior.casaId + '" aria-label="Ver só a casa ' + esc(nomeCasa(casaPior.casaId)) + '">' +
+        '<span class="grow"><span class="k">Casa onde tu tá pior</span><span class="t">' +
+        esc(nomeCasa(casaPior.casaId)) + '</span></span><span class="valor money ' +
+        classeResultado(casaPior.resultado) + '">' + esc(fmtSigned(casaPior.resultado)) +
+        "</span></button>";
+    }
+    html += "</div>" +
+      '<p class="nota">Toca num destaque pra filtrar por ele aqui embaixo. O prêmio é só ' +
+      "acompanhamento — o saldo de recuperação só mexe com depósito e saque.</p></section>";
+  }
+
+  /* ----- estatísticas do recorte filtrado ----- */
+  function novoAgg(){ return {vezes:0,comPremio:0,totalApostado:0,totalPremios:0,maiorPremio:0}; }
+  function somar(agg, j){
+    var premio = j.premioCents || 0;
+    agg.vezes++;
+    if(premio > 0) agg.comPremio++;
+    agg.totalApostado += j.apostaCents || 0;
+    agg.totalPremios += premio;
+    if(premio > agg.maiorPremio) agg.maiorPremio = premio;
+  }
+  var geral = novoAgg(), mapaJogo = {}, mapaProv = {}, mapaCasa = {};
+  filtrados.forEach(function(j){
+    somar(geral, j);
+    var chave = j.nome + "|" + (j.provedor || "");
+    var ej = mapaJogo[chave] || (mapaJogo[chave] = {nome:j.nome,provedor:j.provedor,agg:novoAgg()});
+    somar(ej.agg, j);
+    if(j.provedor){
+      var ep = mapaProv[j.provedor] || (mapaProv[j.provedor] = novoAgg());
+      somar(ep, j);
+    }
+    if(j.casaId !== null){
+      var ec = mapaCasa[j.casaId] || (mapaCasa[j.casaId] = {total:novoAgg(),jogos:{}});
+      somar(ec.total, j);
+      var ejc = ec.jogos[chave] || (ec.jogos[chave] = {nome:j.nome,provedor:j.provedor,agg:novoAgg()});
+      somar(ejc.agg, j);
+    }
+  });
+  function comResultado(nome, provedor, agg){
+    return { nome:nome, provedor:provedor, vezes:agg.vezes, comPremio:agg.comPremio,
+      totalApostado:agg.totalApostado, totalPremios:agg.totalPremios,
+      maiorPremio:agg.maiorPremio, resultado:agg.totalPremios - agg.totalApostado };
+  }
+  var ranking = Object.keys(mapaJogo).map(function(k){
+    return comResultado(mapaJogo[k].nome, mapaJogo[k].provedor, mapaJogo[k].agg);
+  }).sort(function(a,b){ return b.resultado - a.resultado; });
+  var rankingProv = Object.keys(mapaProv).map(function(k){
+    return comResultado(k, "", mapaProv[k]);
+  }).sort(function(a,b){ return b.resultado - a.resultado; });
+  var porCasaJogo = Object.keys(mapaCasa).map(function(k){
+    var casa = mapaCasa[k];
+    return { casaId:Number(k),
+      total: comResultado("", "", casa.total),
+      jogos: Object.keys(casa.jogos).map(function(kk){
+        return comResultado(casa.jogos[kk].nome, casa.jogos[kk].provedor, casa.jogos[kk].agg);
+      }).sort(function(a,b){ return b.resultado - a.resultado; }) };
+  }).sort(function(a,b){ return b.total.resultado - a.total.resultado; });
+  var resultadoFiltrado = geral.totalPremios - geral.totalApostado;
+
+  /* ----- painel "Como estou" ----- */
+  if(jogos.length){
+    var nomesJogos = [], provedores = [];
+    jogos.forEach(function(j){
+      if(nomesJogos.indexOf(j.nome) < 0) nomesJogos.push(j.nome);
+      if(j.provedor && provedores.indexOf(j.provedor) < 0) provedores.push(j.provedor);
+    });
+    nomesJogos.sort(function(a,b){ return a.localeCompare(b,"pt-BR"); });
+    provedores.sort(function(a,b){ return a.localeCompare(b,"pt-BR"); });
+
+    html += '<section class="painel" aria-label="Filtrar jogos e jogadas">' +
+      '<div class="sec-head"><h2>Como estou</h2>' +
+      (ativo ? '<button type="button" class="btn-limpar" data-act="limpar-filtros-jogos">Limpar filtros ✕</button>' : "") +
+      '</div><p class="resumo-filtro money">' +
+      (filtroCasaJogos === null ? "No geral, todas as casas" : "Só na casa " + esc(nomeCasa(filtroCasaJogos))) +
+      (filtroJogo ? " · jogo " + esc(filtroJogo) : "") +
+      (filtroProvedor ? " · " + esc(filtroProvedor) : "") +
+      (filtroPeriodoJogos === "mes" ? " · este mês" : filtroPeriodoJogos === "30dias" ? " · últimos 30 dias" : "") +
+      " — " + filtrados.length + (filtrados.length === 1 ? " jogada" : " jogadas") +
+      ' · resultado <b class="' + classeResultado(resultadoFiltrado) + '">' +
+      esc(fmtSigned(resultadoFiltrado)) + "</b></p>";
+
+    html += '<p class="filtro-grupo">Casa</p><div class="filtros">' +
+      fchip("filtro-casa-jogos", 'data-id=""', "Geral — todas as casas", filtroCasaJogos === null) +
+      casas.map(function(c){
+        return fchip("filtro-casa-jogos", 'data-id="' + c.id + '"',
+          filtroCasaJogos === c.id ? c.nome + " ✕" : c.nome, filtroCasaJogos === c.id);
+      }).join("") + "</div>";
+
+    if(nomesJogos.length > 1){
+      html += '<p class="filtro-grupo">Jogo</p><div class="filtros">' +
+        fchip("filtro-jogo", 'data-nome=""', "Todos os jogos", filtroJogo === null) +
+        nomesJogos.map(function(nome){
+          return fchip("filtro-jogo", 'data-nome="' + esc(nome) + '"',
+            filtroJogo === nome ? nome + " ✕" : nome, filtroJogo === nome);
+        }).join("") + "</div>";
+    }
+    if(provedores.length){
+      html += '<p class="filtro-grupo">Provedor</p><div class="filtros">' +
+        fchip("filtro-provedor", 'data-nome=""', "Todos os provedores", filtroProvedor === null) +
+        provedores.map(function(prov){
+          return fchip("filtro-provedor", 'data-nome="' + esc(prov) + '"',
+            filtroProvedor === prov ? prov + " ✕" : prov, filtroProvedor === prov);
+        }).join("") + "</div>";
+    }
+    html += '<p class="filtro-grupo">Período</p><div class="filtros">' +
+      fchip("filtro-periodo-jogos", 'data-periodo="tudo"', "Todo o período", filtroPeriodoJogos === "tudo") +
+      fchip("filtro-periodo-jogos", 'data-periodo="mes"', "Este mês", filtroPeriodoJogos === "mes") +
+      fchip("filtro-periodo-jogos", 'data-periodo="30dias"', "Últimos 30 dias", filtroPeriodoJogos === "30dias") +
+      "</div></section>";
+  }
+
+  /* ----- catálogo de jogos ----- */
+  var catalogoStats = catalogo.map(function(c){
+    var dele = filtrados.filter(function(j){ return j.jogoCatalogoId === c.id; });
+    var entrouC = 0, premiosC = 0, maiorC = 0, comPremioC = 0, casasIds = [];
+    dele.forEach(function(j){
+      entrouC += j.apostaCents || 0;
+      premiosC += j.premioCents || 0;
+      if((j.premioCents || 0) > maiorC) maiorC = j.premioCents || 0;
+      if((j.premioCents || 0) > 0) comPremioC++;
+      if(j.casaId !== null && casasIds.indexOf(j.casaId) < 0) casasIds.push(j.casaId);
+    });
+    return { jogo:c, vezes:dele.length, comPremio:comPremioC, entrou:entrouC,
+      premios:premiosC, resultado:premiosC - entrouC, maiorPremio:maiorC, casasIds:casasIds };
+  });
+  var catalogoVisivel = ativo
+    ? catalogoStats.filter(function(c){
+        return c.vezes > 0 &&
+          (filtroJogo === null || c.jogo.nome === filtroJogo) &&
+          (filtroProvedor === null || c.jogo.provedor === filtroProvedor);
+      })
+    : catalogoStats;
+
+  html += '<section aria-label="Jogos cadastrados"><div class="sec-head">' +
+    "<h2>Jogos cadastrados</h2>" +
+    '<button type="button" class="btn-nova" data-act="novo-jogo">+ Cadastrar jogo</button></div>' +
+    '<p class="sub">Cada jogo é cadastrado uma vez aqui, separado da casa. Na hora da jogada ' +
+    "tu só seleciona o jogo e a casa onde jogou — o mesmo jogo pode ser jogado em várias casas.</p>";
+
+  if(!catalogo.length){
+    html += '<div class="vazio"><h3>Nenhum jogo cadastrado ainda</h3>' +
+      "<p>Cadastra os jogos/temas que tu joga, com o provedor, o RNG e a volatilidade " +
+      "de cada um. Depois é só selecionar o jogo ao lançar cada jogada.</p>" +
+      '<button type="button" data-act="novo-jogo">Cadastrar primeiro jogo</button></div>';
+  } else if(!catalogoVisivel.length){
+    html += '<div class="vazio"><h3>Nenhum jogo nesse filtro</h3>' +
+      "<p>Nenhuma jogada registrada nesse recorte. Troca a casa ou limpa os filtros pra ver o geral.</p>" +
+      '<button type="button" data-act="limpar-filtros-jogos">Limpar filtros</button></div>';
+  } else {
+    catalogoVisivel.forEach(function(c){
+      var j = c.jogo;
+      html += '<div class="casa"><div class="casa-top"><div class="jogo-nome">' +
+        "<b>" + esc(j.nome) + '</b><span class="prov">' + esc(j.provedor || "Sem provedor") +
+        (j.observacao ? " · " + esc(j.observacao) : "") + "</span>";
+      if(j.rng || j.volatilidade){
+        html += '<p class="rng-linha">' +
+          (j.rng ? "<span>RNG <b class=\"money\">" + esc(j.rng) + "</b></span>" : "") +
+          (j.rng && j.volatilidade ? "<span>·</span>" : "") +
+          (j.volatilidade
+            ? "<span>" + estrelasHTML(j.volatilidade) + " " + esc(rotuloVolatilidade(j.volatilidade)) + "</span>"
+            : "") + "</p>";
+      }
+      html += '</div><div class="casa-saldo"><span class="v money ' +
+        classeResultado(c.resultado) + '">' +
+        (c.vezes > 0 ? esc(fmtSigned(c.resultado)) : "—") + "</span>" +
+        '<button type="button" class="icon-btn" data-act="editar-jogo" data-id="' + j.id +
+        '" aria-label="Editar jogo ' + esc(j.nome) + '">' + PENCIL_SVG + "</button></div></div>" +
+        '<p class="casa-linha money">' +
+        (c.vezes === 0
+          ? "Ainda sem jogadas registradas"
+          : c.vezes + (c.vezes === 1 ? " jogada" : " jogadas") + " · " + c.comPremio +
+            " com prêmio · entrou " + esc(fmt(c.entrou)) + " · prêmios " + esc(fmt(c.premios)) +
+            (c.maiorPremio > 0 ? " · maior prêmio " + esc(fmt(c.maiorPremio)) : "")) + "</p>";
+      if(c.casasIds.length){
+        html += '<p class="casa-linha">Jogado em: ' +
+          esc(c.casasIds.map(function(id){ return nomeCasa(id); }).join(", ")) + "</p>";
+      }
+      html += '<div class="casa-acoes">' +
+        '<button type="button" class="ouro" data-act="nova-jogada" data-catalogo="' + j.id +
+        '" aria-label="Registrar jogada de ' + esc(j.nome) + '">+ Registrar jogada</button>' +
+        '<button type="button" class="ver-so' + (filtroJogo === j.nome ? " on" : "") +
+        '" data-act="filtro-jogo" data-nome="' + esc(j.nome) + '" aria-pressed="' +
+        (filtroJogo === j.nome) + '" aria-label="Ver desempenho só de ' + esc(j.nome) + '">' +
+        (filtroJogo === j.nome ? "Mostrando só este ✕" : "Ver só este jogo") +
+        "</button></div></div>";
+    });
+  }
+  html += "</section>";
+
+  /* ----- jogos e prêmios ----- */
+  html += '<section aria-label="Jogos, jogadas e prêmios"><div class="sec-head">' +
+    "<h2>Jogos e prêmios</h2>" +
+    '<button type="button" class="btn-nova" data-act="nova-jogada">+ Registrar jogada</button></div>' +
+    '<p class="sub">Lança cada jogada — casa, jogo/tema, quanto entrou e o prêmio que pegou — ' +
+    "pra ver depois como foi em cada jogo. Não mexe no saldo: prêmio só conta quando virar saque.</p>";
+
+  if(!jogos.length){
+    html += '<div class="vazio"><h3>Nenhuma jogada registrada ainda</h3>' +
+      "<p>Numa mesma casa tu joga vários jogos/temas: lança cada jogada com o valor que " +
+      "entrou e o prêmio, e aqui aparece quais jogos te pagam e quais só dão prejuízo.</p>" +
+      '<button type="button" data-act="nova-jogada">Registrar primeira jogada</button></div>';
+  } else {
+    html += '<div class="stats3">' +
+      '<div class="stat"><p class="k">Entrou nas jogadas</p><p class="v money">' + esc(fmt(geral.totalApostado)) + "</p></div>" +
+      '<div class="stat"><p class="k">Prêmios pegos</p><p class="v money pos">' + esc(fmt(geral.totalPremios)) + "</p></div>" +
+      '<div class="stat"><p class="k">Resultado das jogadas</p><p class="v money ' +
+      classeResultado(resultadoFiltrado) + '">' + esc(fmtSigned(resultadoFiltrado)) + "</p></div></div>" +
+      '<p class="stats-linha money">' + filtrados.length +
+      (filtrados.length === 1 ? " jogada registrada" : " jogadas registradas") +
+      (ativo ? " de " + jogos.length + " no total" : "") + " · " + geral.comPremio +
+      " com prêmio · maior prêmio " + esc(fmt(geral.maiorPremio)) + "</p>";
+
+    if(!filtrados.length){
+      html += '<div class="vazio"><h3>Nenhuma jogada nesse filtro</h3>' +
+        "<p>Nesse recorte ainda não tem jogada registrada. Limpa os filtros pra voltar ao geral.</p>" +
+        '<button type="button" data-act="limpar-filtros-jogos">Limpar filtros</button></div>';
+    } else {
+      /* desempenho por jogo */
+      html += '<h3 class="subsec">Desempenho por jogo ' +
+        (filtroCasaJogos === null ? "(geral)" : "na " + esc(nomeCasa(filtroCasaJogos))) + "</h3>" +
+        '<p class="sub">Toca num jogo pra ver só ele.</p><div class="lista">' +
+        ranking.map(function(r){
+          return '<button type="button" class="item" data-act="filtro-jogo" data-nome="' +
+            esc(r.nome) + '" aria-pressed="' + (filtroJogo === r.nome) +
+            '" aria-label="Ver só o jogo ' + esc(r.nome) + '">' +
+            '<span class="sinal ' + (r.resultado > 0 ? "ouro" : "cinza") + '" aria-hidden="true">' +
+            TROPHY_SVG + '</span><span class="grow"><span class="t1">' + esc(r.nome) +
+            (r.provedor ? ' <span class="dim" style="font-weight:400">· ' + esc(r.provedor) + "</span>" : "") +
+            '</span><span class="t2 money">' + r.vezes + (r.vezes === 1 ? " jogada" : " jogadas") +
+            " · " + r.comPremio + " com prêmio · entrou " + esc(fmt(r.totalApostado)) +
+            " · prêmios " + esc(fmt(r.totalPremios)) +
+            (r.maiorPremio > 0 ? " · maior " + esc(fmt(r.maiorPremio)) : "") +
+            '</span></span><span class="valor money ' + classeResultado(r.resultado) + '">' +
+            esc(fmtSigned(r.resultado)) + "</span></button>";
+        }).join("") + "</div>";
+
+      /* desempenho por provedor */
+      if(rankingProv.length){
+        html += '<h3 class="subsec">Desempenho por provedor</h3>' +
+          '<p class="sub">Toca num provedor pra filtrar as jogadas dele.</p><div class="lista">' +
+          rankingProv.map(function(r){
+            return '<button type="button" class="item" data-act="filtro-provedor" data-nome="' +
+              esc(r.nome) + '" aria-pressed="' + (filtroProvedor === r.nome) +
+              '" aria-label="Filtrar jogadas do provedor ' + esc(r.nome) + '">' +
+              '<span class="grow"><span class="t1">' + esc(r.nome) +
+              (filtroProvedor === r.nome ? " ✕" : "") + '</span><span class="t2 money">' +
+              r.vezes + (r.vezes === 1 ? " jogada" : " jogadas") + " · " + r.comPremio +
+              " com prêmio · entrou " + esc(fmt(r.totalApostado)) + " · prêmios " +
+              esc(fmt(r.totalPremios)) + '</span></span><span class="valor money ' +
+              classeResultado(r.resultado) + '">' + esc(fmtSigned(r.resultado)) +
+              "</span></button>";
+          }).join("") + "</div>";
+      }
+
+      /* por casa e jogo */
+      if(porCasaJogo.length){
+        html += '<h3 class="subsec">Por casa e jogo</h3>' +
+          porCasaJogo.map(function(grupo){
+            return '<div class="grupo-casa"><div class="top">' +
+              '<button type="button" class="nome" data-act="filtro-casa-jogos" data-id="' +
+              grupo.casaId + '" aria-pressed="' + (filtroCasaJogos === grupo.casaId) +
+              '" aria-label="Ver só a casa ' + esc(nomeCasa(grupo.casaId)) + '">' +
+              esc(nomeCasa(grupo.casaId)) + (filtroCasaJogos === grupo.casaId ? " ✕" : "") +
+              '</button><span class="total money ' + classeResultado(grupo.total.resultado) + '">' +
+              esc(fmtSigned(grupo.total.resultado)) + "</span></div>" +
+              '<p class="linha money">' + grupo.total.vezes +
+              (grupo.total.vezes === 1 ? " jogada" : " jogadas") + " · entrou " +
+              esc(fmt(grupo.total.totalApostado)) + " · prêmios " +
+              esc(fmt(grupo.total.totalPremios)) + "</p>" +
+              grupo.jogos.map(function(r){
+                return '<div class="item-linha"><span class="grow" style="flex:1;min-width:0">' +
+                  '<span class="t1" style="display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' +
+                  esc(r.nome) +
+                  (r.provedor ? ' <span class="dim" style="font-weight:400">· ' + esc(r.provedor) + "</span>" : "") +
+                  '</span><span class="t2 money" style="display:block;font-size:14px;color:var(--dim)">' +
+                  r.vezes + "x · " + r.comPremio + " com prêmio · entrou " +
+                  esc(fmt(r.totalApostado)) + " · prêmios " + esc(fmt(r.totalPremios)) +
+                  '</span></span><span class="money ' + classeResultado(r.resultado) +
+                  '" style="flex:0 0 auto;font-weight:800">' + esc(fmtSigned(r.resultado)) +
+                  "</span></div>";
+              }).join("") + "</div>";
+          }).join("");
+      }
+
+      /* lista de jogadas */
+      html += '<h3 class="subsec">Jogadas registradas' +
+        (ativo ? " (" + filtrados.length + " no filtro)" : "") + '</h3><div class="lista">' +
+        filtrados.map(function(j){
+          var premio = j.premioCents;
+          var temPremio = premio !== null && premio > 0;
+          var resultado = (j.apostaCents !== null && premio !== null)
+            ? premio - j.apostaCents : null;
+          return '<button type="button" class="item" data-act="editar-jogada" data-id="' + j.id +
+            '" aria-label="Editar jogada ' + esc(j.nome) + '">' +
+            '<span class="sinal ' + (temPremio ? "ouro" : "cinza") + '" aria-hidden="true">' +
+            TROPHY_SVG + '</span><span class="grow"><span class="t1">' + esc(j.nome) +
+            (temPremio && j.apostaCents !== null && j.apostaCents > 0
+              ? '<span class="mult money">' + esc(fmtMultiplicador(j.apostaCents, premio)) + "</span>"
+              : "") +
+            '</span><span class="t2 money">' + esc(fmtData(j.data)) +
+            (j.casaId !== null ? " · " + esc(nomeCasa(j.casaId)) : "") +
+            (j.provedor ? " · " + esc(j.provedor) : "") +
+            (j.apostaCents !== null ? " · entrou " + esc(fmt(j.apostaCents)) : "") +
+            (premio !== null ? (temPremio ? " · prêmio " + esc(fmt(premio)) : " · sem prêmio") : "") +
+            (j.observacao ? " · " + esc(j.observacao) : "") +
+            '</span></span><span class="valor money ' +
+            (resultado !== null ? classeResultado(resultado) : "dim") + '">' +
+            (resultado !== null ? esc(fmtSigned(resultado))
+              : (premio !== null && temPremio ? "+ " + esc(fmt(premio)) : "—")) +
+            "</span></button>";
+        }).join("") + "</div>";
+    }
+  }
+  html += "</section>";
+  return html;
 }
 
 /* ---------- folhas ---------- */
@@ -611,7 +1221,9 @@ function sheetCasa(casa){
       }
       state.casas = state.casas.filter(function(c){ return c.id !== casa.id; });
       state.movimentos = state.movimentos.filter(function(m){ return m.casaId !== casa.id; });
+      state.jogos.forEach(function(j){ if(j.casaId === casa.id) j.casaId = null; });
       if(filtroCasa === casa.id) filtroCasa = null;
+      if(filtroCasaJogos === casa.id) filtroCasaJogos = null;
       save(); fecharSheet(); render();
       toast("Casa apagada");
     });
@@ -720,6 +1332,342 @@ function sheetMov(opts){
   }
 }
 
+function provedoresUsados(){
+  var set = {};
+  state.jogos.forEach(function(j){ if(j.provedor) set[j.provedor] = true; });
+  state.catalogoJogos.forEach(function(c){ if(c.provedor) set[c.provedor] = true; });
+  return Object.keys(set).sort(function(a,b){ return a.localeCompare(b,"pt-BR"); });
+}
+/* Seletor de volatilidade em estrelas; tocar na mesma estrela limpa. */
+function volPickerHTML(idPrefix){
+  var botoes = "";
+  for(var n = 1; n <= 5; n++){
+    botoes += '<button type="button" data-vol="' + n + '" aria-pressed="false" ' +
+      'aria-label="Volatilidade ' + n + " de 5 (" + esc(rotuloVolatilidade(n)) + ')">' +
+      starSVG(false, 30) + "</button>";
+  }
+  return '<div class="campo"><label>Volatilidade — opcional</label>' +
+    '<div class="vol-picker" id="' + idPrefix + '-vol">' + botoes +
+    '<span class="vol-rotulo">Toca pra selecionar</span></div></div>';
+}
+function ligarVolPicker(idPrefix, valorInicial){
+  var valor = valorInicial || 0;
+  var box = document.getElementById(idPrefix + "-vol");
+  function pintar(){
+    box.querySelectorAll("[data-vol]").forEach(function(btn){
+      var n = Number(btn.getAttribute("data-vol"));
+      btn.classList.toggle("on", n <= valor);
+      btn.setAttribute("aria-pressed", String(valor === n));
+      btn.innerHTML = starSVG(n <= valor, 30);
+    });
+    box.querySelector(".vol-rotulo").textContent = valor > 0
+      ? valor + "/5 · " + rotuloVolatilidade(valor) : "Toca pra selecionar";
+  }
+  box.querySelectorAll("[data-vol]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var n = Number(btn.getAttribute("data-vol"));
+      valor = valor === n ? 0 : n;
+      pintar();
+    });
+  });
+  pintar();
+  return function(){ return valor; };
+}
+
+function sheetCatalogo(jogo){
+  var provedores = provedoresUsados();
+  var html = '<form id="form-catalogo">' +
+    campo("catalogo-nome","Jogo / tema",
+      '<input id="catalogo-nome" value="' + esc(jogo ? jogo.nome : "") +
+      '" placeholder="Ex.: Fortune Tiger, Natal, Gates of Olympus…" autocomplete="off">') +
+    campo("catalogo-provedor","Provedor — opcional",
+      '<input id="catalogo-provedor" value="' + esc(jogo ? jogo.provedor : "") +
+      '" placeholder="Ex.: PG Soft, Pragmatic Play, Evolution…" list="provedores-catalogo" autocomplete="off">' +
+      '<datalist id="provedores-catalogo">' +
+      provedores.map(function(p){ return '<option value="' + esc(p) + '"></option>'; }).join("") +
+      "</datalist>") +
+    campo("catalogo-rng","RNG — opcional",
+      '<input id="catalogo-rng" class="money" inputmode="decimal" value="' +
+      esc(jogo ? jogo.rng : "") + '" placeholder="Ex.: 96,5%" autocomplete="off">') +
+    volPickerHTML("catalogo") +
+    campo("catalogo-obs","Observação — opcional",
+      '<input id="catalogo-obs" value="' + esc(jogo ? jogo.observacao : "") +
+      '" placeholder="Ex.: jogo que mais paga no bônus" autocomplete="off">') +
+    '<p class="ajuda" style="margin:0 0 16px;font-size:14px;color:var(--dim);line-height:1.5">' +
+    "O cadastro é do jogo, separado da casa: nas jogadas tu seleciona esse jogo e a casa onde jogou naquela vez.</p>" +
+    '<p class="erro" id="form-erro" role="alert"></p>' +
+    '<button type="submit" class="salvar casa">' +
+    (jogo ? "Salvar alterações" : "Cadastrar jogo") + "</button>";
+  if(jogo){
+    html += '<button type="button" class="apagar" id="apagar-catalogo">Apagar este jogo do catálogo</button>';
+  }
+  html += "</form>";
+  abrirSheet(jogo ? "Editar jogo" : "Cadastrar jogo", html);
+  var getVol = ligarVolPicker("catalogo", jogo ? jogo.volatilidade : 0);
+  if(!jogo) document.getElementById("catalogo-nome").focus();
+
+  document.getElementById("form-catalogo").addEventListener("submit", function(e){
+    e.preventDefault();
+    var nome = document.getElementById("catalogo-nome").value.trim();
+    if(!nome){ mostrarErro("Diz qual é o jogo/tema."); return; }
+    var dados = {
+      nome: nome.slice(0,80),
+      provedor: document.getElementById("catalogo-provedor").value.trim().slice(0,80),
+      rng: document.getElementById("catalogo-rng").value.trim().slice(0,20),
+      volatilidade: getVol(),
+      observacao: document.getElementById("catalogo-obs").value.trim().slice(0,200)
+    };
+    if(jogo){
+      Object.assign(jogo, dados);
+      state.jogos.forEach(function(j){
+        if(j.jogoCatalogoId === jogo.id){ j.nome = dados.nome; j.provedor = dados.provedor; }
+      });
+      toast("Jogo atualizado ✓");
+    } else {
+      dados.id = state.seqCatalogo++;
+      state.catalogoJogos.push(dados);
+      toast("Jogo cadastrado ✓");
+    }
+    state = sanitize(state);
+    save(); fecharSheet(); render();
+  });
+
+  if(jogo){
+    var btnApagar = document.getElementById("apagar-catalogo");
+    var confirmando = false;
+    btnApagar.addEventListener("click", function(){
+      if(!confirmando){
+        confirmando = true;
+        btnApagar.textContent = "Confirmar: apagar do catálogo (as jogadas ficam)";
+        btnApagar.classList.add("confirmar");
+        return;
+      }
+      state.jogos.forEach(function(j){
+        if(j.jogoCatalogoId === jogo.id) j.jogoCatalogoId = null;
+      });
+      state.catalogoJogos = state.catalogoJogos.filter(function(c){ return c.id !== jogo.id; });
+      save(); fecharSheet(); render();
+      toast("Jogo apagado do catálogo");
+    });
+  }
+}
+
+/* Resolve o catálogo de uma jogada: id selecionado manda; senão acha um
+   cadastro igual (nome + provedor) ou cadastra na hora. */
+function resolverCatalogo(args){
+  if(args.jogoCatalogoId){
+    var existente = state.catalogoJogos.filter(function(c){
+      return c.id === args.jogoCatalogoId;
+    })[0];
+    if(existente) return existente;
+  }
+  var igual = state.catalogoJogos.filter(function(c){
+    return c.nome === args.nome && (c.provedor || "") === (args.provedor || "");
+  })[0];
+  if(igual){
+    if(args.rng || args.volatilidade){
+      igual.rng = args.rng || igual.rng;
+      igual.volatilidade = args.volatilidade || igual.volatilidade;
+    }
+    return igual;
+  }
+  var novo = { id: state.seqCatalogo++, nome: args.nome, provedor: args.provedor || "",
+    rng: args.rng || "", volatilidade: args.volatilidade || 0, observacao: "" };
+  state.catalogoJogos.push(novo);
+  return novo;
+}
+
+function sheetJogada(opts){
+  var jogada = opts.jogada || null;
+  var catalogoId = jogada
+    ? (jogada.jogoCatalogoId || 0)
+    : (opts.catalogoId || (state.catalogoJogos[0] && state.catalogoJogos[0].id) || 0);
+  var casaId = jogada
+    ? (jogada.casaId || 0)
+    : (opts.casaId || (state.casas[0] && state.casas[0].id) || 0);
+  var provedores = provedoresUsados();
+  var nomesSugeridos = [];
+  state.jogos.forEach(function(j){
+    if(nomesSugeridos.indexOf(j.nome) < 0) nomesSugeridos.push(j.nome);
+  });
+  temasUsados().forEach(function(t){
+    if(nomesSugeridos.indexOf(t) < 0) nomesSugeridos.push(t);
+  });
+
+  var html = '<form id="form-jogada">' +
+    '<div class="campo"><label for="jogada-catalogo">Jogo / tema</label>' +
+    '<select id="jogada-catalogo">' +
+    state.catalogoJogos.map(function(c){
+      return '<option value="' + c.id + '"' + (c.id === catalogoId ? " selected" : "") + ">" +
+        esc(c.nome) + (c.provedor ? " — " + esc(c.provedor) : "") + "</option>";
+    }).join("") +
+    '<option value="0"' + (catalogoId === 0 ? " selected" : "") + ">+ Cadastrar novo jogo…</option>" +
+    '</select><p class="info-jogo" id="jogada-info"></p></div>' +
+
+    '<div id="jogada-novo">' +
+    campo("jogada-nome","Nome do novo jogo / tema",
+      '<input id="jogada-nome" placeholder="Ex.: Fortune Tiger, Natal, Gates of Olympus…" ' +
+      'list="jogos-sugeridos" autocomplete="off" value="' + esc(jogada ? jogada.nome : "") + '">' +
+      '<datalist id="jogos-sugeridos">' +
+      nomesSugeridos.map(function(n){ return '<option value="' + esc(n) + '"></option>'; }).join("") +
+      "</datalist>") +
+    campo("jogada-provedor","Provedor — opcional",
+      '<input id="jogada-provedor" placeholder="Ex.: PG Soft, Pragmatic Play, Evolution…" ' +
+      'list="provedores-sugeridos" autocomplete="off" value="' + esc(jogada ? jogada.provedor : "") + '">' +
+      '<datalist id="provedores-sugeridos">' +
+      provedores.map(function(p){ return '<option value="' + esc(p) + '"></option>'; }).join("") +
+      "</datalist>",
+      "Esse jogo fica cadastrado na aba Jogos pra selecionar nas próximas jogadas, em qualquer casa.") +
+    campo("jogada-rng","RNG — opcional",
+      '<input id="jogada-rng" class="money" inputmode="decimal" placeholder="Ex.: 96,5%" autocomplete="off">') +
+    volPickerHTML("jogada") +
+    "</div>" +
+
+    '<div class="dois">' +
+    campo("jogada-casa","Casa",
+      '<select id="jogada-casa">' +
+      (state.casas.length === 0 ? '<option value="0">Cadastra uma casa antes</option>' : "") +
+      state.casas.map(function(c){
+        return '<option value="' + c.id + '"' + (c.id === casaId ? " selected" : "") + ">" +
+          esc(c.nome) + "</option>";
+      }).join("") + "</select>") +
+    campo("jogada-data","Data",
+      '<input id="jogada-data" type="date" value="' + esc(jogada ? jogada.data : todayISO()) + '">') +
+    "</div>" +
+    '<div class="dois">' +
+    campo("jogada-aposta","Valor que entrou na jogada (R$)",
+      '<input id="jogada-aposta" class="money" inputmode="decimal" placeholder="Ex.: 50,00" autocomplete="off" value="' +
+      (jogada && jogada.apostaCents !== null ? esc(centsToInput(jogada.apostaCents)) : "") + '">') +
+    campo("jogada-premio","Prêmio que pegou (R$)",
+      '<input id="jogada-premio" class="money" inputmode="decimal" placeholder="Ex.: 250,00" autocomplete="off" value="' +
+      (jogada && jogada.premioCents !== null ? esc(centsToInput(jogada.premioCents)) : "") + '">') +
+    "</div>" +
+    '<p class="preview-jogada" id="jogada-preview"></p>' +
+    campo("jogada-obs","Observação — opcional",
+      '<input id="jogada-obs" placeholder="Ex.: bônus, carta da sorte, big win, como foi…" autocomplete="off" value="' +
+      esc(jogada ? jogada.observacao : "") + '">') +
+    '<p class="erro" id="form-erro" role="alert"></p>' +
+    '<button type="submit" class="salvar casa">' +
+    (jogada ? "Salvar alterações" : "Registrar jogada") + "</button>";
+  if(jogada){
+    html += '<button type="button" class="apagar" id="apagar-jogada">Apagar esta jogada</button>';
+  }
+  html += "</form>";
+  abrirSheet(jogada ? "Editar jogada" : "Registrar jogada", html);
+  var getVol = ligarVolPicker("jogada", 0);
+
+  var selCatalogo = document.getElementById("jogada-catalogo");
+  var blocoNovo = document.getElementById("jogada-novo");
+  var infoEl = document.getElementById("jogada-info");
+  function atualizarCatalogo(){
+    var id = Number(selCatalogo.value);
+    var sel = state.catalogoJogos.filter(function(c){ return c.id === id; })[0];
+    blocoNovo.style.display = sel ? "none" : "";
+    if(sel){
+      infoEl.innerHTML = "<span>Provedor: " + esc(sel.provedor || "sem provedor") +
+        (sel.rng ? " · RNG " + esc(sel.rng) : "") + "</span>" +
+        (sel.volatilidade
+          ? "<span>" + estrelasHTML(sel.volatilidade) + " " + esc(rotuloVolatilidade(sel.volatilidade)) + "</span>"
+          : "") +
+        "<span>· cadastrado na aba Jogos, vale pra qualquer casa.</span>";
+      infoEl.style.display = "";
+    } else {
+      infoEl.innerHTML = "";
+      infoEl.style.display = "none";
+    }
+  }
+  selCatalogo.addEventListener("change", atualizarCatalogo);
+  atualizarCatalogo();
+  if(catalogoId === 0 && !jogada) document.getElementById("jogada-nome").focus();
+
+  var apostaEl = document.getElementById("jogada-aposta");
+  var premioEl = document.getElementById("jogada-premio");
+  var previewEl = document.getElementById("jogada-preview");
+  function atualizarPreview(){
+    var aposta = apostaEl.value.trim() ? parseMoneyAllowZero(apostaEl.value) : null;
+    var premio = premioEl.value.trim() ? parseMoneyAllowZero(premioEl.value) : null;
+    var txt = "";
+    if(aposta !== null && premio !== null){
+      var resultado = premio - aposta;
+      txt = 'Resultado da jogada: <b class="money ' + classeResultado(resultado) + '">' +
+        esc(fmtSigned(resultado)) +
+        (resultado < 0 ? " de prejuízo" : resultado > 0 ? " de lucro" : "") + "</b>" +
+        (aposta > 0 && premio > 0
+          ? " (" + esc(fmtMultiplicador(aposta, premio)) + " o valor que entrou)" : "") + ". ";
+    }
+    previewEl.innerHTML = txt +
+      "Sem prêmio? Coloca 0 no prêmio. O prêmio não entra no saldo — quando sacar, registra o saque normalmente.";
+  }
+  apostaEl.addEventListener("input", atualizarPreview);
+  premioEl.addEventListener("input", atualizarPreview);
+  atualizarPreview();
+
+  document.getElementById("form-jogada").addEventListener("submit", function(e){
+    e.preventDefault();
+    var catId = Number(selCatalogo.value);
+    var selecionado = state.catalogoJogos.filter(function(c){ return c.id === catId; })[0];
+    var nome = selecionado ? selecionado.nome
+      : document.getElementById("jogada-nome").value.trim();
+    var casaSel = Number(document.getElementById("jogada-casa").value);
+    var data = document.getElementById("jogada-data").value;
+    if(catId === 0 && !nome){ mostrarErro("Diz qual foi o jogo/tema."); return; }
+    if(state.casas.length > 0 && !casaSel){ mostrarErro("Escolhe a casa dessa jogada."); return; }
+    if(!data){ mostrarErro("Escolhe a data."); return; }
+    var aposta = apostaEl.value.trim() ? parseMoneyAllowZero(apostaEl.value) : null;
+    if(apostaEl.value.trim() && aposta === null){
+      mostrarErro("Confere o valor da aposta — ex.: 2 ou 2,50."); return;
+    }
+    var premio = premioEl.value.trim() ? parseMoneyAllowZero(premioEl.value) : null;
+    if(premioEl.value.trim() && premio === null){
+      mostrarErro("Confere o valor do prêmio — ex.: 250 ou 250,00."); return;
+    }
+    var catalogo = resolverCatalogo({
+      jogoCatalogoId: catId > 0 ? catId : null,
+      nome: nome.slice(0,80),
+      provedor: selecionado ? selecionado.provedor
+        : document.getElementById("jogada-provedor").value.trim().slice(0,80),
+      rng: selecionado ? "" : document.getElementById("jogada-rng").value.trim().slice(0,20),
+      volatilidade: selecionado ? 0 : getVol()
+    });
+    var dados = {
+      casaId: casaSel > 0 ? casaSel : null,
+      jogoCatalogoId: catalogo.id,
+      nome: catalogo.nome,
+      provedor: catalogo.provedor || "",
+      data: data,
+      apostaCents: aposta,
+      premioCents: premio,
+      observacao: document.getElementById("jogada-obs").value.trim().slice(0,200)
+    };
+    if(jogada){
+      Object.assign(jogada, dados);
+      toast("Jogada atualizada ✓");
+    } else {
+      dados.id = state.seqJogo++;
+      state.jogos.push(dados);
+      toast("Jogada registrada ✓");
+    }
+    state = sanitize(state);
+    save(); fecharSheet(); render();
+  });
+
+  if(jogada){
+    var btnApagar = document.getElementById("apagar-jogada");
+    var confirmando = false;
+    btnApagar.addEventListener("click", function(){
+      if(!confirmando){
+        confirmando = true;
+        btnApagar.textContent = "Confirmar: apagar esta jogada";
+        btnApagar.classList.add("confirmar");
+        return;
+      }
+      state.jogos = state.jogos.filter(function(j){ return j.id !== jogada.id; });
+      save(); fecharSheet(); render();
+      toast("Jogada apagada");
+    });
+  }
+}
+
 /* ---------- backup ---------- */
 function exportar(){
   var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
@@ -744,6 +1692,7 @@ importFile.addEventListener("change", function(){
       if(!d || !Array.isArray(d.casas) || !Array.isArray(d.movimentos)) throw new Error("formato");
       state = sanitize(d);
       filtroCasa = filtroTipo = filtroTema = null;
+      limparFiltrosJogos();
       save(); render();
       toast("Backup importado ✓");
     }catch(e){
@@ -790,6 +1739,53 @@ document.addEventListener("click", function(e){
   }
   else if(act === "filtro-tudo"){
     filtroCasa = filtroTipo = filtroTema = null;
+    render();
+  }
+  else if(act === "aba"){
+    aba = btn.getAttribute("data-aba") === "jogos" ? "jogos" : "geral";
+    render();
+  }
+  else if(act === "novo-jogo") sheetCatalogo(null);
+  else if(act === "editar-jogo"){
+    var jid = Number(btn.getAttribute("data-id"));
+    sheetCatalogo(state.catalogoJogos.filter(function(c){ return c.id === jid; })[0] || null);
+  }
+  else if(act === "nova-jogada"){
+    sheetJogada({
+      casaId: btn.getAttribute("data-casa") ? Number(btn.getAttribute("data-casa")) : null,
+      catalogoId: btn.getAttribute("data-catalogo") ? Number(btn.getAttribute("data-catalogo")) : null
+    });
+  }
+  else if(act === "editar-jogada"){
+    var jogadaId = Number(btn.getAttribute("data-id"));
+    var jogada = state.jogos.filter(function(j){ return j.id === jogadaId; })[0];
+    if(jogada) sheetJogada({ jogada: jogada });
+  }
+  else if(act === "filtro-casa-jogos"){
+    var rawId = btn.getAttribute("data-id");
+    if(!rawId) filtroCasaJogos = null;
+    else {
+      var cidJ = Number(rawId);
+      filtroCasaJogos = filtroCasaJogos === cidJ ? null : cidJ;
+    }
+    render();
+  }
+  else if(act === "filtro-jogo"){
+    var nomeJogo = btn.getAttribute("data-nome");
+    filtroJogo = (!nomeJogo || filtroJogo === nomeJogo) ? null : nomeJogo;
+    render();
+  }
+  else if(act === "filtro-provedor"){
+    var nomeProv = btn.getAttribute("data-nome");
+    filtroProvedor = (!nomeProv || filtroProvedor === nomeProv) ? null : nomeProv;
+    render();
+  }
+  else if(act === "filtro-periodo-jogos"){
+    filtroPeriodoJogos = btn.getAttribute("data-periodo") || "tudo";
+    render();
+  }
+  else if(act === "limpar-filtros-jogos"){
+    limparFiltrosJogos();
     render();
   }
   else if(act === "exportar") exportar();
