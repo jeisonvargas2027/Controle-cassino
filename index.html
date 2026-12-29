@@ -362,6 +362,50 @@
   .temas-casa .detalhe{margin:3px 0 0;font-size:12.5px;color:var(--dim);line-height:1.45}
   .temas-casa .trilho{height:7px;margin-top:5px}
 
+  /* ---------- tutorial ---------- */
+  .tutorial-btn{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;
+    border:0;border-radius:16px;background:var(--surface);color:var(--text);
+    box-shadow:inset 0 0 0 1px var(--border);padding:14px 16px;text-align:left}
+  .tutorial-btn .ico{font-size:24px;line-height:1}
+  .tutorial-btn b{display:block;font-size:15px;font-weight:800}
+  .tutorial-btn span.sub2{display:block;font-size:13.5px;color:var(--dim);margin-top:2px}
+  .tutorial-btn .seta{margin-left:auto;font-weight:800;color:var(--gold);font-size:20px}
+  .tut-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .tut-selo{display:inline-block;border-radius:999px;background:var(--surface-2);
+    color:var(--dim);padding:5px 12px;font-size:11.5px;font-weight:800;
+    text-transform:uppercase;letter-spacing:.05em}
+  .tut-selo.premium{background:#e8c15a;color:#2a1e02}
+  .tut-pular{border:0;border-radius:999px;background:var(--surface-2);color:var(--dim);
+    padding:8px 16px;font-size:14px;font-weight:800;flex:0 0 auto}
+  .tut-barra{height:8px;border-radius:999px;background:var(--surface-2);
+    overflow:hidden;margin-top:18px}
+  .tut-barra>i{display:block;height:100%;border-radius:999px;background:var(--gold);
+    transition:width .3s ease}
+  .tut-corpo{padding:28px 0;text-align:center}
+  .tut-icone{width:80px;height:80px;margin:0 auto;border-radius:999px;
+    background:var(--surface-2);display:flex;align-items:center;justify-content:center;
+    font-size:38px;line-height:1}
+  .tut-corpo h2{margin-top:20px;font-size:24px}
+  .tut-corpo p{margin:12px auto 0;max-width:380px;font-size:16px;color:var(--dim);
+    line-height:1.6}
+  .tut-contador{margin-top:16px!important;font-size:14px!important;font-weight:700}
+  .tut-acoes{display:flex;gap:12px}
+  .tut-voltar{border:0;border-radius:999px;background:var(--surface-2);color:var(--dim);
+    padding:14px 22px;font-weight:800}
+  .tut-proximo{flex:1;border:0;border-radius:999px;background:var(--accent);
+    color:var(--on-accent);padding:14px 20px;font-weight:800;font-size:16px}
+  .tut-free{width:100%;border:0;background:none;padding:12px;font-weight:700;
+    color:var(--dim);margin-top:4px}
+  .tut-nao-mostrar{display:flex;align-items:center;gap:12px;cursor:pointer;
+    border-radius:16px;background:var(--surface-2);padding:14px 16px;
+    box-shadow:inset 0 0 0 1px var(--border);margin-bottom:16px;text-align:left}
+  .tut-nao-mostrar input{width:24px;height:24px;flex:0 0 auto;margin:0;
+    accent-color:var(--gold)}
+  .tut-nao-mostrar b{display:block;font-size:16px;font-weight:800}
+  .tut-nao-mostrar span{display:block;font-size:13.5px;color:var(--dim);
+    margin-top:2px;line-height:1.4}
+  @media (prefers-reduced-motion:reduce){.tut-barra>i{transition:none}}
+
   /* ---------- folha (modal) ---------- */
   .overlay{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);
     display:none;align-items:flex-end;justify-content:center}
@@ -1082,6 +1126,11 @@ function render(){
       (semCasa ? " disabled" : "") + ">− Registrar depósito</button>" +
       '<button type="button" class="btn-saq" data-act="mov" data-tipo="saque"' +
       (semCasa ? " disabled" : "") + ">+ Registrar saque</button></div>" +
+      '<button type="button" class="tutorial-btn" data-act="tutorial">' +
+      '<span class="ico" aria-hidden="true">📖</span>' +
+      "<span><b>Tutorial — como usar o app</b>" +
+      '<span class="sub2">Free e Premium, passo a passo em 1 minuto</span></span>' +
+      '<span class="seta" aria-hidden="true">›</span></button>' +
       (semCasa
         ? '<div class="vazio"><h3>Começa cadastrando a primeira casa</h3>' +
           "<p>Coloca o nome da casa e, se já estiver no negativo nela, quanto falta recuperar. " +
@@ -1262,7 +1311,7 @@ function render(){
     '<div class="backup"><button type="button" data-act="exportar">⬇ Exportar backup</button>' +
     '<button type="button" data-act="importar">⬆ Importar backup</button></div></section>';
   html += '<p class="credito">Criado por <b>Jeison Vargas</b></p>' +
-    '<p class="versao"><span>Versão 28/12 — gráfico por casa abre por tema</span></p>' +
+    '<p class="versao"><span>Versão 29/12 — tutorial toda abertura + não mostrar novamente</span></p>' +
     navInferiorHTML();
 
   document.getElementById("app").innerHTML = html;
@@ -2026,6 +2075,10 @@ function abrirSheet(titulo, corpoHTML){
   overlay.classList.add("open");
 }
 function fecharSheet(){
+  /* Fechar o tutorial de qualquer jeito (pular, tocar fora, Esc) aplica
+     a caixinha "Não mostrar novamente": marcada, ele não abre mais
+     sozinho; desmarcada, volta na próxima entrada. */
+  if(overlay.querySelector(".tut-pular")) aplicarFlagTutorial();
   overlay.classList.remove("open");
   overlay.innerHTML = "";
 }
@@ -2145,6 +2198,147 @@ function sheetPremium(){
     render();
     toast("Premium ativado ✓ Tudo liberado!");
   });
+}
+
+/* ---------- tutorial (free + Premium) ----------
+   Abre sozinho em TODA entrada do app — inclusive para quem já tinha
+   instalado antes — até a pessoa marcar a caixinha "Não mostrar
+   novamente". Depois disso, segue no botão da Visão geral. O flag fica
+   em chave própria, separada dos dados, do backup e da licença:
+   atualizar o app ou importar backup não apaga lançamentos nem o
+   Premium ativado. O "visto" da versão anterior não vale mais (chave
+   nova de propósito). O tutorial só explica, não altera nenhum
+   registro. */
+var TUTORIAL_NAO_MOSTRAR_KEY = "controle-cassino-tutorial-nao-mostrar-v1";
+var tutorialPasso = 0;
+var tutorialNaoMostrar = false;
+try{
+  tutorialNaoMostrar =
+    localStorage.getItem(TUTORIAL_NAO_MOSTRAR_KEY) === "1";
+}catch(e){}
+function passosTutorial(){
+  var ultimo = premiumAtivo
+    ? { selo:"Premium", premium:true, icone:"⭐",
+        titulo:"Premium ativo ✓",
+        texto:"Tudo liberado neste aparelho: Jogos, Prêmios, Gráficos e os " +
+          "filtros. Sem promessa de ganho — o app é de controle e registro, " +
+          "pra tu jogar com os números na frente." }
+    : { selo:"Premium", premium:true, icone:"⭐",
+        titulo:"Premium por " + PREMIUM_PRECO,
+        texto:"Pagamento único, sem mensalidade, no preço de lançamento. " +
+          "Libera Jogos, Prêmios, Gráficos e os filtros: é só fazer o Pix, " +
+          "mandar o comprovante no WhatsApp e digitar o código do teu " +
+          "aparelho. Sem promessa de ganho — o app é de controle e registro, " +
+          "pra tu jogar com os números na frente." };
+  return [
+    { selo:"Boas-vindas", premium:false, icone:"👋",
+      titulo:"Bem-vindo ao Controle de Cassino",
+      texto:"Aqui tu registra quanto coloca e quanto saca em cada casa e " +
+        "acompanha tua recuperação com os números na frente, sem depender " +
+        "da memória. Leva 1 minuto." },
+    { selo:"Grátis · passo 1 de 4", premium:false, icone:"🏠",
+      titulo:"Cadastra a casa onde tu joga",
+      texto:"Na aba Casas, toca em “+ Nova casa”. Se já estiver no negativo " +
+        "nela, coloca quanto falta recuperar — esse é o teu ponto de partida." },
+    { selo:"Grátis · passo 2 de 4", premium:false, icone:"💸",
+      titulo:"Lança depósito e saque",
+      texto:"Cada vez que colocar ou tirar dinheiro, registra na hora. " +
+        "Informa o tema do lançamento (ex.: Natal) pra saber depois onde foi." },
+    { selo:"Grátis · passo 3 de 4", premium:false, icone:"🎯",
+      titulo:"Acompanha a recuperação",
+      texto:"Na Visão geral tu vê o saldo geral, quanto falta pra zerar e o " +
+        "% já recuperado. No resumo por casa, a última casa mexida aparece " +
+        "primeiro." },
+    { selo:"Grátis · passo 4 de 4", premium:false, icone:"💾",
+      titulo:"Backup liberado no free",
+      texto:"Na Visão geral, Exportar backup guarda uma cópia dos teus " +
+        "dados. Se trocar de celular, Importar backup traz tudo de volta. " +
+        "Backup é grátis, sempre." },
+    { selo:"Premium · passo 1 de 4", premium:true, icone:"🎰",
+      titulo:"Aba Jogos",
+      texto:"Já vem com " + state.catalogoJogos.length + " jogos " +
+        "cadastrados, com provedor, RNG e volatilidade em estrelas. Tu " +
+        "lança cada jogada na casa onde jogou, com quanto entrou e o " +
+        "prêmio. O prêmio é só acompanhamento: não mexe no saldo, que só " +
+        "muda com depósito e saque." },
+    { selo:"Premium · passo 2 de 4", premium:true, icone:"🏆",
+      titulo:"Aba Prêmios",
+      texto:"Todos os prêmios que tu pegou num lugar só: total em prêmios, " +
+        "maior prêmio, o multiplicador de cada um e o histórico completo." },
+    { selo:"Premium · passo 3 de 4", premium:true, icone:"📈",
+      titulo:"Aba Gráficos",
+      texto:"A linha da tua recuperação subindo rumo ao zero, o resultado " +
+        "por mês e por casa. Toca no “+” de uma casa pra abrir o detalhe " +
+        "por tema." },
+    { selo:"Premium · passo 4 de 4", premium:true, icone:"🔎",
+      titulo:"Painel “Como estou”",
+      texto:"Filtra por casa, jogo, provedor e período e descobre onde " +
+        "cada jogo te paga — e onde só te come saldo." },
+    ultimo
+  ];
+}
+/* Lê a caixinha da tela (se estiver aberta) pro estado em memória, pra
+   marca sobreviver ao Próximo/Voltar sem gravar ainda. */
+function sincronizarFlagTutorial(){
+  var caixa = document.getElementById("tutorial-nao-mostrar");
+  if(caixa) tutorialNaoMostrar = !!caixa.checked;
+}
+/* Ao fechar/pular/concluir: grava a escolha. Marcada = não abre mais
+   sozinho; desmarcada = volta em toda entrada. */
+function aplicarFlagTutorial(){
+  sincronizarFlagTutorial();
+  try{
+    if(tutorialNaoMostrar)
+      localStorage.setItem(TUTORIAL_NAO_MOSTRAR_KEY, "1");
+    else
+      localStorage.removeItem(TUTORIAL_NAO_MOSTRAR_KEY);
+  }catch(e){}
+}
+function sheetTutorial(passo){
+  var passos = passosTutorial();
+  tutorialPasso = Math.max(0, Math.min(passo, passos.length - 1));
+  var p = passos[tutorialPasso];
+  var ultimoPasso = tutorialPasso === passos.length - 1;
+  var pctBarra = ((tutorialPasso + 1) / passos.length) * 100;
+  var botoes;
+  if(ultimoPasso && !premiumAtivo){
+    botoes = '<div class="tut-acoes">' +
+      '<button type="button" class="tut-voltar" data-act="tutorial-voltar">Voltar</button>' +
+      '<button type="button" class="tut-proximo" data-act="tutorial-premium">' +
+      "Quero o Premium — " + esc(PREMIUM_PRECO) + "</button></div>" +
+      '<button type="button" class="tut-free" data-act="tutorial-fechar">' +
+      "Continuar no free</button>";
+  } else {
+    botoes = '<div class="tut-acoes">' +
+      (tutorialPasso > 0
+        ? '<button type="button" class="tut-voltar" data-act="tutorial-voltar">Voltar</button>'
+        : "") +
+      '<button type="button" class="tut-proximo" data-act="' +
+      (ultimoPasso ? "tutorial-fechar" : "tutorial-proximo") + '">' +
+      (ultimoPasso ? "Começar a usar" : "Próximo") + "</button></div>";
+  }
+  overlay.setAttribute("aria-label", "Tutorial — como usar o app");
+  overlay.innerHTML = '<div class="sheet">' +
+    '<div class="tut-top"><span class="tut-selo' + (p.premium ? " premium" : "") +
+    '">' + esc(p.selo) + "</span>" +
+    '<button type="button" class="tut-pular" data-act="tutorial-fechar">' +
+    "Pular tutorial</button></div>" +
+    '<div class="tut-barra" role="progressbar" aria-label="Passo ' +
+    (tutorialPasso + 1) + " de " + passos.length + '" aria-valuenow="' +
+    (tutorialPasso + 1) + '" aria-valuemin="1" aria-valuemax="' +
+    passos.length + '"><i style="width:' + pctBarra + '%"></i></div>' +
+    '<div class="tut-corpo"><div class="tut-icone" aria-hidden="true">' +
+    p.icone + "</div><h2>" + esc(p.titulo) + "</h2><p>" + esc(p.texto) +
+    '</p><p class="tut-contador">' + (tutorialPasso + 1) + " de " +
+    passos.length + "</p></div>" +
+    '<label class="tut-nao-mostrar" for="tutorial-nao-mostrar">' +
+    '<input type="checkbox" id="tutorial-nao-mostrar"' +
+    (tutorialNaoMostrar ? " checked" : "") + ">" +
+    "<span><b>Não mostrar novamente</b>" +
+    "<span>Sem marcar, o tutorial aparece toda vez que entrar. " +
+    "Ele continua no botão da Visão geral.</span></span></label>" +
+    botoes + "</div>";
+  overlay.classList.add("open");
 }
 
 function sheetCasa(casa){
@@ -2725,6 +2919,15 @@ document.addEventListener("click", function(e){
     "filtro-periodo-jogos":1, "limpar-filtros-jogos":1 };
   if(ACOES_PREMIUM[act] && !exigirPremium()) return;
   if(act === "fechar") fecharSheet();
+  else if(act === "tutorial") sheetTutorial(0);
+  else if(act === "tutorial-proximo"){
+    sincronizarFlagTutorial(); sheetTutorial(tutorialPasso + 1);
+  }
+  else if(act === "tutorial-voltar"){
+    sincronizarFlagTutorial(); sheetTutorial(tutorialPasso - 1);
+  }
+  else if(act === "tutorial-fechar"){ aplicarFlagTutorial(); fecharSheet(); }
+  else if(act === "tutorial-premium"){ aplicarFlagTutorial(); sheetPremium(); }
   else if(act === "premium") sheetPremium();
   else if(act === "copiar-pix") copiarTexto(CHAVE_PIX, "Chave Pix");
   else if(act === "copiar-aparelho") copiarTexto(aparelhoId, "Número do aparelho");
@@ -2841,6 +3044,10 @@ if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)){
 carregarLicenca();
 load();
 render();
+/* Toda entrada: o tutorial abre sozinho (dá pra pular), inclusive pra
+   quem já tinha o app instalado. Só não abre se a pessoa já marcou
+   "Não mostrar novamente" — aí ele fica no botão da Visão geral. */
+if(!tutorialNaoMostrar) sheetTutorial(0);
 })();
 </script>
 </body>
