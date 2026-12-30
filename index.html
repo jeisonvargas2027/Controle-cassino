@@ -63,10 +63,10 @@
   .barra>i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#c9971c,#e8c15a);transition:width .5s ease}
   .falta{margin:9px 0 0;font-size:14px;color:var(--felt-dim);line-height:1.45}
   .falta b{color:var(--felt-text)}
-  .totais{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-top:1px solid rgba(255,255,255,.12);margin-top:24px;padding-top:20px}
+  .totais{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px solid rgba(255,255,255,.12);margin-top:24px;padding-top:20px}
   .totais p{margin:0}
-  .totais .k{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--felt-dim);font-weight:700}
-  .totais .v{margin-top:4px;font-size:17px;font-weight:800;word-break:break-word}
+  .totais .k{font-size:10px;text-transform:uppercase;letter-spacing:.03em;color:var(--felt-dim);font-weight:700;white-space:nowrap}
+  .totais .v{margin-top:4px;font-size:clamp(12.5px,3.9vw,16px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
   .totais .v.pos{color:#3ecf8e}
 
   .acoes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
@@ -199,7 +199,7 @@
   .stats3 .stat{border-radius:20px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--border);
     padding:14px 12px;min-width:0}
   .stats3 .k{margin:0;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--dim);font-weight:700;line-height:1.35}
-  .stats3 .v{margin:5px 0 0;font-size:16px;font-weight:800;word-break:break-word}
+  .stats3 .v{margin:5px 0 0;font-size:clamp(12.5px,3.9vw,16px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
   .stats-linha{margin:10px 0 0;font-size:14px;color:var(--dim);line-height:1.5}
   h3.subsec{margin:24px 0 0;font-size:16px;font-weight:800}
   .sinal.ouro{background:rgba(201,151,28,.18);color:var(--gold)}
@@ -1311,7 +1311,7 @@ function render(){
     '<div class="backup"><button type="button" data-act="exportar">⬇ Exportar backup</button>' +
     '<button type="button" data-act="importar">⬆ Importar backup</button></div></section>';
   html += '<p class="credito">Criado por <b>Jeison Vargas</b></p>' +
-    '<p class="versao"><span>Versão 30/12 — temas do mais novo pro mais antigo</span></p>' +
+    '<p class="versao"><span>Versão 30/12 — temas do mais novo + valores sem quebra</span></p>' +
     navInferiorHTML();
 
   document.getElementById("app").innerHTML = html;
