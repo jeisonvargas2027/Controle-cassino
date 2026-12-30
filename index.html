@@ -1311,7 +1311,7 @@ function render(){
     '<div class="backup"><button type="button" data-act="exportar">⬇ Exportar backup</button>' +
     '<button type="button" data-act="importar">⬆ Importar backup</button></div></section>';
   html += '<p class="credito">Criado por <b>Jeison Vargas</b></p>' +
-    '<p class="versao"><span>Versão 29/12 — tutorial toda abertura + não mostrar novamente</span></p>' +
+    '<p class="versao"><span>Versão 30/12 — temas do mais novo pro mais antigo</span></p>' +
     navInferiorHTML();
 
   document.getElementById("app").innerHTML = html;
@@ -1521,9 +1521,10 @@ function renderGraficos(){
   html += barrasMesHTML("Resultado por mês", "Saques menos depósitos de cada mês.", resultadoMes, false);
 
   /* resultado por casa, com detalhe por tema ao tocar no + de cada casa.
-     Temas ordenados pelo maior impacto (maior |saldo| primeiro), o mesmo
-     critério visual das barras do geral; lançamento sem tema entra como
-     "Sem tema". */
+     Temas ordenados do mais novo para o mais antigo (data do primeiro
+     lançamento de cada tema na casa; empate pelo tema criado depois),
+     para acompanhar a evolução — decisão do Jeison em 30/12/2026.
+     Lançamento sem tema entra como "Sem tema". */
   if(state.casas.length){
     var porCasa = {}, porCasaTema = {};
     movs.forEach(function(m){
@@ -1532,7 +1533,12 @@ function renderGraficos(){
       var temasDaCasa = porCasaTema[m.casaId] || (porCasaTema[m.casaId] = {});
       var chaveTema = m.tema || "Sem tema";
       var et = temasDaCasa[chaveTema] ||
-        (temasDaCasa[chaveTema] = { tema:chaveTema, depositos:0, saques:0, inicial:0 });
+        (temasDaCasa[chaveTema] = { tema:chaveTema, depositos:0, saques:0, inicial:0,
+          primeiraData:"", primeiroId:0 });
+      if(!et.primeiraData || m.data < et.primeiraData ||
+         (m.data === et.primeiraData && (m.id || 0) < et.primeiroId)){
+        et.primeiraData = m.data; et.primeiroId = m.id || 0;
+      }
       if(m.tipo === "deposito") et.depositos += m.valorCents;
       else if(m.tipo === "saque") et.saques += m.valorCents;
       else if(m.tipo === "inicial") et.inicial += m.valorCents;
@@ -1541,16 +1547,18 @@ function renderGraficos(){
       var temas = Object.keys(porCasaTema[c.id] || {}).map(function(k){
         var t = porCasaTema[c.id][k];
         return { tema:t.tema, depositos:t.depositos, saques:t.saques,
-          inicial:t.inicial, saldo:t.saques - t.depositos - t.inicial };
+          inicial:t.inicial, saldo:t.saques - t.depositos - t.inicial,
+          primeiraData:t.primeiraData, primeiroId:t.primeiroId };
       }).sort(function(a,b){
-        return (Math.abs(b.saldo) - Math.abs(a.saldo)) || (b.saldo - a.saldo);
+        if(a.primeiraData !== b.primeiraData) return a.primeiraData < b.primeiraData ? 1 : -1;
+        return b.primeiroId - a.primeiroId;
       });
       return { id:c.id, nome:c.nome, saldo:porCasa[c.id] || 0, temas:temas };
     }).sort(function(a,b){ return b.saldo - a.saldo; });
     var maxCasa = 1;
     linhas.forEach(function(l){ maxCasa = Math.max(maxCasa, Math.abs(l.saldo)); });
     html += '<section aria-label="Resultado por casa"><h2 class="menor">Resultado por casa</h2>' +
-      '<p class="sub">Saldo de cada casa, da melhor pra pior. Toca no + pra ver quais temas puxaram mais em cada casa.</p><div class="grafico-card">' +
+      '<p class="sub">Saldo de cada casa, da melhor pra pior. Toca no + pra ver os temas de cada casa, do mais novo pro mais antigo.</p><div class="grafico-card">' +
       linhas.map(function(l){
         var aberta = !!casasGraficoAbertas[l.id];
         var maxTema = 1;
@@ -1565,7 +1573,8 @@ function renderGraficos(){
                   esc(fmtSigned(t.saldo)) + '</span></div>' +
                   '<p class="detalhe money">Depositado ' + esc(fmt(t.depositos)) +
                   " · Sacado " + esc(fmt(t.saques)) +
-                  (t.inicial > 0 ? " · Inicial −" + esc(fmt(t.inicial)) : "") + "</p>" +
+                  (t.inicial > 0 ? " · Inicial −" + esc(fmt(t.inicial)) : "") +
+                  (t.primeiraData ? " · Desde " + esc(fmtData(t.primeiraData)) : "") + "</p>" +
                   '<div class="trilho"><i style="width:' +
                   Math.max(2, (Math.abs(t.saldo)/maxTema)*100) + "%;background:var(" +
                   (t.saldo >= 0 ? "--pos" : "--neg") + ')"></i></div></div>';
