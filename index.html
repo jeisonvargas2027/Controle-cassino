@@ -442,6 +442,7 @@
   .linha-jogo-opcao .grow{flex:1;min-width:0}
   .linha-jogo-opcao .sub{display:block;font-size:13px;font-weight:600;color:var(--dim);
     margin-top:2px}
+  .linha-jogo-nome{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
   .dois{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:999px;background:var(--surface-2);
     padding:4px;margin-bottom:16px}
@@ -1348,7 +1349,7 @@ function render(){
     '<div class="backup"><button type="button" data-act="exportar">⬇ Exportar backup</button>' +
     '<button type="button" data-act="importar">⬆ Importar backup</button></div></section>';
   html += '<p class="credito">Criado por <b>Jeison Vargas</b></p>' +
-    '<p class="versao"><span>Versão 31/12 — escrita ao lado do flag</span></p>' +
+    '<p class="versao"><span>Versão 31/12 — estrelas ao lado do nome</span></p>' +
     navInferiorHTML();
 
   document.getElementById("app").innerHTML = html;
@@ -2695,9 +2696,10 @@ function sheetLinha(linha){
         esc((c.nome + " " + (c.provedor || "")).toLowerCase()) +
         '" data-prov="' + esc(c.provedor || "") + '" data-vol="' + (c.volatilidade || 0) + '">' +
         '<input type="checkbox" value="' + c.id + '"' +
-        (selecionados[c.id] ? " checked" : "") + '><span class="grow">' + esc(c.nome) +
+        (selecionados[c.id] ? " checked" : "") + '><span class="grow">' +
+        '<span class="linha-jogo-nome">' + esc(c.nome) +
+        (c.volatilidade ? estrelasHTML(c.volatilidade) : "") + "</span>" +
         '<span class="sub">' + esc(c.provedor || "Sem provedor") +
-        (c.volatilidade ? " · " + c.volatilidade + "★ " + esc(rotuloVolatilidade(c.volatilidade)) : "") +
         (c.rng ? " · RNG " + esc(c.rng) : "") + "</span></span></label>";
     }).join("") +
     "</div></div>" +
