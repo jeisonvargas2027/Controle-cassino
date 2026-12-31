@@ -1,6 +1,6 @@
 // Controle de Cassino — service worker network-first
 // Busca a página nova online; só usa a cópia guardada quando estiver offline.
-const CACHE = "controle-cassino-v6-20261230-valores-sem-quebra";
+const CACHE = "controle-cassino-v7-20261230-linhas-de-jogos";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();

@@ -426,6 +426,15 @@
     padding:13px 16px;font-size:16px;outline:none;box-shadow:inset 0 0 0 1px var(--border);min-height:48px}
   .campo input:focus,.campo select:focus{box-shadow:inset 0 0 0 2px var(--gold)}
   .campo .ajuda{margin:6px 0 0;font-size:14px;color:var(--dim);line-height:1.45}
+  .linha-jogos-lista{display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow:auto;
+    padding:2px}
+  .linha-jogo-opcao{display:flex;align-items:center;gap:12px;border-radius:16px;
+    background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--border);
+    padding:12px 14px;font-weight:700;cursor:pointer}
+  .linha-jogo-opcao input{width:22px;height:22px;flex:0 0 auto;accent-color:var(--accent)}
+  .linha-jogo-opcao .grow{flex:1;min-width:0}
+  .linha-jogo-opcao .sub{display:block;font-size:13px;font-weight:600;color:var(--dim);
+    margin-top:2px}
   .dois{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:999px;background:var(--surface-2);
     padding:4px;margin-bottom:16px}
@@ -460,11 +469,14 @@
 "use strict";
 var KEY = "controle-cassino-v1";
 var state = { casas: [], movimentos: [], catalogoJogos: [], jogos: [],
-  seqCasa: 1, seqMov: 1, seqCatalogo: 1, seqJogo: 1, catalogoBaseVersao: 0 };
+  linhasJogos: [],
+  seqCasa: 1, seqMov: 1, seqCatalogo: 1, seqJogo: 1, seqLinha: 1,
+  catalogoBaseVersao: 0 };
 var filtroCasa = null, filtroTipo = null, filtroTema = null;
 var aba = "geral";
 var filtroCasaJogos = null, filtroJogo = null, filtroProvedor = null;
 var filtroProvedorCatalogo = null; /* filtro da lista de jogos cadastrados */
+var filtroLinhaCatalogo = null; /* id da linha de jogos selecionada */
 var filtroPeriodoJogos = "tudo"; /* tudo | mes | 30dias */
 var casasGraficoAbertas = {}; /* id da casa -> true: detalhe por tema aberto no gráfico */
 
@@ -574,6 +586,7 @@ function beneficiosPremium(){
   return [
     state.catalogoJogos.length + " jogos já cadastrados com provedor, RNG e volatilidade conferidos — sem cadastrar um por um",
     "Aba Jogos completa: registra cada jogada (casa, quanto entrou e o prêmio) e vê o multiplicador na hora",
+    "Minhas linhas de jogos: monta tuas próprias listas do teu jeito de jogar — volatilidade baixa, só PG, só Pragmatic… — e filtra o catálogo por elas",
     "Aba Prêmios: maiores prêmios, total em prêmios e o histórico completo do que tu já pegou",
     "Aba Gráficos: linha da recuperação rumo ao zero, resultado por mês e por casa, prêmios no tempo",
     'Painel "Como estou" com filtros por casa, jogo, provedor e período',
@@ -802,8 +815,8 @@ function save(){
 }
 /* Valida campo a campo dados vindos do armazenamento/backup. */
 function sanitize(d){
-  var casas = [], movimentos = [], catalogoJogos = [], jogos = [];
-  var maxCasa = 0, maxMov = 0, maxCatalogo = 0, maxJogo = 0;
+  var casas = [], movimentos = [], catalogoJogos = [], jogos = [], linhasJogos = [];
+  var maxCasa = 0, maxMov = 0, maxCatalogo = 0, maxJogo = 0, maxLinha = 0;
   (d.casas || []).forEach(function(c){
     if(!c || typeof c.nome !== "string" || !c.nome.trim()) return;
     var id = Number(c.id) || (maxCasa + 1);
@@ -850,6 +863,22 @@ function sanitize(d){
   catalogoJogos.sort(function(a,b){ return a.nome.localeCompare(b.nome,"pt-BR"); });
   var idsCatalogo = {};
   catalogoJogos.forEach(function(c){ idsCatalogo[c.id] = true; });
+  /* Linhas de jogos criadas pela pessoa (ex.: volatilidade baixa, PG,
+     Pragmatic) — backups antigos não têm, fica vazio. Jogo apagado do
+     catálogo sai da linha sem apagar a linha. */
+  (Array.isArray(d.linhasJogos) ? d.linhasJogos : []).forEach(function(l){
+    if(!l || typeof l.nome !== "string" || !l.nome.trim()) return;
+    var id = Number(l.id) || (maxLinha + 1);
+    maxLinha = Math.max(maxLinha, id);
+    var vistos = {}, jogoIds = [];
+    (Array.isArray(l.jogoIds) ? l.jogoIds : []).forEach(function(jid){
+      jid = Number(jid);
+      if(idsCatalogo[jid] && !vistos[jid]){ vistos[jid] = true; jogoIds.push(jid); }
+    });
+    linhasJogos.push({ id:id, nome:l.nome.trim().slice(0,60),
+      descricao: typeof l.descricao === "string" ? l.descricao.trim().slice(0,160) : "",
+      jogoIds:jogoIds });
+  });
   function centsOpcional(v){
     if(v === null || v === undefined || v === "") return null;
     var n = Math.round(Number(v));
@@ -894,11 +923,12 @@ function sanitize(d){
     return (b.ultimaAtividade - a.ultimaAtividade) || (b.id - a.id);
   });
   return { casas:casas, movimentos:movimentos,
-    catalogoJogos:catalogoJogos, jogos:jogos,
+    catalogoJogos:catalogoJogos, jogos:jogos, linhasJogos:linhasJogos,
     seqCasa: Math.max(Number(d.seqCasa) || 0, maxCasa + 1),
     seqMov: Math.max(Number(d.seqMov) || 0, maxMov + 1),
     seqCatalogo: Math.max(Number(d.seqCatalogo) || 0, maxCatalogo + 1),
     seqJogo: Math.max(Number(d.seqJogo) || 0, maxJogo + 1),
+    seqLinha: Math.max(Number(d.seqLinha) || 0, maxLinha + 1),
     catalogoBaseVersao: Math.max(0, Math.round(Number(d.catalogoBaseVersao) || 0)) };
 }
 
@@ -1311,7 +1341,7 @@ function render(){
     '<div class="backup"><button type="button" data-act="exportar">⬇ Exportar backup</button>' +
     '<button type="button" data-act="importar">⬆ Importar backup</button></div></section>';
   html += '<p class="credito">Criado por <b>Jeison Vargas</b></p>' +
-    '<p class="versao"><span>Versão 30/12 — temas do mais novo + valores sem quebra</span></p>' +
+    '<p class="versao"><span>Versão 30/12 — minhas linhas de jogos</span></p>' +
     navInferiorHTML();
 
   document.getElementById("app").innerHTML = html;
@@ -1643,6 +1673,7 @@ function filtroJogosAtivo(){
 function limparFiltrosJogos(){
   filtroCasaJogos = filtroJogo = filtroProvedor = null;
   filtroProvedorCatalogo = null;
+  filtroLinhaCatalogo = null;
   filtroPeriodoJogos = "tudo";
 }
 function classeResultado(v){ return v < 0 ? "neg" : v > 0 ? "pos" : "dim"; }
@@ -1845,7 +1876,11 @@ function renderJogos(){
     return { jogo:c, vezes:dele.length, comPremio:comPremioC, entrou:entrouC,
       premios:premiosC, resultado:premiosC - entrouC, maiorPremio:maiorC, casasIds:casasIds };
   });
+  var linhaSelecionada = state.linhasJogos.filter(function(l){
+    return l.id === filtroLinhaCatalogo;
+  })[0] || null;
   var catalogoVisivel = catalogoStats.filter(function(c){
+    if(linhaSelecionada && linhaSelecionada.jogoIds.indexOf(c.jogo.id) < 0) return false;
     if(filtroProvedorCatalogo === "__sem_provedor__"){
       if(c.jogo.provedor) return false;
     } else if(filtroProvedorCatalogo !== null &&
@@ -1855,6 +1890,50 @@ function renderJogos(){
       (filtroJogo === null || c.jogo.nome === filtroJogo) &&
       (filtroProvedor === null || c.jogo.provedor === filtroProvedor);
   });
+
+  /* ----- minhas linhas de jogos (criadas pela pessoa) ----- */
+  html += '<section aria-label="Minhas linhas de jogos"><div class="sec-head">' +
+    "<h2>Minhas linhas de jogos</h2>" +
+    '<button type="button" class="btn-nova" data-act="nova-linha">+ Criar linha</button></div>' +
+    '<p class="sub">Monta tuas próprias listas do teu jeito de jogar — hoje volatilidade ' +
+    "baixa, hoje PG, hoje Pragmatic… Cada pessoa cria as linhas dela no próprio app, " +
+    "com os jogos que quiser. Toca em “Ver jogos” pra filtrar o catálogo só pela linha.</p>";
+  if(!state.linhasJogos.length){
+    html += '<div class="vazio"><h3>Nenhuma linha criada ainda</h3>' +
+      "<p>Cria tua primeira linha, dá um nome pra ela e escolhe os jogos que entram. " +
+      "Dá pra montar rápido por provedor ou volatilidade e ajustar jogo a jogo.</p>" +
+      '<button type="button" data-act="nova-linha">Criar minha primeira linha</button></div>';
+  } else {
+    state.linhasJogos.forEach(function(linha){
+      var jogosDaLinha = linha.jogoIds.map(function(jid){
+        return catalogo.filter(function(c){ return c.id === jid; })[0];
+      }).filter(Boolean);
+      var provs = [];
+      jogosDaLinha.forEach(function(c){
+        if(c.provedor && provs.indexOf(c.provedor) < 0) provs.push(c.provedor);
+      });
+      var selecionada = filtroLinhaCatalogo === linha.id;
+      html += '<div class="casa"><div class="casa-top"><div class="jogo-nome">' +
+        "<b>" + esc(linha.nome) + '</b><span class="prov">' +
+        jogosDaLinha.length + (jogosDaLinha.length === 1 ? " jogo" : " jogos") +
+        (provs.length ? " · " + esc(provs.join(", ")) : "") + "</span>" +
+        (linha.descricao ? '<span class="prov">' + esc(linha.descricao) + "</span>" : "") +
+        '</div><button type="button" class="icon-btn" data-act="editar-linha" data-id="' +
+        linha.id + '" aria-label="Editar linha ' + esc(linha.nome) + '">' + PENCIL_SVG +
+        "</button></div>" +
+        (jogosDaLinha.length
+          ? '<p class="casa-linha">' + esc(jogosDaLinha.map(function(c){
+              return c.nome;
+            }).join(" · ")) + "</p>"
+          : '<p class="casa-linha">Ainda sem jogos — toca no lápis pra escolher.</p>') +
+        '<div class="casa-acoes">' +
+        '<button type="button" class="ouro" data-act="filtro-linha" data-id="' + linha.id +
+        '" aria-pressed="' + selecionada + '">' +
+        (selecionada ? "Mostrando só esta linha ✕" : "Ver jogos desta linha") +
+        "</button></div></div>";
+    });
+  }
+  html += "</section>";
 
   html += '<section aria-label="Jogos cadastrados"><div class="sec-head">' +
     "<h2>Jogos cadastrados</h2>" +
@@ -2577,6 +2656,132 @@ function ligarVolPicker(idPrefix, valorInicial){
   return function(){ return valor; };
 }
 
+function sheetLinha(linha){
+  if(!exigirPremium()) return;
+  var selecionados = {};
+  (linha ? linha.jogoIds : []).forEach(function(id){ selecionados[id] = true; });
+  var provedores = provedoresUsados();
+  var html = '<form id="form-linha">' +
+    campo("linha-nome","Nome da linha",
+      '<input id="linha-nome" value="' + esc(linha ? linha.nome : "") +
+      '" placeholder="Ex.: Volatilidade baixa, Hoje é PG, Meus favoritos…" autocomplete="off">') +
+    campo("linha-desc","Descrição — opcional",
+      '<input id="linha-desc" value="' + esc(linha ? linha.descricao : "") +
+      '" placeholder="Ex.: pra jogar com banca curta" autocomplete="off">') +
+    '<div class="campo"><label>Montar rápido</label><div class="filtros" style="margin-top:0">' +
+    provedores.map(function(p){
+      return '<button type="button" class="fchip" data-rapido-prov="' + esc(p) + '">+ ' +
+        esc(p) + "</button>";
+    }).join("") +
+    '<button type="button" class="fchip" data-rapido-vol="baixa">+ Volatilidade baixa (1–2★)</button>' +
+    '<button type="button" class="fchip" data-rapido-vol="alta">+ Volatilidade alta (4–5★)</button>' +
+    '<button type="button" class="fchip" id="linha-limpar">Limpar seleção</button>' +
+    '</div><p class="ajuda">Os botões marcam os jogos daquele grupo de uma vez; ' +
+    "depois tu ajusta jogo a jogo aqui embaixo.</p></div>" +
+    campo("linha-busca","Buscar jogo",
+      '<input id="linha-busca" placeholder="Digita parte do nome…" autocomplete="off">') +
+    '<div class="campo"><label>Jogos da linha · <span id="linha-contagem"></span></label>' +
+    '<div class="linha-jogos-lista" id="linha-jogos">' +
+    state.catalogoJogos.map(function(c){
+      return '<label class="linha-jogo-opcao" data-busca="' +
+        esc((c.nome + " " + (c.provedor || "")).toLowerCase()) + '">' +
+        '<input type="checkbox" value="' + c.id + '"' +
+        (selecionados[c.id] ? " checked" : "") + '><span class="grow">' + esc(c.nome) +
+        '<span class="sub">' + esc(c.provedor || "Sem provedor") +
+        (c.volatilidade ? " · " + c.volatilidade + "★ " + esc(rotuloVolatilidade(c.volatilidade)) : "") +
+        (c.rng ? " · RNG " + esc(c.rng) : "") + "</span></span></label>";
+    }).join("") +
+    "</div></div>" +
+    '<p class="erro" id="form-erro" role="alert"></p>' +
+    '<button type="submit" class="salvar casa">' +
+    (linha ? "Salvar linha" : "Criar linha") + "</button>";
+  if(linha){
+    html += '<button type="button" class="apagar" id="apagar-linha">Apagar esta linha</button>';
+  }
+  html += "</form>";
+  abrirSheet(linha ? "Editar linha de jogos" : "Criar linha de jogos", html);
+  if(!linha) document.getElementById("linha-nome").focus();
+
+  var lista = document.getElementById("linha-jogos");
+  function caixas(){ return Array.prototype.slice.call(lista.querySelectorAll("input[type=checkbox]")); }
+  function atualizarContagem(){
+    var n = caixas().filter(function(cb){ return cb.checked; }).length;
+    document.getElementById("linha-contagem").textContent =
+      n + (n === 1 ? " selecionado" : " selecionados");
+  }
+  lista.addEventListener("change", atualizarContagem);
+  atualizarContagem();
+
+  document.getElementById("linha-busca").addEventListener("input", function(e){
+    var q = e.target.value.trim().toLowerCase();
+    lista.querySelectorAll(".linha-jogo-opcao").forEach(function(op){
+      op.style.display = (!q || op.getAttribute("data-busca").indexOf(q) >= 0) ? "" : "none";
+    });
+  });
+  document.querySelectorAll("[data-rapido-prov]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var prov = btn.getAttribute("data-rapido-prov");
+      state.catalogoJogos.forEach(function(c, i){
+        if(c.provedor === prov) caixas()[i].checked = true;
+      });
+      atualizarContagem();
+    });
+  });
+  document.querySelectorAll("[data-rapido-vol]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var tipo = btn.getAttribute("data-rapido-vol");
+      state.catalogoJogos.forEach(function(c, i){
+        if(tipo === "baixa" && c.volatilidade >= 1 && c.volatilidade <= 2) caixas()[i].checked = true;
+        if(tipo === "alta" && c.volatilidade >= 4 && c.volatilidade <= 5) caixas()[i].checked = true;
+      });
+      atualizarContagem();
+    });
+  });
+  document.getElementById("linha-limpar").addEventListener("click", function(){
+    caixas().forEach(function(cb){ cb.checked = false; });
+    atualizarContagem();
+  });
+
+  document.getElementById("form-linha").addEventListener("submit", function(e){
+    e.preventDefault();
+    var nome = document.getElementById("linha-nome").value.trim();
+    if(!nome){ mostrarErro("Dá um nome pra linha."); return; }
+    var jogoIds = caixas().filter(function(cb){ return cb.checked; })
+      .map(function(cb){ return Number(cb.value); });
+    var dados = { nome:nome.slice(0,60),
+      descricao:document.getElementById("linha-desc").value.trim().slice(0,160),
+      jogoIds:jogoIds };
+    if(linha){
+      Object.assign(linha, dados);
+      toast("Linha atualizada ✓");
+    } else {
+      dados.id = state.seqLinha++;
+      state.linhasJogos.push(dados);
+      filtroLinhaCatalogo = dados.id;
+      toast("Linha criada ✓");
+    }
+    state = sanitize(state);
+    save(); fecharSheet(); render();
+  });
+
+  if(linha){
+    var btnApagar = document.getElementById("apagar-linha");
+    var confirmando = false;
+    btnApagar.addEventListener("click", function(){
+      if(!confirmando){
+        confirmando = true;
+        btnApagar.textContent = "Confirmar: apagar a linha (os jogos ficam)";
+        btnApagar.classList.add("confirmar");
+        return;
+      }
+      state.linhasJogos = state.linhasJogos.filter(function(l){ return l.id !== linha.id; });
+      if(filtroLinhaCatalogo === linha.id) filtroLinhaCatalogo = null;
+      save(); fecharSheet(); render();
+      toast("Linha apagada");
+    });
+  }
+}
+
 function sheetCatalogo(jogo){
   if(!exigirPremium()) return;
   var provedores = provedoresUsados();
@@ -2981,6 +3186,16 @@ document.addEventListener("click", function(e){
       render();
       window.scrollTo(0, 0);
     }
+  }
+  else if(act === "nova-linha") sheetLinha(null);
+  else if(act === "editar-linha"){
+    var linhaId = Number(btn.getAttribute("data-id"));
+    sheetLinha(state.linhasJogos.filter(function(l){ return l.id === linhaId; })[0] || null);
+  }
+  else if(act === "filtro-linha"){
+    var filtroLinhaId = Number(btn.getAttribute("data-id"));
+    filtroLinhaCatalogo = filtroLinhaCatalogo === filtroLinhaId ? null : filtroLinhaId;
+    render();
   }
   else if(act === "novo-jogo") sheetCatalogo(null);
   else if(act === "editar-jogo"){
