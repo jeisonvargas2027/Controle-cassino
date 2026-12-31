@@ -430,8 +430,15 @@
     padding:2px}
   .linha-jogo-opcao{display:flex;align-items:center;gap:12px;border-radius:16px;
     background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--border);
-    padding:12px 14px;font-weight:700;cursor:pointer}
-  .linha-jogo-opcao input{width:22px;height:22px;flex:0 0 auto;accent-color:var(--accent)}
+    padding:12px 14px;font-weight:700;cursor:pointer;transition:box-shadow .15s,background .15s}
+  .linha-jogo-opcao:has(input:checked){background:rgba(212,175,55,.12);
+    box-shadow:inset 0 0 0 2px var(--gold)}
+  .linha-jogo-opcao input{appearance:none;-webkit-appearance:none;width:26px;height:26px;
+    flex:0 0 auto;margin:0;border:2px solid var(--dim);border-radius:9px;background:transparent;
+    display:grid;place-content:center;cursor:pointer;transition:background .15s,border-color .15s}
+  .linha-jogo-opcao input:checked{background:var(--gold);border-color:var(--gold)}
+  .linha-jogo-opcao input:checked::after{content:"✓";color:#1a1405;font-size:17px;
+    font-weight:900;line-height:1}
   .linha-jogo-opcao .grow{flex:1;min-width:0}
   .linha-jogo-opcao .sub{display:block;font-size:13px;font-weight:600;color:var(--dim);
     margin-top:2px}
@@ -1341,7 +1348,7 @@ function render(){
     '<div class="backup"><button type="button" data-act="exportar">⬇ Exportar backup</button>' +
     '<button type="button" data-act="importar">⬆ Importar backup</button></div></section>';
   html += '<p class="credito">Criado por <b>Jeison Vargas</b></p>' +
-    '<p class="versao"><span>Versão 30/12 — minhas linhas de jogos</span></p>' +
+    '<p class="versao"><span>Versão 30/12 — linhas de jogos com filtro</span></p>' +
     navInferiorHTML();
 
   document.getElementById("app").innerHTML = html;
@@ -1901,7 +1908,7 @@ function renderJogos(){
   if(!state.linhasJogos.length){
     html += '<div class="vazio"><h3>Nenhuma linha criada ainda</h3>' +
       "<p>Cria tua primeira linha, dá um nome pra ela e escolhe os jogos que entram. " +
-      "Dá pra montar rápido por provedor ou volatilidade e ajustar jogo a jogo.</p>" +
+      "Dá pra filtrar por provedor ou volatilidade e escolher jogo a jogo.</p>" +
       '<button type="button" data-act="nova-linha">Criar minha primeira linha</button></div>';
   } else {
     state.linhasJogos.forEach(function(linha){
@@ -2668,23 +2675,25 @@ function sheetLinha(linha){
     campo("linha-desc","Descrição — opcional",
       '<input id="linha-desc" value="' + esc(linha ? linha.descricao : "") +
       '" placeholder="Ex.: pra jogar com banca curta" autocomplete="off">') +
-    '<div class="campo"><label>Montar rápido</label><div class="filtros" style="margin-top:0">' +
+    '<div class="campo"><label>Mostrar só</label><div class="filtros" style="margin-top:0">' +
+    '<button type="button" class="fchip on" data-filtro-linha="todos">Todos</button>' +
     provedores.map(function(p){
-      return '<button type="button" class="fchip" data-rapido-prov="' + esc(p) + '">+ ' +
+      return '<button type="button" class="fchip" data-filtro-prov="' + esc(p) + '">' +
         esc(p) + "</button>";
     }).join("") +
-    '<button type="button" class="fchip" data-rapido-vol="baixa">+ Volatilidade baixa (1–2★)</button>' +
-    '<button type="button" class="fchip" data-rapido-vol="alta">+ Volatilidade alta (4–5★)</button>' +
+    '<button type="button" class="fchip" data-filtro-vol="baixa">Volatilidade baixa (1–2★)</button>' +
+    '<button type="button" class="fchip" data-filtro-vol="alta">Volatilidade alta (4–5★)</button>' +
     '<button type="button" class="fchip" id="linha-limpar">Limpar seleção</button>' +
-    '</div><p class="ajuda">Os botões marcam os jogos daquele grupo de uma vez; ' +
-    "depois tu ajusta jogo a jogo aqui embaixo.</p></div>" +
+    '</div><p class="ajuda">Toca num provedor ou volatilidade pra ver só os jogos ' +
+    "daquele grupo aqui embaixo — nada é marcado sozinho, tu escolhe um por um.</p></div>" +
     campo("linha-busca","Buscar jogo",
       '<input id="linha-busca" placeholder="Digita parte do nome…" autocomplete="off">') +
     '<div class="campo"><label>Jogos da linha · <span id="linha-contagem"></span></label>' +
     '<div class="linha-jogos-lista" id="linha-jogos">' +
     state.catalogoJogos.map(function(c){
       return '<label class="linha-jogo-opcao" data-busca="' +
-        esc((c.nome + " " + (c.provedor || "")).toLowerCase()) + '">' +
+        esc((c.nome + " " + (c.provedor || "")).toLowerCase()) +
+        '" data-prov="' + esc(c.provedor || "") + '" data-vol="' + (c.volatilidade || 0) + '">' +
         '<input type="checkbox" value="' + c.id + '"' +
         (selecionados[c.id] ? " checked" : "") + '><span class="grow">' + esc(c.nome) +
         '<span class="sub">' + esc(c.provedor || "Sem provedor") +
@@ -2712,29 +2721,45 @@ function sheetLinha(linha){
   lista.addEventListener("change", atualizarContagem);
   atualizarContagem();
 
-  document.getElementById("linha-busca").addEventListener("input", function(e){
-    var q = e.target.value.trim().toLowerCase();
+  var filtroRapido = null; /* {tipo:"prov"|"vol", valor} — só filtra a lista */
+  function aplicarFiltroLista(){
+    var q = document.getElementById("linha-busca").value.trim().toLowerCase();
     lista.querySelectorAll(".linha-jogo-opcao").forEach(function(op){
-      op.style.display = (!q || op.getAttribute("data-busca").indexOf(q) >= 0) ? "" : "none";
+      var mostra = !q || op.getAttribute("data-busca").indexOf(q) >= 0;
+      if(mostra && filtroRapido){
+        if(filtroRapido.tipo === "prov"){
+          mostra = op.getAttribute("data-prov") === filtroRapido.valor;
+        } else {
+          var vol = Number(op.getAttribute("data-vol")) || 0;
+          mostra = filtroRapido.valor === "baixa"
+            ? (vol >= 1 && vol <= 2) : (vol >= 4 && vol <= 5);
+        }
+      }
+      op.style.display = mostra ? "" : "none";
+    });
+  }
+  document.getElementById("linha-busca").addEventListener("input", aplicarFiltroLista);
+  function marcarChipAtivo(btn){
+    document.querySelectorAll("[data-filtro-linha],[data-filtro-prov],[data-filtro-vol]")
+      .forEach(function(b){ b.classList.toggle("on", b === btn); });
+  }
+  document.querySelector("[data-filtro-linha]").addEventListener("click", function(){
+    filtroRapido = null;
+    marcarChipAtivo(this);
+    aplicarFiltroLista();
+  });
+  document.querySelectorAll("[data-filtro-prov]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      filtroRapido = { tipo:"prov", valor:btn.getAttribute("data-filtro-prov") };
+      marcarChipAtivo(btn);
+      aplicarFiltroLista();
     });
   });
-  document.querySelectorAll("[data-rapido-prov]").forEach(function(btn){
+  document.querySelectorAll("[data-filtro-vol]").forEach(function(btn){
     btn.addEventListener("click", function(){
-      var prov = btn.getAttribute("data-rapido-prov");
-      state.catalogoJogos.forEach(function(c, i){
-        if(c.provedor === prov) caixas()[i].checked = true;
-      });
-      atualizarContagem();
-    });
-  });
-  document.querySelectorAll("[data-rapido-vol]").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      var tipo = btn.getAttribute("data-rapido-vol");
-      state.catalogoJogos.forEach(function(c, i){
-        if(tipo === "baixa" && c.volatilidade >= 1 && c.volatilidade <= 2) caixas()[i].checked = true;
-        if(tipo === "alta" && c.volatilidade >= 4 && c.volatilidade <= 5) caixas()[i].checked = true;
-      });
-      atualizarContagem();
+      filtroRapido = { tipo:"vol", valor:btn.getAttribute("data-filtro-vol") };
+      marcarChipAtivo(btn);
+      aplicarFiltroLista();
     });
   });
   document.getElementById("linha-limpar").addEventListener("click", function(){
